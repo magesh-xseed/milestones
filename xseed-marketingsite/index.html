@@ -1954,6 +1954,75 @@
             }
         }
 
+
+        .text-reveal-mask,
+        .text-reveal-line {
+            display: block;
+        }
+
+        @media screen and (prefers-reduced-motion: no-preference) {
+            .text-reveal-mask {
+                overflow: hidden;
+                padding: 0 .12em .22em;
+                margin: 0 -.12em -.22em;
+            }
+
+            .text-reveal-pending .text-reveal-line {
+                transform: translateY(112%);
+            }
+
+            .text-reveal-enter .text-reveal-line {
+                animation: text-rise 1.4s cubic-bezier(.165, .84, .44, 1) backwards;
+                animation-delay: calc(.12s + var(--text-line-delay));
+            }
+
+            .hero.text-reveal-enter .text-reveal-line {
+                animation-duration: 1.35s;
+                animation-delay: calc(.35s + var(--text-line-delay));
+            }
+
+            .hero.text-reveal-enter .eb {
+                animation: hero-eyebrow-in 1s cubic-bezier(.165, .84, .44, 1) backwards;
+            }
+
+            .hero.text-reveal-enter :is(.lede, .links) {
+                animation: hero-copy-in 1.15s cubic-bezier(.165, .84, .44, 1) .85s backwards;
+            }
+
+            .hero.text-reveal-enter .links:focus-within {
+                animation: none;
+            }
+
+            .text-copy-pending {
+                opacity: 0;
+            }
+
+            .text-copy-enter {
+                animation: section-copy-in 1.3s cubic-bezier(.165, .84, .44, 1) .12s backwards;
+            }
+
+            :is(.text-copy-pending, .text-copy-enter):focus-within {
+                opacity: 1;
+                animation: none;
+            }
+
+            @keyframes section-copy-in {
+                from { opacity: 0; translate: 0 24px; }
+            }
+
+            @keyframes text-rise {
+                from { transform: translateY(112%); }
+            }
+
+            @keyframes hero-eyebrow-in {
+                from { opacity: 0; transform: translateY(16px); }
+            }
+
+            @keyframes hero-copy-in {
+                from { opacity: 0; transform: translateY(24px); }
+            }
+        }
+
     </style>
 </head>
 
@@ -2654,12 +2723,7 @@
                         <input name="country" autocomplete="country-name" maxlength="120" required>
                     </label>
                     <label>Hours you are interested in
-                        <select name="hours" required>
-                            <option value="" disabled selected>Select hours</option>
-                            <option value="low">Low</option>
-                            <option value="medium">Medium</option>
-                            <option value="high">High</option>
-                        </select>
+                        <input name="hours" type="text" required>
                     </label>
                     <label class="parents-contact">Phone or email
                         <input name="contact" maxlength="254" required>
@@ -2921,6 +2985,7 @@
                 href="#stories">Stories</a> · <a href="#contact">Contact</a></span><span>© XSEED Education</span>
     </footer>
     <script>function r() { var h = location.hash.slice(1) || 'home', m = h === 'method', t = m ? 'home' : h; if (!V[t]) t = 'home'; document.querySelectorAll('.v').forEach(function (e) { e.classList.toggle('on', e.id === 'v-' + t) }); document.querySelectorAll('nav a[data-r]').forEach(function (a) { a.classList.toggle('on', a.dataset.r === h) }); if (m) { var e = document.getElementById('method'); if (e) e.scrollIntoView() } else scrollTo(0, 0) } var V = { home: 1, philosophy: 1, products: 1, parents: 1, schools: 1, talent: 1, stories: 1, contact: 1, partners: 1 }; addEventListener('hashchange', r); r();</script>
+    <script src="assets/text-transitions.js" defer></script>
     <script src="assets/philosophy-interest.js" defer></script>
 </body>
 

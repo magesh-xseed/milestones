@@ -1,0 +1,130 @@
+(() => {
+    if (!('IntersectionObserver' in window)) return;
+
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const prepared = new WeakSet();
+    const pending = 'text-reveal-pending';
+    const entering = 'text-reveal-enter';
+    const copyPending = 'text-copy-pending';
+    const copyEntering = 'text-copy-enter';
+    const copyBlocks = 'p, h3, h4, h5, h6, figcaption, blockquote, summary, label, button, .lst > div, .trust > div';
+    let activeView;
+    let observer;
+    let copyObserver;
+
+    function prepareHeading(heading) {
+        if (prepared.has(heading)) return;
+
+        const fragment = document.createDocumentFragment();
+        let inner;
+        let lineIndex = 0;
+        for (const node of [...heading.childNodes]) {
+            if (node.nodeName === 'BR') {
+                // Keep a word boundary in the accessible heading name.
+                fragment.append(' ');
+                inner = undefined;
+                continue;
+            }
+
+            if (!inner) {
+                const mask = document.createElement('span');
+                mask.className = 'text-reveal-mask';
+                inner = document.createElement('span');
+                inner.className = 'text-reveal-line';
+                inner.style.setProperty('--text-line-delay', `${lineIndex * 140}ms`);
+                mask.append(inner);
+                fragment.append(mask);
+                lineIndex += 1;
+            }
+            inner.append(node);
+        }
+        heading.replaceChildren(fragment);
+        prepared.add(heading);
+    }
+
+    function observeCopy(root) {
+        if (!root) return;
+
+        const targets = new Set();
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            const parent = node.parentElement;
+            if (!node.textContent.trim() || !parent) continue;
+            if (parent.closest('.hero, [hidden], [aria-hidden="true"], svg, script, style, select, input, textarea')) continue;
+            if (parent.closest('h1, h2') && !parent.closest('dialog')) continue;
+
+            targets.add(parent.closest(copyBlocks) || parent);
+        }
+
+        // Animate each text block once, even when it contains inline text or links.
+        for (const target of targets) {
+            let ancestor = target.parentElement;
+            while (ancestor && ancestor !== root && !targets.has(ancestor)) {
+                ancestor = ancestor.parentElement;
+            }
+            if (targets.has(ancestor)) continue;
+            if (target.getBoundingClientRect().bottom < 0) continue;
+
+            target.classList.add(copyPending);
+            copyObserver.observe(target);
+        }
+    }
+
+    function createObserver(waitingClass, enteringClass, options) {
+        return new IntersectionObserver((entries, currentObserver) => {
+            if (currentObserver !== observer && currentObserver !== copyObserver) return;
+
+            for (const { target, isIntersecting, boundingClientRect } of entries) {
+                if (!isIntersecting && boundingClientRect.bottom >= 0) continue;
+
+                target.classList.remove(waitingClass);
+                if (isIntersecting) target.classList.add(enteringClass);
+                currentObserver.unobserve(target);
+            }
+        }, options);
+    }
+
+    function stopObservers() {
+        observer?.disconnect();
+        copyObserver?.disconnect();
+        observer = undefined;
+        copyObserver = undefined;
+        document.querySelectorAll(`.${pending}, .${entering}, .${copyPending}, .${copyEntering}`).forEach(element => {
+            element.classList.remove(pending, entering, copyPending, copyEntering);
+        });
+    }
+
+    function refreshView() {
+        const view = document.querySelector('.v.on');
+        if (view === activeView) return;
+
+        stopObservers();
+        activeView = view;
+        if (!view || motion.matches) return;
+
+        observer = createObserver(pending, entering, {
+            rootMargin: `0px 0px -${Math.round(innerHeight * .22)}px 0px`
+        });
+        copyObserver = createObserver(copyPending, copyEntering);
+
+        for (const heading of view.querySelectorAll('h1, h2')) {
+            if (heading.closest('[hidden], dialog')) continue;
+            if (!heading.getClientRects().length || heading.getBoundingClientRect().bottom < 0) continue;
+
+            prepareHeading(heading);
+            const target = heading.closest('.hero') || heading;
+            target.classList.add(pending);
+            observer.observe(target);
+        }
+
+        observeCopy(view);
+        observeCopy(document.querySelector('body > footer'));
+    }
+
+    addEventListener('hashchange', refreshView);
+    motion.addEventListener('change', () => {
+        if (motion.matches) stopObservers();
+    });
+    refreshView();
+})();
