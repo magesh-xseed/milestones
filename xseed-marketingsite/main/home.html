@@ -2647,6 +2647,67 @@
       height: clamp(100px, 20vh, 180px);
     }
   </style>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;800&display=swap">
+  <style>
+    /* Header, ported from ../index.html */
+    .home-nav .shell-navigation {
+      gap: 28px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #4A443D
+    }
+
+    .home-nav .home-nav__lang {
+      font-size: 13px;
+      border: 1px solid #CFC6B8;
+      border-radius: 99px;
+      padding: 6px 14px;
+      white-space: nowrap
+    }
+
+    .home-nav .shell-navigation a.home-nav__hello {
+      background: #b5092c;
+      color: #FFFDF9;
+      border-radius: 99px;
+      padding: 11px 24px;
+      font-size: 14px;
+      font-weight: 500
+    }
+
+    .home-nav .shell-navigation a.home-nav__hello:after {
+      display: none
+    }
+
+    .hero-text-link {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--red);
+      padding-bottom: 3px
+    }
+
+    .hero-text-link:hover {
+      color: var(--red)
+    }
+
+    @media (min-width: 768px) and (max-width: 1150px) {
+      .home-nav .shell-navigation {
+        gap: 16px;
+        font-size: 13px
+      }
+    }
+
+    @media (max-width: 767px) {
+      .home-nav .home-nav__lang,
+      .home-nav .shell-navigation a.home-nav__hello {
+        align-self: flex-start
+      }
+    }
+  </style>
   <script src="assets/site-shell.js" defer></script>
 </head>
 
@@ -2673,35 +2734,43 @@
       </symbol>
     </defs>
   </svg>
-  <header class="shell-header" id="header">
-    <a href="home.html" class="shell-logo" aria-label="XSEED Education home">
-      <img decoding="async" src="assets/xseed-blackline-logo.png" alt="XSEED Education">
+  <header class="shell-header home-nav" id="header">
+    <a href="home.html" class="shell-logo" aria-label="XSEED home">
+      <img decoding="async" src="assets/xseed-blackline-logo.png" alt="XSEED Foundation for Life">
     </a>
-
-
-
     <button class="shell-menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
     <nav id="navigation" class="shell-navigation" aria-label="Main navigation">
-      <a href="our_philosophy.html">Our Philosophy</a>
-      <a href="our_method.html">Our Method</a>
-      <a href="impact.html">Impact</a>
-
-      <a href="careers.html">Careers</a>
+      <a href="our_philosophy.html">Our philosophy</a>
+      <a href="our_method.html">The Method</a>
+      <a href="#ecosystem">Products</a>
+      <a href="#">Parents</a>
+      <a href="#">Schools</a>
+      <a href="careers.html">Talent</a>
+      <a href="#">Partners</a>
+      <a href="#">Stories</a>
+      <span class="home-nav__lang">English ▾</span>
+      <a class="home-nav__hello" href="#contact" data-home-hello>Say hello</a>
     </nav>
-
-
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow">Better learners. A brighter tomorrow.</p>
+        <p class="eyebrow">XSEED EDUCATION</p>
         <h1 class="hero-title" id="hero-title">
-          <span class="hero-title-line"><span class="title-inner">Every child</span></span>
-          <span class="hero-title-line"><span class="title-inner">can learn <em
-                class="accent">better.</em></span></span>
+          <span class="hero-title-line"><span class="title-inner">Foundation</span></span>
+          <span class="hero-title-line"><span class="title-inner">for <em
+                class="accent">life.</em></span></span>
         </h1>
-        <p class="hero-description">At XSEED, we reimagine what’s possible in education from kindergarten through Grade 8 (K-8) -
-          so every child discovers their potential and a brighter tomorrow.</p>
+        <p class="hero-description">We help children think clearly, speak up, and learn with quiet confidence. One method,
+          trusted in thousands of classrooms.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#method">See how it works
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg></a>
+          <a class="hero-text-link" href="#ecosystem">Meet our programmes</a>
+        </div>
       </div>
       <div class="handwritten" aria-hidden="true">
         <span class="pencil-line"><span>Curious</span></span>
@@ -3274,6 +3343,15 @@
       });
 
     })();
+  </script>
+  <script>
+    document.addEventListener('click', event => {
+      const hello = event.target.closest('[data-home-hello]');
+      const tab = document.querySelector('.shell-contact-tab');
+      if (!hello || !tab) return;
+      event.preventDefault();
+      tab.click();
+    });
   </script>
 </body>
 

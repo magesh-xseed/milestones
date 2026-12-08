@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>XSEED Website v0.3 (all pages)</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: #FFFDF9;
+            font-family: 'DM Sans', sans-serif;
+            color: #2A2622;
+            font-size: 18px;
+            line-height: 1.6
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            padding: 28px 96px;
+            font-size: 15px;
+            color: #4A443D
+        }
+
+        .logo {
+            font-family: 'Crimson Text', serif;
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-right: auto;
+            color: #2A2622;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .sm {
+            font-size: 13px;
+            border: 1px solid #CFC6B8;
+            border-radius: 99px;
+            padding: 6px 14px
+        }
+
+        .hello {
+            background: #2A2622;
+            color: #FFFDF9;
+            border-radius: 99px;
+            padding: 11px 24px;
+            font-size: 14px;
+            font-weight: 500
+        }
+
+        .hero {
+            padding: 70px 96px 40px;
+            text-align: center
+        }
+
+        .eb {
+            letter-spacing: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #A8563C
+        }
+
+        h1 {
+            font-family: 'Crimson Text', serif;
+            font-weight: 500;
+            font-size: 132px;
+            line-height: .98;
+            letter-spacing: -2px;
+            margin: 26px 0 30px
+        }
+
+        h1 em {
+            font-style: italic;
+            color: #A8563C
+        }
+
+        .lede {
+            font-size: 23px;
+            color: #5C554C;
+            max-width: 690px;
+            margin: 0 auto
+        }
+
+        .links {
+            margin-top: 34px;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 500
+        }
+
+        .links span {
+            border-bottom: 1.5px solid #2A2622;
+            padding-bottom: 3px
+        }
+
+        .photo {
+            margin: 56px 96px 0;
+            height: 560px;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+            background: #E9DFCF
+        }
+
+        .cap {
+            position: absolute;
+            left: 34px;
+            bottom: 28px;
+            font-size: 13px;
+            color: #FFFDF9;
+            background: rgba(42, 38, 34, .55);
+            padding: 7px 14px;
+            border-radius: 99px
+        }
+
+        .trust {
+            padding: 70px 96px;
+            display: flex;
+            gap: 80px;
+            border-bottom: 1px solid #E6DECF
+        }
+
+        .trust div {
+            flex: 1
+        }
+
+        .trust b {
+            font-family: 'Crimson Text', serif;
+            font-size: 56px;
+            font-weight: 500;
+            display: block;
+            line-height: 1;
+            color: #2A2622
+        }
+
+        .trust span {
+            font-size: 14px;
+            color: #6A6258;
+            display: block;
+            margin-top: 10px;
+            max-width: 230px
+        }
+
+        section {
+            padding: 120px 96px
+        }
+
+        h2 {
+            font-family: 'Crimson Text', serif;
+            font-weight: 500;
+            font-size: 68px;
+            line-height: 1.04;
+            letter-spacing: -1px
+        }
+
+        .two {
+            display: flex;
+            gap: 110px;
+            align-items: flex-start
+        }
+
+        .two>* {
+            flex: 1
+        }
+
+        .big {
+            font-size: 23px;
+            color: #4A443D
+        }
+
+        .eng {
+            display: flex;
+            margin-top: 70px;
+            border-top: 1px solid #2A2622
+        }
+
+        .eng div {
+            flex: 1;
+            padding: 28px 30px 0 0
+        }
+
+        .eng small {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #A8563C;
+            font-weight: 500
+        }
+
+        .eng b {
+            font-family: 'Crimson Text', serif;
+            font-size: 32px;
+            font-weight: 500;
+            display: block;
+            margin: 10px 0 8px
+        }
+
+        .eng p {
+            font-size: 16px;
+            color: #5C554C
+        }
+
+        .fam {
+            display: flex;
+            gap: 30px;
+            margin-top: 70px
+        }
+
+        .car {
+            flex: 1
+        }
+
+        .car .img {
+            height: 380px;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .brand-cards .car {
+            min-width: 0;
+        }
+
+        .brand-cards .img {
+            height: auto;
+            aspect-ratio: 3 / 4;
+        }
+
+        .brand-cards .img img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car small {
+            display: block;
+            margin-top: 22px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #8A8176;
+            font-weight: 500
+        }
+
+        .car h3 {
+            font-family: 'Crimson Text', serif;
+            font-size: 44px;
+            font-weight: 500;
+            margin: 6px 0 8px
+        }
+
+        .car p {
+            font-size: 16px;
+            color: #5C554C;
+            max-width: 340px
+        }
+
+        .car .go {
+            margin-top: 16px;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 1.5px solid #2A2622;
+            display: inline-block;
+            padding-bottom: 2px
+        }
+
+        .ins {
+            position: absolute;
+            left: 18px;
+            top: 18px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            background: #FFFDF9;
+            color: #2A2622;
+            padding: 6px 12px;
+            border-radius: 99px;
+            font-weight: 500;
+            z-index: 2
+        }
+
+        .ways {
+            display: flex;
+            margin-top: 60px;
+            border-top: 1px solid #D9CFBE
+        }
+
+        .ways div {
+            flex: 1;
+            padding: 34px 40px 34px 0;
+            border-bottom: 1px solid #D9CFBE;
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .ways span {
+            font-family: 'DM Sans';
+            font-size: 22px;
+            color: #A8563C
+        }
+
+        .quote {
+            padding: 130px 96px;
+            text-align: center;
+            background: #F4EBDD
+        }
+
+        .quote h2 {
+            max-width: 1000px;
+            margin: 0 auto;
+            font-size: 60px;
+            font-style: italic
+        }
+
+        .quote p {
+            margin-top: 26px;
+            font-size: 15px;
+            color: #6A6258
+        }
+
+        footer {
+            padding: 60px 96px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #6A6258;
+            border-top: 1px solid #E6DECF
+        }
+
+        :root {
+            color-scheme: light
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        nav a {
+            white-space: nowrap
+        }
+
+        nav a.on {
+            border-bottom: 1.5px solid #A8563C
+        }
+
+        .v {
+            display: none
+        }
+
+        .v.on {
+            display: block
+        }
+
+        .ways a {
+            flex: 1;
+            padding: 34px 40px 34px 0;
+            border-bottom: 1px solid #D9CFBE;
+            font-family: 'Crimson Text', serif;
+            font-size: 36px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .sub .hero {
+            padding: 60px 96px 30px
+        }
+
+        .sub h1 {
+            font-size: 96px
+        }
+
+        .sub .hero {
+            text-align: left
+        }
+
+        .sub .lede {
+            margin: 0;
+            max-width: 760px
+        }
+
+        .c3 {
+            display: flex;
+            gap: 30px;
+            margin-top: 56px
+        }
+
+        .c3>div {
+            flex: 1;
+            border-top: 1px solid #2A2622;
+            padding-top: 24px
+        }
+
+        .c3 small {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #A8563C;
+            font-weight: 500
+        }
+
+        .c3 b {
+            font-family: 'Crimson Text', serif;
+            font-size: 34px;
+            font-weight: 500;
+            display: block;
+            margin: 8px 0
+        }
+
+        .c3 p {
+            font-size: 16px;
+            color: #5C554C
+        }
+
+        .prod {
+            display: flex;
+            gap: 70px;
+            align-items: center;
+            padding: 80px 96px
+        }
+
+        .prod .pi {
+            flex: 1;
+            height: 340px;
+            border-radius: 6px
+        }
+
+        .prod .pt {
+            flex: 1
+        }
+
+        .prod h2 {
+            font-size: 78px;
+            margin: 10px 0 16px
+        }
+
+        .box {
+            border: 1px solid #D9CFBE;
+            border-radius: 8px;
+            padding: 30px;
+            background: #fff;
+            font-size: 16px;
+            color: #4A443D
+        }
+
+        .box b {
+            font-family: 'Crimson Text', serif;
+            font-size: 28px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+            color: #2A2622
+        }
+
+        .srch {
+            margin-top: 34px;
+            max-width: 720px;
+            border: 1.5px solid #2A2622;
+            border-radius: 99px;
+            padding: 20px 30px;
+            font-size: 20px;
+            color: #8A8176;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .fld {
+            border-bottom: 1.5px solid #CFC6B8;
+            padding: 16px 0;
+            color: #8A8176;
+            font-size: 17px;
+            margin-top: 10px
+        }
+
+        .chips {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap
+        }
+
+        .chips span {
+            padding: 9px 20px;
+            border: 1px solid #CFC6B8;
+            border-radius: 99px;
+            font-size: 14px
+        }
+
+        .chips .on {
+            background: #2A2622;
+            color: #FFFDF9
+        }
+
+        .ph {
+            height: 230px;
+            border-radius: 6px;
+            background: #E9DFCF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: #8A8176;
+            margin-bottom: 16px
+        }
+
+        .row {
+            display: flex;
+            gap: 30px
+        }
+
+        .row>* {
+            flex: 1
+        }
+
+        .lst div {
+            display: flex;
+            justify-content: space-between;
+            padding: 22px 0;
+            border-bottom: 1px solid #D9CFBE;
+            font-family: 'Crimson Text', serif;
+            font-size: 30px
+        }
+
+        .lst span {
+            font-family: 'DM Sans';
+            font-size: 14px;
+            color: #8A8176
+        }
+
+        nav {
+            gap: 28px
+        }
+
+        .ways a {
+            font-size: 32px
+        }
+
+        @media(max-width:900px) {
+            nav {
+                flex-wrap: wrap;
+                padding: 20px 24px;
+                gap: 16px
+            }
+
+            .hero,
+            .trust,
+            section,
+            .quote,
+            footer,
+            .prod,
+            .sub .hero {
+                padding-left: 24px;
+                padding-right: 24px
+            }
+
+            h1,
+            .sub h1 {
+                font-size: 64px
+            }
+
+            h2 {
+                font-size: 44px
+            }
+
+            .two,
+            .fam,
+            .eng,
+            .trust,
+            .c3,
+            .row,
+            .prod,
+            .ways {
+                flex-direction: column;
+                gap: 30px
+            }
+
+            .photo {
+                margin: 30px 24px 0;
+                height: 300px
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav><a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 34 34">
+                <path d="M17 30V15" stroke="#A8563C" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M17 18C17 11 12 9 6 10c0 6 5 9 11 8Z" fill="#B9C2A0" />
+                <path d="M17 15c0-6 5-8 11-7 0 6-5 8-11 7Z" fill="#A8563C" />
+            </svg>XSEED</a><a data-r="philosophy" href="#philosophy">Our philosophy</a><a data-r="method"
+            href="#method">The Method</a><a data-r="products" href="#products">Products</a><a data-r="parents"
+            href="#parents">Parents</a><a data-r="schools" href="#schools">Schools</a><a data-r="talent"
+            href="#talent">Talent</a><a data-r="partners" href="#partners">Partners</a><a data-r="stories"
+            href="#stories">Stories</a><span class="sm">English ▾</span><a class="hello" href="#contact">Say hello</a>
+    </nav>
+    <div class="v" id="v-home">
+        <div class="">
+            <div class="hero">
+                <div class="eb">XSEED EDUCATION</div>
+                <h1>Foundation<br>for <em>life.</em></h1>
+                <p class="lede">We help children think clearly, speak up, and learn with quiet confidence. One method,
+                    trusted in thousands of classrooms.</p>
+                <div class="links"><a href="#method"><span>See how it works</span></a><a href="#products"><span>Meet our
+                            programmes</span></a></div>
+            </div>
+            <div class="photo"><svg width="100%" height="100%" viewBox="0 0 1248 560"
+                    preserveAspectRatio="xMidYMid slice">
+                    <defs>
+                        <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#F6EBD8" />
+                            <stop offset="1" stop-color="#EBDCC3" />
+                        </linearGradient>
+                        <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#FFF6DC" stop-opacity=".75" />
+                            <stop offset="1" stop-color="#FFF6DC" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="1248" height="560" fill="url(#w)" />
+                    <rect y="430" width="1248" height="130" fill="#CDB896" />
+                    <rect x="140" y="70" width="230" height="250" rx="6" fill="#FFFDF9" stroke="#B9A582"
+                        stroke-width="6" />
+                    <rect x="152" y="82" width="100" height="110" fill="#D6E6E4" />
+                    <rect x="258" y="82" width="100" height="110" fill="#D6E6E4" />
+                    <rect x="152" y="198" width="100" height="110" fill="#D6E6E4" />
+                    <rect x="258" y="198" width="100" height="110" fill="#D6E6E4" />
+                    <polygon points="370,110 760,430 560,430 370,260" fill="url(#b)" />
+                    <rect x="820" y="130" width="330" height="10" fill="#9C7752" />
+                    <rect x="835" y="84" width="22" height="46" fill="#A8563C" />
+                    <rect x="860" y="96" width="18" height="34" fill="#B9C2A0" />
+                    <rect x="881" y="76" width="24" height="54" fill="#3E5A80" />
+                    <rect x="908" y="100" width="20" height="30" fill="#E6B94F" />
+                    <rect x="820" y="230" width="330" height="10" fill="#9C7752" />
+                    <rect x="840" y="190" width="24" height="40" fill="#E6B94F" />
+                    <rect x="868" y="178" width="20" height="52" fill="#A8563C" />
+                    <rect x="892" y="200" width="26" height="30" fill="#B9C2A0" />
+                    <path d="M420 30 Q640 80 860 30" stroke="#A8563C" stroke-width="2" fill="none" />
+                    <polygon points="470,50 490,50 480,78" fill="#E6B94F" />
+                    <polygon points="540,62 560,62 550,90" fill="#B9C2A0" />
+                    <polygon points="610,68 630,68 620,96" fill="#A8563C" />
+                    <polygon points="680,66 700,66 690,94" fill="#3E5A80" />
+                    <polygon points="750,58 770,58 760,86" fill="#E6B94F" />
+                    <polygon points="820,46 840,46 830,74" fill="#B9C2A0" />
+                    <g transform="translate(560 380) scale(1.5)">
+                        <rect x="-28" y="-40" width="56" height="70" rx="22" fill="#A8563C" />
+                        <rect x="-6" y="-48" width="12" height="14" fill="#8A5A3C" />
+                        <circle cy="-64" r="23" fill="#8A5A3C" />
+                        <path d="M-26 -60C-34 -100 34 -100 26 -60L26 -34 20 -34C22 -80 -22 -80 -20 -34L-26 -34Z"
+                            fill="#2A2622" />
+                        <circle cx="-8" cy="-62" r="2.4" fill="#2A2622" />
+                        <circle cx="8" cy="-62" r="2.4" fill="#2A2622" />
+                        <path d="M-6 -52Q0 -47 6 -52" stroke="#2A2622" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                    <g transform="translate(700 372) scale(1.55)">
+                        <rect x="-28" y="-40" width="56" height="70" rx="22" fill="#3E5A80" />
+                        <rect x="-6" y="-48" width="12" height="14" fill="#C99A72" />
+                        <circle cy="-64" r="23" fill="#C99A72" />
+                        <path d="M-24 -70C-22 -98 22 -98 24 -70C14 -82 -14 -82 -24 -70Z" fill="#4A3426" />
+                        <circle cx="-8" cy="-62" r="2.4" fill="#2A2622" />
+                        <circle cx="8" cy="-62" r="2.4" fill="#2A2622" />
+                        <path d="M-6 -52Q0 -47 6 -52" stroke="#2A2622" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                    <g transform="translate(840 380) scale(1.5)">
+                        <rect x="-28" y="-40" width="56" height="70" rx="22" fill="#B9C2A0" />
+                        <rect x="-6" y="-48" width="12" height="14" fill="#E1B48C" />
+                        <circle cy="-64" r="23" fill="#E1B48C" />
+                        <path d="M-25 -62C-30 -102 30 -102 25 -62C20 -86 -20 -86 -25 -62Z" fill="#2A2622" />
+                        <circle cx="0" cy="-96" r="9" fill="#2A2622" />
+                        <circle cx="-8" cy="-62" r="2.4" fill="#2A2622" />
+                        <circle cx="8" cy="-62" r="2.4" fill="#2A2622" />
+                        <path d="M-6 -52Q0 -47 6 -52" stroke="#2A2622" stroke-width="2" fill="none"
+                            stroke-linecap="round" />
+                    </g>
+                    <ellipse cx="700" cy="440" rx="270" ry="38" fill="#B08A63" />
+                    <rect x="430" y="440" width="540" height="22" fill="#9C7752" />
+                    <rect x="600" y="418" width="70" height="30" rx="3" fill="#FFFDF9" />
+                    <rect x="720" y="420" width="60" height="26" rx="3" fill="#E6B94F" />
+                    <rect x="820" y="418" width="70" height="30" rx="3" fill="#FFFDF9" />
+                    <g transform="translate(330 470)">
+                        <rect x="-34" y="-190" width="68" height="150" rx="26" fill="#A8563C" />
+                        <rect x="-26" y="-60" width="22" height="100" rx="8" fill="#3A3530" />
+                        <rect x="4" y="-60" width="22" height="100" rx="8" fill="#3A3530" />
+                        <circle cy="-218" r="32" fill="#C99A72" />
+                        <path d="M-36 -212C-44 -270 44 -270 36 -212L40 -170 28 -170C34 -240 -34 -240 -28 -170L-40 -170Z"
+                            fill="#2A2622" />
+                        <circle cx="-11" cy="-216" r="3" fill="#2A2622" />
+                        <circle cx="11" cy="-216" r="3" fill="#2A2622" />
+                        <path d="M-8 -202Q0 -196 8 -202" stroke="#2A2622" stroke-width="2.4" fill="none"
+                            stroke-linecap="round" />
+                        <rect x="26" y="-150" width="70" height="14" rx="7" fill="#C99A72"
+                            transform="rotate(-18 26 -150)" />
+                    </g>
+                    <g transform="translate(1110 480)">
+                        <rect x="-20" y="-60" width="40" height="60" rx="6" fill="#A8563C" />
+                        <path d="M0 -60C-40 -100 -50 -150 -30 -190C-10 -150 0 -110 0 -60Z" fill="#7C8F62" />
+                        <path d="M0 -60C40 -110 50 -160 34 -200C10 -160 0 -110 0 -60Z" fill="#9BAE7E" />
+                    </g>
+                </svg>
+                <div class="cap">Illustration for layout · replace with a real classroom photograph</div>
+            </div>
+            <div class="trust">
+                <div><b>250,000</b><span>children learning with XSEED</span></div>
+                <div><b>500</b><span>schools across India</span></div>
+                <div><b>61,000+</b><span>children tested in the 2022 XSEED results report</span></div>
+                <div><b>+21%</b><span>stronger than non-XSEED peers on the same test</span></div>
+            </div>
+
+            <section id="method">
+                <div class="two">
+                    <h2>The thinking behind every programme.</h2>
+                    <div>
+                        <p class="big">The XSEED Method is how we teach children to think: ask better questions, use
+                            their own words, stay with a hard problem. It is the engine underneath everything we make.
+                        </p>
+                        <p class="big" style="margin-top:22px;font-size:19px;color:#6A6258">It has been studied at
+                            Harvard Business School and MIT, and tested on tens of thousands of children.</p>
+                    </div>
+                </div>
+                <div class="eng">
+                    <div><small>01</small><b>Start with the child</b>
+                        <p>Learning begins with how each child thinks, not with the syllabus.</p>
+                    </div>
+                    <div><small>02</small><b>Equip the adult</b>
+                        <p>Teachers and parents get the tools and the confidence to guide.</p>
+                    </div>
+                    <div><small>03</small><b>Check that learning happens</b>
+                        <p>Simple evidence shows what is working, so we can keep improving.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="two" style="align-items:flex-end">
+                    <h2>One lesson, in four steps.</h2>
+                    <p class="big" style="max-width:430px">This is what changes for your child, in an ordinary lesson. [
+                        Illustrative: to be replaced with a real lesson film ]</p>
+                </div>
+                <div class="fam" style="margin-top:60px">
+                    <div class="car">
+                        <div class="img"
+                            style="height:220px;background:#F1E3B8;display:flex;align-items:center;justify-content:center;font-family:Crimson Text,serif;font-size:96px;color:#2A2622">
+                            ?</div><small>STEP 1</small>
+                        <h3 style="font-size:34px">Child asks</h3>
+                        <p>A question comes first. The child leads the thinking.</p>
+                    </div>
+                    <div class="car">
+                        <div class="img"
+                            style="height:220px;background:#E8C9C0;display:flex;align-items:center;justify-content:center;font-family:Crimson Text,serif;font-size:96px;color:#2A2622">
+                            “</div><small>STEP 2</small>
+                        <h3 style="font-size:34px">Child explains</h3>
+                        <p>In their own words, out loud, to the class.</p>
+                    </div>
+                    <div class="car">
+                        <div class="img"
+                            style="height:220px;background:#D6E2D0;display:flex;align-items:center;justify-content:center;font-family:Crimson Text,serif;font-size:96px;color:#2A2622">
+                            ✎</div><small>STEP 3</small>
+                        <h3 style="font-size:34px">Child tries alone</h3>
+                        <p>A short task, without the teacher stepping in.</p>
+                    </div>
+                    <div class="car">
+                        <div class="img"
+                            style="height:220px;background:#D5DDEB;display:flex;align-items:center;justify-content:center;font-family:Crimson Text,serif;font-size:96px;color:#2A2622">
+                            ✓</div><small>STEP 4</small>
+                        <h3 style="font-size:34px">Teacher checks</h3>
+                        <p>A quick check shows who understood, and who needs help.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section style="background:#F8F2E8">
+                <div class="two" style="align-items:flex-end">
+                    <h2>Four ways<br>into XSEED.</h2>
+                    <p class="big" style="max-width:430px">One method, four doors. Each brand has its own character and
+                        its own home online.</p>
+                </div>
+                <div class="fam brand-cards" style="gap:22px">
+                    <div class="car">
+                        <div class="img">
+                            <span class="ins">THE METHOD</span>
+                            <img src="assets/xseed-method-easel.webp"
+                                alt="The XSEED Method on an easel, showing Aim, Action, Analysis, Application and Assessment."
+                                loading="lazy" decoding="async">
+                        </div>
+                        <small>FOR PARENTS, TEACHERS AND LEADERS</small>
+                        <h3 style="font-size:36px">XSEED Method</h3>
+                        <p>Courses that teach the Method.</p><span class="go">Learn the Method →</span>
+                    </div>
+                    <div class="car">
+                        <div class="img">
+                            <span class="ins">POWERED BY XSEED</span>
+                            <img src="assets/superteacher-learning-set.webp"
+                                alt="XSEED Solution 5 kit and science book beside the Super Teacher apps for teachers and parents."
+                                loading="lazy" decoding="async">
+                        </div>
+                        <small>FOR SCHOOLS</small>
+                        <h3 style="font-size:36px">SuperTeacher</h3>
+                        <p>Better teaching in every classroom.</p><span class="go">Visit SuperTeacher →</span>
+                    </div>
+                    <div class="car">
+                        <div class="img">
+                            <span class="ins">POWERED BY XSEED</span>
+                            <img src="assets/masteredge-science-kit.webp"
+                                alt="MasterEdge Grade 4 Science mastery book and the Light and Shadows lesson on a laptop."
+                                loading="lazy" decoding="async">
+                        </div>
+                        <small>FOR PREMIUM SCHOOLS</small>
+                        <h3 style="font-size:36px">MasterEdge</h3>
+                        <p>A mastery-based programme for leading schools.</p><span class="go">Visit MasterEdge →</span>
+                    </div>
+                    <div class="car">
+                        <div class="img">
+                            <span class="ins">POWERED BY XSEED</span>
+                            <img src="assets/confiidence-books.webp"
+                                alt="Confiidence course books and open workbooks displayed on a table."
+                                loading="lazy" decoding="async">
+                        </div>
+                        <small>FOR PARENTS</small>
+                        <h3 style="font-size:36px">Confiidence School</h3>
+                        <p>An online school with a human mentor.</p><span class="go">Visit Confiidence School →</span>
+                    </div>
+                </div>
+            </section>
+            
+            <section style="background:#F8F2E8">
+                <h2>What parents notice at home.</h2>
+                <div class="c3">
+                    <div><b style="font-size:30px;font-style:italic">“[ A short parent quote: speaks up, reads aloud,
+                            does homework alone ]”</b>
+                        <p>[ Parent name, city ]</p>
+                    </div>
+                    <div><b style="font-size:30px;font-style:italic">“[ A short parent quote: speaks up, reads aloud,
+                            does homework alone ]”</b>
+                        <p>[ Parent name, city ]</p>
+                    </div>
+                    <div><b style="font-size:30px;font-style:italic">“[ A short parent quote: speaks up, reads aloud,
+                            does homework alone ]”</b>
+                        <p>[ Parent name, city ]</p>
+                    </div>
+                </div>
+            </section>
+
+            <div class="trust"
+                style="justify-content:center;gap:90px;padding:46px 96px;border-top:0;align-items:center"><span
+                    class="eb" style="color:#8A8176">STUDIED AT</span><b style="font-size:30px">Harvard Business
+                    School</b><b style="font-size:30px">MIT Legatum Center</b></div>
+            <section>
+                <h2>Where would you like to begin?</h2>
+                <div class="ways"><a href="#parents">I'm a parent<span>→</span></a><a href="#schools">I lead a
+                        school<span>→</span></a><a href="#talent">I'd like to join<span>→</span></a><a
+                        href="#partners">I'd like to partner<span>→</span></a></div>
+            </section>
+            <div class="quote">
+                <h2>“[ A parent or school leader, in their own words. Approved and consented. ]”</h2>
+                <p>Name, city · Read more stories →</p>
+            </div>
+        </div>
+    </div>
+    <div class="v" id="v-philosophy">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">OUR PHILOSOPHY</div>
+                <h1>A foundation,<br>not just <em>marks.</em></h1>
+                <p class="lede">We want every child to grow in confidence, curiosity and character. Marks matter. They
+                    are not the whole story.</p>
+            </div>
+            <section style="">
+                <div class="two">
+                    <h2>Why we do this</h2>
+                    <p class="big">[ Two or three short, personal paragraphs from the founder: who we are, what we want
+                        for your child, and why it matters. Plain words, no jargon. ]</p>
+                </div>
+                <div class="c3">
+                    <div><small>01</small><b>Care</b>
+                        <p>Every child and every adult treated as someone who matters.</p>
+                    </div>
+                    <div><small>02</small><b>Rigour</b>
+                        <p>High standards, applied with warmth and evidence.</p>
+                    </div>
+                    <div><small>03</small><b>Humility</b>
+                        <p>We keep learning from classrooms and from families.</p>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <h2>What makes the Method different</h2>
+                <p class="big" style="margin-top:20px;max-width:780px">It gets excellent teaching from ordinary
+                    teachers, through six habits of the classroom.</p>
+                <div class="chips"><span>Experience</span><span>Reflection</span><span>Dialogue</span><span>The
+                        scientific process</span><span>Rigorous practice</span><span>Skills-based assessment</span>
+                </div>
+            </section>
+            <section style="">
+                <h2>Learn the Method</h2>
+                <p class="big" style="margin-top:20px;max-width:780px">A course for every adult who shapes a child.
+                    Register your interest.</p>
+                <div class="c3">
+                    <div><small>01</small><b>For parents</b>
+                        <p>Teach and guide your child at home.</p>
+                    </div>
+                    <div><small>02</small><b>For teachers</b>
+                        <p>Bring the Method into your classroom.</p>
+                    </div>
+                    <div><small>03</small><b>For leaders</b>
+                        <p>Build a school or team around it.</p>
+                    </div>
+                </div>
+            </section>
+            <div class="quote">
+                <h2 style="font-style:normal;font-size:56px">See it in daily practice</h2>
+                <p style="font-size:19px;color:#5C554C">The four brands built on the Method.</p>
+                <p><a class="hello" style="display:inline-block;margin-top:10px" href="#products">Meet the brands</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="v" id="v-products">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">OUR BRANDS</div>
+                <h1>Four ways<br>into <em>XSEED.</em></h1>
+                <p class="lede">One method, four doors. Each brand has its own character and its own home online.</p>
+            </div>
+            <div class="prod" style="background:#F1E3B8;color:#2A2622">
+                <div class="pt">
+                    <div class="eb" style="color:#2A2622;opacity:.75">FOR PARENTS, TEACHERS AND LEADERS</div>
+                    <h2>XSEED Method</h2>
+                    <p class="big" style="color:#2A2622">Courses that teach the Method, in three versions.</p>
+                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #2A2622;display:inline-block">
+                        Learn more →</p>
+                </div>
+                <div class="pi" style="background:#E6D08F"></div>
+            </div>
+            <div class="prod" style="background:#E6B94F;color:#2A2622">
+                <div class="pt">
+                    <div class="eb" style="color:#2A2622;opacity:.75">FOR SCHOOLS</div>
+                    <h2>SuperTeacher</h2>
+                    <p class="big" style="color:#2A2622">Better teaching in every classroom, for growing schools.</p>
+                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #2A2622;display:inline-block">
+                        Learn more →</p>
+                </div>
+                <div class="pi" style="background:#D9A53A"></div>
+            </div>
+            <div class="prod" style="background:#2E3F6E;color:#FFFDF9">
+                <div class="pt">
+                    <div class="eb" style="color:#FFFDF9;opacity:.75">FOR PREMIUM SCHOOLS</div>
+                    <h2>MasterEdge</h2>
+                    <p class="big" style="color:#FFFDF9">A mastery-based programme for leading schools.</p>
+                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #FFFDF9;display:inline-block">
+                        Learn more →</p>
+                </div>
+                <div class="pi" style="background:#C9A24B"></div>
+            </div>
+            <div class="prod" style="background:#E8C9C0;color:#2A2622">
+                <div class="pt">
+                    <div class="eb" style="color:#2A2622;opacity:.75">FOR PARENTS</div>
+                    <h2>Confiidence School</h2>
+                    <p class="big" style="color:#2A2622">An online school with a human mentor. Choose your hours. A
+                        small physical school may follow in one or two places, and schools can bring it in too.</p>
+                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #2A2622;display:inline-block">
+                        Learn more →</p>
+                </div>
+                <div class="pi" style="background:#D9A99C"></div>
+            </div>
+            <div class="quote">
+                <h2 style="font-style:normal;font-size:56px">Not sure which fits?</h2>
+                <p style="font-size:19px;color:#5C554C">Tell us about your child or your school and we will point you
+                    the right way.</p>
+                <p><a class="hello" style="display:inline-block;margin-top:10px" href="#contact">Say hello</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="v" id="v-parents">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">FOR PARENTS · CONFIIDENCE SCHOOL</div>
+                <h1>A school for the <em>21st century.</em></h1>
+                <p class="lede">Online, with a human mentor. Choose the hours that suit your child.</p>
+            </div>
+            <section style="">
+                <div class="c3">
+                    <div><small>01</small><b>Online and live</b>
+                        <p>Small groups of about ten children, taught by a real mentor.</p>
+                    </div>
+                    <div><small>02</small><b>Your hours</b>
+                        <p>Choose low, medium or high hours, to fit your family.</p>
+                    </div>
+                    <div><small>03</small><b>Everything included</b>
+                        <p>Books, AI help and regular assessment reports.</p>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <h2>A week in the life</h2>
+                <div class="c3">
+                    <div><small>MON</small>
+                        <div class="ph" style="margin-top:14px">Photo or film</div>
+                        <p>[ What the child does ]</p>
+                    </div>
+                    <div><small>WED</small>
+                        <div class="ph" style="margin-top:14px">Photo or film</div>
+                        <p>[ What the child does ]</p>
+                    </div>
+                    <div><small>FRI</small>
+                        <div class="ph" style="margin-top:14px">Photo or film</div>
+                        <p>[ What the child does ]</p>
+                    </div>
+                </div>
+            </section>
+            <section style="">
+                <h2 style="font-size:52px">Parents often ask</h2>
+                <div class="lst" style="margin-top:30px">
+                    <div>Is this a replacement for school?<span>+</span></div>
+                    <div>How many hours will my child need?<span>+</span></div>
+                    <div>Who is the mentor?<span>+</span></div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <div class="two">
+                    <div>
+                        <h2>Join us</h2>
+                        <p class="big" style="margin-top:20px">We reply within [ X hours ].</p>
+                    </div>
+                    <div>
+                        <div class="fld">Your name</div>
+                        <div class="fld">Your child’s age</div>
+                        <div class="fld">Country</div>
+                        <div class="fld">Hours you are interested in</div>
+                        <div class="fld">Phone or email</div>
+                        <p style="margin-top:28px"><span class="hello" style="display:inline-block">Send request</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="v" id="v-schools">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">FOR SCHOOLS</div>
+                <h1>Parents who see XSEED, <em>stay.</em></h1>
+                <p class="lede">Evidence from tens of thousands of children, and a partnership that sets honest
+                    expectations on delivery.</p>
+            </div>
+            <div class="trust" style="border-top:1px solid #E6DECF">
+                <div><b>250,000</b><span>children learning with XSEED</span></div>
+                <div><b>500</b><span>schools across India</span></div>
+                <div><b>61,000+</b><span>children tested in 2022</span></div>
+                <div><b>+21%</b><span>stronger than non-XSEED peers</span></div>
+            </div>
+            <section style="background:#F8F2E8">
+                <h2>Our programmes for schools</h2>
+                <div class="c3">
+                    <div><small>01</small><b>SuperTeacher</b>
+                        <p>For growing schools.</p>
+                    </div>
+                    <div><small>02</small><b>MasterEdge</b>
+                        <p>For premium schools.</p>
+                    </div>
+                    <div><small>03</small><b>Confiidence School</b>
+                        <p>Bring it into your school.</p>
+                    </div>
+                </div>
+            </section>
+            <section style="">
+                <h2>How delivery works</h2>
+                <div class="c3">
+                    <div><small>STEP 1</small><b>Assess</b>
+                        <p>[ Short description and timeline ]</p>
+                    </div>
+                    <div><small>STEP 2</small><b>Onboard</b>
+                        <p>[ Short description and timeline ]</p>
+                    </div>
+                    <div><small>STEP 3</small><b>Deliver</b>
+                        <p>[ Short description and timeline ]</p>
+                    </div>
+                    <div><small>STEP 4</small><b>Support</b>
+                        <p>[ Short description and timeline ]</p>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <div class="two">
+                    <div>
+                        <h2>Talk to us</h2>
+                        <p class="big" style="margin-top:20px">We reply within [ X hours ].</p>
+                    </div>
+                    <div>
+                        <div class="fld">School name</div>
+                        <div class="fld">Your name and role</div>
+                        <div class="fld">City</div>
+                        <div class="fld">Phone or email</div>
+                        <div class="fld">Number of students</div>
+                        <p style="margin-top:28px"><span class="hello" style="display:inline-block">Send enquiry</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="v" id="v-talent">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">FOR TALENT</div>
+                <h1>Work that <em>matters.</em></h1>
+                <p class="lede">Join a mission-led team reshaping how children learn across Asia.</p>
+            </div>
+            <section style="">
+                <div class="c3">
+                    <div><small>01</small><b>Purpose</b>
+                        <p>Work that shapes children’s futures.</p>
+                    </div>
+                    <div><small>02</small><b>Standards</b>
+                        <p>A high bar, with real support.</p>
+                    </div>
+                    <div><small>03</small><b>Growth</b>
+                        <p>Room to learn and lead.</p>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <h2>The people</h2>
+                <div class="c3">
+                    <div>
+                        <div class="ph">Photo</div><b style="font-size:26px">[ First name ]</b>
+                        <p>[ Role, one-line bio ]</p>
+                    </div>
+                    <div>
+                        <div class="ph">Photo</div><b style="font-size:26px">[ First name ]</b>
+                        <p>[ Role, one-line bio ]</p>
+                    </div>
+                    <div>
+                        <div class="ph">Photo</div><b style="font-size:26px">[ First name ]</b>
+                        <p>[ Role, one-line bio ]</p>
+                    </div>
+                </div>
+            </section>
+            <section style="">
+                <h2>Open roles</h2>
+                <div class="lst" style="margin-top:30px">
+                    <div>[ Role title ]<span>[ Location ] · [ Team ]</span></div>
+                    <div>[ Role title ]<span>[ Location ] · [ Team ]</span></div>
+                    <div>[ Role title ]<span>[ Location ] · [ Team ]</span></div>
+                </div>
+            </section>
+            <div class="quote">
+                <h2 style="font-style:normal;font-size:56px">Don’t see your role?</h2>
+                <p style="font-size:19px;color:#5C554C">Tell us who you are and what you want to build.</p>
+                <p><a class="hello" style="display:inline-block;margin-top:10px" href="#contact">Send your profile</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="v" id="v-stories">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">STORIES · MILESTONES · NEWS</div>
+                <h1>The people behind <em>the numbers.</em></h1>
+                <p class="lede">Hear from parents, schools and teachers, and follow what is new.</p>
+            </div>
+            <section style="">
+                <div class="chips" style="margin-top:0"><span class="on">All</span><span class="">Parents</span><span
+                        class="">Schools</span><span class="">Teachers</span><span class="">Milestones</span><span
+                        class="">News</span></div>
+                <div class="c3">
+                    <div>
+                        <div class="ph">Photo or film</div><b style="font-size:28px">“[ Short quote ]”</b>
+                        <p>Name, city</p>
+                    </div>
+                    <div>
+                        <div class="ph">Photo or film</div><b style="font-size:28px">“[ Short quote ]”</b>
+                        <p>Name, city</p>
+                    </div>
+                    <div>
+                        <div class="ph">Photo or film</div><b style="font-size:28px">“[ Short quote ]”</b>
+                        <p>Name, city</p>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <h2>Latest news</h2>
+                <div class="lst" style="margin-top:30px">
+                    <div>[ Headline ]<span>[ Date ]</span></div>
+                    <div>[ Headline ]<span>[ Date ]</span></div>
+                    <div>[ Headline ]<span>[ Date ]</span></div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="v" id="v-contact">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">SAY HELLO</div>
+                <h1>Tell us <em>who you are.</em></h1>
+                <p class="lede">We will point you to the right person. We reply within [ X hours ].</p>
+            </div>
+            <section style="">
+                <div class="two">
+                    <div>
+                        <div class="box"><b>WhatsApp first</b>India [ number ] · Singapore [ number ]</div>
+                        <div class="box" style="margin-top:20px"><b>Email and phone</b>[ email ] · [ phone ]</div>
+                    </div>
+                    <div>
+                        <div class="fld">I am a… (parent / school / talent)</div>
+                        <div class="fld">Name</div>
+                        <div class="fld">Phone or email</div>
+                        <div class="fld">Country</div>
+                        <div class="fld">Message</div>
+                        <p style="margin-top:28px"><span class="hello" style="display:inline-block">Send</span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="v" id="v-partners">
+        <div class="sub">
+            <div class="hero">
+                <div class="eb">PARTNERS</div>
+                <h1>Run a Confiidence<br><em>micro-school.</em></h1>
+                <p class="lede">Register your interest in running a small local Confiidence School in your city. We are
+                    starting with one or two places of our own first.</p>
+            </div>
+            <section style="background:#F8F2E8">
+                <h2>What a micro-school is</h2>
+                <div class="c3">
+                    <div><small>01</small><b>Small and local</b>
+                        <p>A room, a mentor and a group of children.</p>
+                    </div>
+                    <div><small>02</small><b>Powered by the Method</b>
+                        <p>Books, AI and assessment from XSEED.</p>
+                    </div>
+                    <div><small>03</small><b>Yours to run</b>
+                        <p>[ Partner model to be confirmed ]</p>
+                    </div>
+                </div>
+            </section>
+            <section style="">
+                <h2>How it works</h2>
+                <div class="c3">
+                    <div><small>STEP 1</small><b>Apply</b>
+                        <p>[ Short description ]</p>
+                    </div>
+                    <div><small>STEP 2</small><b>Conversation</b>
+                        <p>[ Short description ]</p>
+                    </div>
+                    <div><small>STEP 3</small><b>Training</b>
+                        <p>[ Short description ]</p>
+                    </div>
+                    <div><small>STEP 4</small><b>Launch</b>
+                        <p>[ Short description ]</p>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#F8F2E8">
+                <div class="two">
+                    <div>
+                        <h2>Register your interest</h2>
+                        <p class="big" style="margin-top:20px">We reply within [ X hours ].</p>
+                    </div>
+                    <div>
+                        <div class="fld">Your name</div>
+                        <div class="fld">City and country</div>
+                        <div class="fld">Your background</div>
+                        <div class="fld">Phone or email</div>
+                        <p style="margin-top:28px"><span class="hello" style="display:inline-block">Send interest</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <footer><span><b style="font-family:'Crimson Text',serif;font-size:20px;letter-spacing:2px;color:#2A2622">XSEED</b>
+            &nbsp;Foundation for life · Singapore</span><span><a href="#philosophy">Our philosophy</a> · <a
+                href="#method">The Method</a> · <a href="#products">Products</a> · <a href="#parents">Parents</a> · <a
+                href="#schools">Schools</a> · <a href="#talent">Talent</a> · <a href="#partners">Partners</a> · <a
+                href="#stories">Stories</a> · <a href="#contact">Contact</a></span><span>© XSEED Education</span>
+    </footer>
+    <script>function r() { var h = location.hash.slice(1) || 'home', m = h === 'method', t = m ? 'home' : h; if (!V[t]) t = 'home'; document.querySelectorAll('.v').forEach(function (e) { e.classList.toggle('on', e.id === 'v-' + t) }); document.querySelectorAll('nav a[data-r]').forEach(function (a) { a.classList.toggle('on', a.dataset.r === h) }); if (m) { var e = document.getElementById('method'); if (e) e.scrollIntoView() } else scrollTo(0, 0) } var V = { home: 1, philosophy: 1, products: 1, parents: 1, schools: 1, talent: 1, stories: 1, contact: 1, partners: 1 }; addEventListener('hashchange', r); r();</script>
+</body>
+
+</html>
