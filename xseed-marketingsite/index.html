@@ -866,7 +866,8 @@
         .quote {
             padding: 130px 96px;
             text-align: center;
-            background: #F4EBDD
+            background: #F4EBDD;
+            margin-bottom: 6rem;
         }
 
         .quote h2 {
@@ -1161,6 +1162,457 @@
                 gap: 12px
             }
         }
+
+        #v-philosophy {
+            --philosophy-rule: #d8d0c3;
+            color: #25231f;
+        }
+
+        #v-philosophy .hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 30px;
+        }
+
+        #v-philosophy .hero h1 {
+            font-size: clamp(50px, 6.65vw, 96px);
+        }
+
+        #v-philosophy .hero .lede {
+            font-size: clamp(17px, 1.6vw, 23px);
+        }
+
+        #v-philosophy .philosophy-feature {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 30px;
+        }
+
+        #v-philosophy .hero .eb,
+        #v-philosophy :is(.hero h1, section h2, .quote h2, .course-interest h2) em,
+        #v-philosophy .car small {
+            color: var(--xseed-crimson);
+        }
+
+        #v-philosophy .hero .eb {
+            font-weight: 800;
+        }
+
+        #v-philosophy .big {
+            max-width: 42ch;
+            color: #46423b;
+            font-size: clamp(17px, 1.6vw, 24px);
+            line-height: 1.53;
+        }
+
+        #v-philosophy figure {
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        #v-philosophy .philosophy-hero-image {
+            aspect-ratio: 3 / 2;
+        }
+
+        #v-philosophy .philosophy-curved-image {
+            border-radius: 0;
+            clip-path: url(#philosophy-photo-curve);
+        }
+
+        #v-philosophy .philosophy-habits .philosophy-curved-image {
+            clip-path: url(#philosophy-habits-curve);
+        }
+
+        #v-philosophy figure img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #v-philosophy section h2,
+        #v-philosophy .quote h2 {
+            font-size: clamp(38px, 4.35vw, 65px);
+            line-height: 1.1;
+        }
+
+        #v-philosophy .quote {
+            background: #faf7f2;
+        }
+
+        #v-philosophy .philosophy-habits {
+            background: #f8f6f0;
+        }
+
+        #v-philosophy #philosophy-values-title {
+            text-align: left;
+        }
+
+        #v-philosophy .philosophy-values-intro {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: clamp(30px, 4.2vw, 68px);
+            max-width: 1140px;
+            margin-inline: auto;
+            margin-top: clamp(24px, 3.4vw, 52px);
+        }
+
+        #v-philosophy .philosophy-founder-portrait {
+            width: 100%;
+            border-radius: 0;
+        }
+
+        #v-philosophy .philosophy-founder-portrait img {
+            height: auto;
+        }
+
+        #v-philosophy .philosophy-founder-label {
+            color: var(--xseed-crimson);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .12em;
+        }
+
+        #v-philosophy .philosophy-values-intro .big {
+            max-width: none;
+            margin-top: 18px;
+            padding: clamp(16px, 2vw, 28px);
+            border-inline-start: 2px solid var(--xseed-crimson);
+            border-radius: 0 12px 12px 0;
+            background: #f8f6f0;
+            line-height: 1.6;
+        }
+
+        #v-philosophy .philosophy-founder-byline {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--philosophy-rule);
+            color: #5c554c;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+
+        #v-philosophy .philosophy-founder-byline strong {
+            display: block;
+            margin-bottom: 6px;
+            color: #25231f;
+            font: 600 clamp(24px, 2.2vw, 32px) / 1.15 'Crimson Text', serif;
+        }
+
+        #v-philosophy .philosophy-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            margin-top: 56px;
+            padding: 0;
+            list-style: none;
+        }
+
+        #v-philosophy .philosophy-cards .car {
+            padding-top: 24px;
+        }
+
+        #v-philosophy .philosophy-course .car {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            border: 1px solid var(--philosophy-rule);
+            border-radius: 10px;
+            background: #faf7f2;
+        }
+
+        #v-philosophy .car .img {
+            height: auto;
+            aspect-ratio: 3 / 2;
+        }
+
+        #v-philosophy .car h3 {
+            margin: 8px 0;
+            font: 600 clamp(26px, 2.55vw, 36px)/1.1 'Crimson Text', serif;
+        }
+
+        #v-philosophy .car p {
+            max-width: 33ch;
+            line-height: 1.5;
+        }
+
+        #v-philosophy :is(.philosophy-habits, .philosophy-course) h2 + .big {
+            margin-top: 20px;
+            max-width: 780px;
+        }
+
+        #v-philosophy .philosophy-habit-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 12px;
+            margin-top: 30px;
+            padding: 0;
+            list-style: none;
+        }
+
+        #v-philosophy .philosophy-habit-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 0;
+            border-top: 1px solid var(--philosophy-rule);
+            font-size: clamp(15px, 1.3vw, 19px);
+            line-height: 1.35;
+        }
+
+        #v-philosophy .philosophy-habit-list svg {
+            width: 21px;
+            height: 21px;
+            flex: none;
+            color: var(--xseed-crimson);
+        }
+
+        #v-philosophy .method-principle-mark {
+            min-height: 44px;
+        }
+
+        #v-philosophy .method-principle-mark small {
+            margin: 0;
+        }
+
+        #v-philosophy .method-principle-mark svg {
+            width: 38px;
+            height: 38px;
+            margin: 0;
+        }
+
+        #v-philosophy .quote h2 {
+            font-style: normal;
+        }
+
+        #v-philosophy .quote p {
+            font-size: clamp(17px, 1.45vw, 21px);
+        }
+
+        #v-philosophy .quote h2 + p {
+            margin-top: 16px;
+        }
+
+        #v-philosophy .quote .hello {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
+
+        #v-philosophy .hello:hover,
+        #v-philosophy .hello:focus-visible {
+            outline: 2px solid var(--xseed-crimson);
+            outline-offset: 4px;
+        }
+
+        @media (901px <= width <= 1200px) {
+            body:has(#v-philosophy.on) > nav {
+                flex-wrap: wrap;
+                gap: 16px;
+                padding-inline: clamp(24px, 5.3vw, 79px);
+            }
+        }
+
+        @media (max-width: 900px) {
+            #v-philosophy :is(.philosophy-feature, .philosophy-cards) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        }
+
+        @media (max-width: 767px) {
+            #v-philosophy .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #v-philosophy .hero h1 {
+                font-size: clamp(42px, 10vw, 64px);
+            }
+
+            #v-philosophy .philosophy-values-intro {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #v-philosophy .philosophy-founder-portrait {
+                width: min(100%, 360px);
+                justify-self: center;
+            }
+        }
+
+        #v-philosophy .philosophy-course .car:has(.course-card-trigger:focus-visible),
+        #v-philosophy .philosophy-course .car:hover {
+            border-color: var(--xseed-crimson);
+        }
+
+        #v-philosophy :is(.course-card-trigger, .course-interest-close, .course-interest-form button) {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        #v-philosophy .course-card-trigger {
+            display: inline-flex;
+            align-items: center;
+            align-self: flex-start;
+            gap: 8px;
+            min-height: 44px;
+            margin-top: auto;
+            padding: 12px 0 0;
+            border: 0;
+            background: transparent;
+            color: var(--xseed-crimson);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        #v-philosophy .course-card-trigger::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        #v-philosophy .course-card-trigger span:first-child {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        #v-philosophy :is(.course-card-trigger, .course-interest-close, .course-interest-form button):focus-visible {
+            outline: 2px solid var(--xseed-crimson);
+            outline-offset: 3px;
+        }
+
+        #v-philosophy .course-interest {
+            width: min(680px, calc(100% - 32px));
+            max-height: calc(100dvh - 32px);
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--philosophy-rule);
+            border-radius: 16px;
+            background: #fffdf9;
+            color: #25231f;
+        }
+
+        #v-philosophy .course-interest::backdrop {
+            background: rgb(37 35 31 / .55);
+        }
+
+        body:has(#course-interest[open]) {
+            overflow: hidden;
+        }
+
+        #v-philosophy .course-interest-body {
+            position: relative;
+            padding: clamp(24px, 6vw, 56px);
+        }
+
+        #v-philosophy .course-interest h2 {
+            padding-inline-end: 32px;
+            font-size: clamp(36px, 5vw, 54px);
+        }
+
+        #v-philosophy .course-interest-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 1px solid var(--philosophy-rule);
+            border-radius: 50%;
+            background: #fffdf9;
+            color: inherit;
+        }
+
+        #v-philosophy .course-interest-close svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        #v-philosophy .course-interest-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px 24px;
+            margin-top: clamp(24px, 5vw, 36px);
+            font-size: 15px;
+        }
+
+        #v-philosophy .course-interest-form label {
+            display: grid;
+            gap: 8px;
+        }
+
+        #v-philosophy .course-interest-form :is(input:not([type="checkbox"]), select) {
+            width: 100%;
+            min-width: 0;
+            min-height: 50px;
+            padding: 10px 14px;
+            border: 1px solid #bdb4a7;
+            border-radius: 6px;
+            background: #fffdf9;
+            color: inherit;
+            font: inherit;
+            font-size: 16px;
+        }
+
+        #v-philosophy .course-interest-form :is(input:not([type="checkbox"]), select):focus {
+            border-color: var(--xseed-crimson);
+            outline: none;
+        }
+
+        #v-philosophy .course-interest-consent input:focus-visible {
+            outline: 1px solid var(--xseed-crimson);
+            outline-offset: 0;
+        }
+
+        #v-philosophy .course-interest-form :is(.course-interest-consent, .course-interest-status) {
+            grid-column: 1 / -1;
+        }
+
+        #v-philosophy .course-interest-form .course-interest-consent {
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: start;
+            gap: 10px;
+        }
+
+        #v-philosophy .course-interest-consent input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: var(--xseed-crimson);
+        }
+
+        #v-philosophy .course-interest-form .hello {
+            grid-column: 1 / -1;
+            justify-self: start;
+            min-height: 50px;
+            padding-inline: 30px;
+            border: 0;
+        }
+
+        #v-philosophy .course-interest-form button:disabled {
+            opacity: .65;
+            cursor: default;
+        }
+
+        #v-philosophy .course-interest-status {
+            color: #5c554c;
+        }
+
+        @media (max-width: 540px) {
+            #v-philosophy .course-interest-form {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            #v-philosophy .course-interest-form .hello {
+                justify-self: stretch;
+            }
+        }
+
     </style>
 </head>
 
@@ -1184,7 +1636,7 @@
                             programmes</span></a></div>
             </div>
             <figure class="photo">
-                <img src="assets/Young%20Scientists%20Exploring%20a%20Classroom%20Plant.png" width="1832" height="858"
+                <img src="assets/young-scientists-classroom-uniform-v2.png" width="1831" height="859"
                     alt="A teacher and three children examine a classroom plant through a magnifying glass.">
                 <svg class="photo-sweep" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
@@ -1478,60 +1930,197 @@
         </div>
     </div>
     <div class="v" id="v-philosophy">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <clipPath id="philosophy-photo-curve" clipPathUnits="objectBoundingBox">
+                    <path d="M.027 .418C.047 .267 .163 .096 .291 .051C.457 -.008 .544 .083 .653 .13C.75 .171 .838 .18 .904 .261C.974 .34 .994 .435 .972 .533C.949 .643 .874 .668 .879 .759C.888 .868 .811 .933 .7 .938C.581 .942 .5 .88 .387 .915C.276 .95 .213 .996 .124 .949C.028 .899 .041 .811 .065 .729C.089 .648 .006 .592 .027 .418Z"/>
+                </clipPath>
+                <clipPath id="philosophy-habits-curve" clipPathUnits="objectBoundingBox">
+                    <path d="M.051 .393C.1 .322 .075 .236 .153 .157C.231 .077 .318 .106 .414 .124C.52 .143 .58 .053 .69 .036C.798 .02 .871 .103 .904 .217C.934 .322 .996 .37 .987 .49C.978 .599 .901 .623 .875 .716C.852 .803 .825 .889 .726 .918C.618 .948 .551 .883 .449 .896C.344 .91 .287 .975 .183 .946C.078 .916 .06 .829 .083 .738C.108 .64 .018 .598 .017 .513C.015 .465 .029 .423 .051 .393Z"/>
+                </clipPath>
+            </defs>
+        </svg>
         <div class="sub">
             <div class="hero">
-                <div class="eb">OUR PHILOSOPHY</div>
-                <h1>A foundation,<br>not just <em>marks.</em></h1>
-                <p class="lede">We want every child to grow in confidence, curiosity and character. Marks matter. They
-                    are not the whole story.</p>
+                <div>
+                    <div class="eb">OUR PHILOSOPHY</div>
+                    <h1>A foundation,<br>not just <em>marks.</em></h1>
+                    <p class="lede">We want every child to grow in confidence, curiosity and character. Marks matter. They
+                        are not the whole story.</p>
+                </div>
+                <figure class="philosophy-hero-image philosophy-curved-image">
+                    <img src="assets/philosophy-paper-bridge.webp" width="1440" height="960" alt=""
+                        decoding="async">
+                </figure>
             </div>
-            <section style="">
-                <div class="two">
-                    <h2>Why we do this</h2>
-                    <p class="big">[ Two or three short, personal paragraphs from the founder: who we are, what we want
-                        for your child, and why it matters. Plain words, no jargon. ]</p>
+            <section aria-labelledby="philosophy-values-title">
+                <h2 id="philosophy-values-title">Why we <em>do this</em></h2>
+                <div class="philosophy-values-intro">
+                    <figure class="philosophy-founder-portrait">
+                        <img src="main/assets/method-section2.png" width="1254" height="1254"
+                            alt="Portrait of Ashish Rajpal" loading="lazy" decoding="async">
+                    </figure>
+                    <div>
+                        <p class="philosophy-founder-label">FROM THE FOUNDER</p>
+                        <p class="big">[ Two or three short, personal paragraphs from the founder: who we are, what we want
+                            for your child, and why it matters. Plain words, no jargon. ]</p>
+                        <p class="philosophy-founder-byline"><strong>Ashish Rajpal</strong>Founder, XSEED Education</p>
+                    </div>
                 </div>
-                <div class="c3">
-                    <div><small>01</small><b>Care</b>
+                <ol class="philosophy-cards" role="list">
+                    <li class="car">
+                        <figure class="img">
+                            <img src="assets/philosophy-care-listening.webp" width="1200" height="800" alt="" loading="lazy"
+                                decoding="async">
+                        </figure>
+                        <small>01</small>
+                        <h3>Care</h3>
                         <p>Every child and every adult treated as someone who matters.</p>
-                    </div>
-                    <div><small>02</small><b>Rigour</b>
+                    </li>
+                    <li class="car">
+                        <figure class="img">
+                            <img src="assets/philosophy-rigour-measurement.webp" width="1200" height="800" alt="" loading="lazy"
+                                decoding="async">
+                        </figure>
+                        <small>02</small>
+                        <h3>Rigour</h3>
                         <p>High standards, applied with warmth and evidence.</p>
-                    </div>
-                    <div><small>03</small><b>Humility</b>
+                    </li>
+                    <li class="car">
+                        <figure class="img">
+                            <img src="assets/philosophy-humility-dialogue.webp" width="1200" height="800" alt="" loading="lazy"
+                                decoding="async">
+                        </figure>
+                        <small>03</small>
+                        <h3>Humility</h3>
                         <p>We keep learning from classrooms and from families.</p>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </section>
-            <section style="background:#F8F2E8">
-                <h2>What makes the Method different</h2>
-                <p class="big" style="margin-top:20px;max-width:780px">It gets excellent teaching from ordinary
-                    teachers, through six habits of the classroom.</p>
-                <div class="chips"><span>Experience</span><span>Reflection</span><span>Dialogue</span><span>The
-                        scientific process</span><span>Rigorous practice</span><span>Skills-based assessment</span>
+            <section class="philosophy-habits philosophy-feature" aria-labelledby="philosophy-habits-title">
+                <div>
+                    <h2 id="philosophy-habits-title">What makes the Method <em>different</em></h2>
+                    <p class="big">It gets excellent teaching from ordinary
+                        teachers, through six habits of the classroom.</p>
+                    <ul class="philosophy-habit-list" role="list">
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8m-6 0v6L5 18a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg><span>Experience</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5l3 2M3 12a9 9 0 1 1 3 6.7M3 16v-4h4"/></svg><span>Reflection</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12h-6l-4 4v-4H4zM8 10h8"/></svg><span>Dialogue</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.25 14.25 6 6"/></svg><span>The scientific process</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l1-5L16 3l5 5-11 11-6 1zm9-13 5 5"/></svg><span>Rigorous practice</span></li>
+                        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H5v17h14V4h-4M9 3h6v4H9zm-1 11 3 3 5-6"/></svg><span>Skills-based assessment</span></li>
+                    </ul>
                 </div>
+                <figure class="philosophy-curved-image">
+                    <img src="assets/philosophy-seedling-observations.webp" width="1200" height="800" alt="" loading="lazy"
+                        decoding="async">
+                </figure>
             </section>
-            <section style="">
-                <h2>Learn the Method</h2>
-                <p class="big" style="margin-top:20px;max-width:780px">A course for every adult who shapes a child.
+            <section class="philosophy-course" aria-labelledby="philosophy-course-title">
+                <h2 id="philosophy-course-title">Learn <em>the Method</em></h2>
+                <p class="big">A course for every adult who shapes a child.
                     Register your interest.</p>
-                <div class="c3">
-                    <div><small>01</small><b>For parents</b>
+                <ol class="philosophy-cards" role="list">
+                    <li class="car">
+                        <div class="method-principle-mark">
+                            <small>01</small>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v11h14V10m-9 11v-6h4v6"/></svg>
+                        </div>
+                        <h3 id="course-parent">For parents</h3>
                         <p>Teach and guide your child at home.</p>
-                    </div>
-                    <div><small>02</small><b>For teachers</b>
+                        <button class="course-card-trigger" type="button" data-course-role="parent"
+                            aria-haspopup="dialog" aria-controls="course-interest" aria-label="Register interest as a parent">
+                            <span>Register interest</span><span aria-hidden="true">→</span>
+                        </button>
+                    </li>
+                    <li class="car">
+                        <div class="method-principle-mark">
+                            <small>02</small>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2v15"/></svg>
+                        </div>
+                        <h3 id="course-teacher">For teachers</h3>
                         <p>Bring the Method into your classroom.</p>
-                    </div>
-                    <div><small>03</small><b>For leaders</b>
+                        <button class="course-card-trigger" type="button" data-course-role="teacher"
+                            aria-haspopup="dialog" aria-controls="course-interest" aria-label="Register interest as a teacher">
+                            <span>Register interest</span><span aria-hidden="true">→</span>
+                        </button>
+                    </li>
+                    <li class="car">
+                        <div class="method-principle-mark">
+                            <small>03</small>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10l10-7 10 7H2zm3 2v7m5-7v7m4-7v7m5-7v7M3 21h18"/></svg>
+                        </div>
+                        <h3 id="course-leader">For leaders</h3>
                         <p>Build a school or team around it.</p>
+                        <button class="course-card-trigger" type="button" data-course-role="leader"
+                            aria-haspopup="dialog" aria-controls="course-interest" aria-label="Register interest as a leader">
+                            <span>Register interest</span><span aria-hidden="true">→</span>
+                        </button>
+                    </li>
+                </ol>
+            </section>
+            <dialog class="course-interest" id="course-interest" aria-labelledby="course-interest-title">
+                <div class="course-interest-body">
+                    <button class="course-interest-close" type="button" aria-label="Close interest form">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                    <div>
+                        <h2 id="course-interest-title" tabindex="-1">Register <em>your interest</em></h2>
+                        <form class="course-interest-form" method="post" autocomplete="off" data-training-endpoint="">
+                            <label>Name
+                                <input name="name" required maxlength="120">
+                            </label>
+                            <label>Role
+                                <select name="role" required>
+                                    <option value="parent">Parent</option>
+                                    <option value="teacher">Teacher</option>
+                                    <option value="leader">Leader</option>
+                                </select>
+                            </label>
+                            <label>Email
+                                <input name="email" type="email" required maxlength="254">
+                            </label>
+                            <label>Country
+                                <input name="country" required maxlength="120">
+                            </label>
+                            <label class="course-interest-consent">
+                                <input name="consent" type="checkbox" required>
+                                <span>I agree to be contacted about the XSEED Method course.</span>
+                            </label>
+                            <button type="submit" class="hello" disabled>Register interest</button>
+                            <p class="course-interest-status" role="status" aria-live="polite" hidden></p>
+                        </form>
                     </div>
                 </div>
-            </section>
+            </dialog>
+            <div class="studied-at" role="group" aria-labelledby="philosophy-studied-at">
+                <p class="eb studied-at-label" id="philosophy-studied-at">STUDIED AT</p>
+                <div class="studied-at-institution">
+                    <img class="studied-at-harvard" src="assets/studied-at-harvard-trimmed.png" alt="" width="870" height="1029"
+                        loading="lazy">
+                    <span>Harvard<br>Business School</span>
+                </div>
+                <div class="studied-at-institution">
+                    <img class="studied-at-mit" src="assets/studied-at-mit-trimmed.png" alt="" width="872" height="453"
+                        loading="lazy">
+                    <span>MIT Legatum<br>Center</span>
+                </div>
+            </div>
+
             <div class="quote">
-                <h2 style="font-style:normal;font-size:56px">See it in daily practice</h2>
-                <p style="font-size:19px;color:#5C554C">The four brands built on the Method.</p>
-                <p><a class="hello" style="display:inline-block;margin-top:10px" href="#products">Meet the brands</a>
-                </p>
+                <h2>See it <em>in daily practice</em></h2>
+                <p>The four brands built on the Method.</p>
+                <p><a class="hello" href="#products">Meet the brands</a></p>
             </div>
         </div>
     </div>
@@ -1900,6 +2489,7 @@
                 href="#stories">Stories</a> · <a href="#contact">Contact</a></span><span>© XSEED Education</span>
     </footer>
     <script>function r() { var h = location.hash.slice(1) || 'home', m = h === 'method', t = m ? 'home' : h; if (!V[t]) t = 'home'; document.querySelectorAll('.v').forEach(function (e) { e.classList.toggle('on', e.id === 'v-' + t) }); document.querySelectorAll('nav a[data-r]').forEach(function (a) { a.classList.toggle('on', a.dataset.r === h) }); if (m) { var e = document.getElementById('method'); if (e) e.scrollIntoView() } else scrollTo(0, 0) } var V = { home: 1, philosophy: 1, products: 1, parents: 1, schools: 1, talent: 1, stories: 1, contact: 1, partners: 1 }; addEventListener('hashchange', r); r();</script>
+    <script src="assets/philosophy-interest.js" defer></script>
 </body>
 
 </html>
