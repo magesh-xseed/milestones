@@ -13,7 +13,8 @@
     const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
     const grid = document.querySelector('#stories-grid');
     const status = document.querySelector('#stories-status');
-    const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ||
+    // Example stories are shown locally and on the GitHub Pages review site, always with the "Design preview" note.
+    const localPreview = ['localhost', '127.0.0.1', '[::1]', 'magesh-xseed.github.io'].includes(location.hostname) ||
         location.protocol === 'file:';
     const useLocalPreview = localPreview && source.stories.length === 0;
     if (useLocalPreview) {
