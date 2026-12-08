@@ -883,6 +883,41 @@
             color: #6A6258
         }
 
+        .brand-callout {
+            background: #faf7f2;
+            margin-top: 6rem;
+        }
+
+        .brand-callout h2 {
+            font-size: clamp(38px, 4.35vw, 65px);
+            font-style: normal;
+            line-height: 1.1;
+        }
+
+        .brand-callout h2 em {
+            color: var(--xseed-crimson);
+        }
+
+        .brand-callout p {
+            font-size: clamp(17px, 1.45vw, 21px);
+        }
+
+        .brand-callout h2 + p {
+            margin-top: 16px;
+        }
+
+        .brand-callout .hello {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+        }
+
+        .brand-callout .hello:hover,
+        .brand-callout .hello:focus-visible {
+            outline: 2px solid var(--xseed-crimson);
+            outline-offset: 4px;
+        }
+
         footer {
             padding: 60px 96px;
             padding-inline: max(96px, calc((100% - 1440px) / 2 + 96px));
@@ -993,26 +1028,171 @@
             color: #5C554C
         }
 
-        .prod {
-            display: flex;
-            gap: 70px;
+        body:has(#v-products.on) {
+            --products-gutter: 96px;
+        }
+
+        body:has(#v-products.on) > nav,
+        #v-products .hero {
+            padding-inline: var(--products-gutter);
+        }
+
+        #v-products .sub {
+            display: grid;
+            grid-template-rows: auto repeat(4, 1fr) auto;
+        }
+
+        #v-products .eb,
+        #v-products .hero em {
+            color: var(--xseed-crimson);
+        }
+
+        #v-products .product-endorsement {
+            color: #6A6258;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        #v-products .product-brand {
+            width: fit-content;
+            max-width: 100%;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        #v-products .prod {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: center;
-            padding: 80px 96px
+            gap: clamp(30px, 5vw, 70px);
+            padding: clamp(40px, 5vw, 72px) var(--products-gutter);
+            background: var(--product-surface);
         }
 
-        .prod .pi {
-            flex: 1;
-            height: 340px;
-            border-radius: 6px
+        #v-products .prod-method {
+            --product-surface: #f5eee1;
         }
 
-        .prod .pt {
-            flex: 1
+        #v-products .prod-superteacher {
+            --product-surface: #f3e6cb;
+            --product-image-focus: 75%;
         }
 
-        .prod h2 {
+        #v-products .prod-masteredge {
+            --product-surface: #e8ebef;
+            --product-image-scale: 1.09;
+            --product-image-focus: 65%;
+        }
+
+        #v-products .prod-confiidence {
+            --product-surface: #f3e4e0;
+            --product-image-scale: 1.12;
+            --product-image-focus: 92%;
+        }
+
+        #v-products .prod h2 {
+            margin: 10px 0 16px;
             font-size: 78px;
-            margin: 10px 0 16px
+        }
+
+        #v-products .product-brand h2 {
+            margin-bottom: 8px;
+        }
+
+        #v-products .prod .big {
+            color: #46423b;
+            margin-top: 2rem;
+        }
+
+        #v-products .product-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin-top: 26px;
+            color: var(--xseed-crimson);
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: .35em;
+        }
+
+        #v-products .product-brand ~ .product-link {
+            margin-top: 14px;
+        }
+
+        #v-products .product-link:focus-visible {
+            outline: 2px solid var(--xseed-crimson);
+            outline-offset: 4px;
+        }
+
+        #v-products .pi {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgb(42 38 34 / .05);
+        }
+
+        #v-products .pi img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            object-fit: contain;
+            transform: scale(var(--product-image-scale, 1.16));
+            transform-origin: center var(--product-image-focus, 50%);
+        }
+
+        @media (901px <= width <= 1200px) {
+            body:has(#v-products.on) {
+                --products-gutter: clamp(24px, 5.3vw, 79px);
+            }
+
+            body:has(#v-products.on) > nav {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            body:has(#v-products.on) {
+                --products-gutter: 24px;
+            }
+
+            #v-products .prod h2 {
+                font-size: clamp(44px, 8vw, 78px);
+            }
+        }
+
+        @media (min-width: 768px) {
+            #v-products .hero {
+                display: grid;
+                grid-template-columns: max-content minmax(0, 1fr);
+                column-gap: clamp(24px, 2.6vw, 39px);
+                /* Preserve the space occupied by the original two-line lede. */
+                padding-bottom: calc(30px + 2 * 23px * 1.6);
+            }
+
+            #v-products .hero .eb,
+            #v-products .hero h1 {
+                grid-column: 1;
+            }
+
+            #v-products .hero .lede {
+                grid-column: 2;
+                grid-row: 2;
+                align-self: end;
+                justify-self: end;
+                max-width: 430px;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #v-products .prod {
+                grid-template-columns: minmax(0, 1fr);
+            }
         }
 
         .box {
@@ -1124,7 +1304,6 @@
             section,
             .quote,
             footer,
-            .prod,
             .sub .hero {
                 padding-left: 24px;
                 padding-right: 24px
@@ -1147,8 +1326,7 @@
             .fam,
             .trust,
             .c3,
-            .row,
-            .prod {
+            .row {
                 flex-direction: column;
                 gap: 30px
             }
@@ -1191,7 +1369,7 @@
         }
 
         #v-philosophy .hero .eb,
-        #v-philosophy :is(.hero h1, section h2, .quote h2, .course-interest h2) em,
+        #v-philosophy :is(.hero h1, section h2, .course-interest h2) em,
         #v-philosophy .car small {
             color: var(--xseed-crimson);
         }
@@ -1232,14 +1410,9 @@
             object-fit: cover;
         }
 
-        #v-philosophy section h2,
-        #v-philosophy .quote h2 {
+        #v-philosophy section h2 {
             font-size: clamp(38px, 4.35vw, 65px);
             line-height: 1.1;
-        }
-
-        #v-philosophy .quote {
-            background: #faf7f2;
         }
 
         #v-philosophy .philosophy-habits {
@@ -1383,24 +1556,6 @@
             width: 38px;
             height: 38px;
             margin: 0;
-        }
-
-        #v-philosophy .quote h2 {
-            font-style: normal;
-        }
-
-        #v-philosophy .quote p {
-            font-size: clamp(17px, 1.45vw, 21px);
-        }
-
-        #v-philosophy .quote h2 + p {
-            margin-top: 16px;
-        }
-
-        #v-philosophy .quote .hello {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
         }
 
         #v-philosophy .hello:hover,
@@ -2117,13 +2272,14 @@
                 </div>
             </div>
 
-            <div class="quote">
+            <div class="quote brand-callout">
                 <h2>See it <em>in daily practice</em></h2>
                 <p>The four brands built on the Method.</p>
                 <p><a class="hello" href="#products">Meet the brands</a></p>
             </div>
         </div>
     </div>
+
     <div class="v" id="v-products">
         <div class="sub">
             <div class="hero">
@@ -2131,52 +2287,73 @@
                 <h1>Four ways<br>into <em>XSEED.</em></h1>
                 <p class="lede">One method, four doors. Each brand has its own character and its own home online.</p>
             </div>
-            <div class="prod" style="background:#F1E3B8;color:#2A2622">
+            <div class="prod prod-method">
                 <div class="pt">
-                    <div class="eb" style="color:#2A2622;opacity:.75">FOR PARENTS, TEACHERS AND LEADERS</div>
-                    <h2>XSEED Method</h2>
-                    <p class="big" style="color:#2A2622">Courses that teach the Method, in three versions.</p>
-                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #2A2622;display:inline-block">
-                        Learn more →</p>
+                    <div class="eb">FOR PARENTS, TEACHERS AND LEADERS</div>
+                    <h2 id="product-method">XSEED Method</h2>
+                    <p class="big">Courses that teach the Method, in three versions.</p>
+                    <a class="product-link" href="#method"
+                        aria-labelledby="product-method-link product-method" id="product-method-link">Learn more →</a>
                 </div>
-                <div class="pi" style="background:#E6D08F"></div>
-            </div>
-            <div class="prod" style="background:#E6B94F;color:#2A2622">
-                <div class="pt">
-                    <div class="eb" style="color:#2A2622;opacity:.75">FOR SCHOOLS</div>
-                    <h2>SuperTeacher</h2>
-                    <p class="big" style="color:#2A2622">Better teaching in every classroom, for growing schools.</p>
-                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #2A2622;display:inline-block">
-                        Learn more →</p>
+                <div class="pi">
+                    <img src="assets/products/xseed-method-easel-landscape.webp" width="1536" height="1024"
+                        alt="The XSEED Method poster on a wooden easel, showing Aim, Action, Analysis, Application and Assessment." decoding="async">
                 </div>
-                <div class="pi" style="background:#D9A53A"></div>
             </div>
-            <div class="prod" style="background:#2E3F6E;color:#FFFDF9">
+            <div class="prod prod-superteacher">
                 <div class="pt">
-                    <div class="eb" style="color:#FFFDF9;opacity:.75">FOR PREMIUM SCHOOLS</div>
-                    <h2>MasterEdge</h2>
-                    <p class="big" style="color:#FFFDF9">A mastery-based programme for leading schools.</p>
-                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #FFFDF9;display:inline-block">
-                        Learn more →</p>
+                    <div class="eb">FOR SCHOOLS</div>
+                    <div class="product-brand">
+                        <h2 id="product-superteacher">SuperTeacher</h2>
+                        <p class="product-endorsement">Powered by XSEED</p>
+                    </div>
+                    <p class="big">Better teaching in every classroom, for growing schools.</p>
+                    <a class="product-link" href="https://web.xseedsuperteacher.com/"
+                        aria-labelledby="product-superteacher-link product-superteacher" id="product-superteacher-link">Learn more →</a>
                 </div>
-                <div class="pi" style="background:#C9A24B"></div>
+                <div class="pi">
+                    <img src="assets/products/superteacher-learning-set-landscape.webp" width="1536" height="1024"
+                        alt="The XSEED bookpack and science book beside the SuperTeacher teacher and parent apps." loading="lazy" decoding="async">
+                </div>
             </div>
-            <div class="prod" style="background:#E8C9C0;color:#2A2622">
+            <div class="prod prod-masteredge">
                 <div class="pt">
-                    <div class="eb" style="color:#2A2622;opacity:.75">FOR PARENTS</div>
-                    <h2>Confiidence School</h2>
-                    <p class="big" style="color:#2A2622">An online school with a human mentor. Choose your hours. A
+                    <div class="eb">FOR PREMIUM SCHOOLS</div>
+                    <div class="product-brand">
+                        <h2 id="product-masteredge">MasterEdge</h2>
+                        <p class="product-endorsement">Powered by XSEED</p>
+                    </div>
+                    <p class="big">A mastery-based programme for leading schools.</p>
+                    <a class="product-link" href="https://master-edge.com/what-masteredge.html"
+                        aria-labelledby="product-masteredge-link product-masteredge" id="product-masteredge-link">Learn more →</a>
+                </div>
+                <div class="pi">
+                    <img src="assets/products/masteredge-science-kit-landscape.webp" width="1536" height="1024"
+                        alt="The MasterEdge Grade 4 Science mastery book and bookpack beside the Light and Shadows lesson on a laptop." loading="lazy" decoding="async">
+                </div>
+            </div>
+            <div class="prod prod-confiidence">
+                <div class="pt">
+                    <div class="eb">FOR PARENTS</div>
+                    <div class="product-brand">
+                        <h2 id="product-confiidence">Confiidence School</h2>
+                        <p class="product-endorsement">Powered by XSEED</p>
+                    </div>
+                    <p class="big">An online school with a human mentor. Choose your hours. A
                         small physical school may follow in one or two places, and schools can bring it in too.</p>
-                    <p style="margin-top:26px;font-weight:500;border-bottom:1.5px solid #2A2622;display:inline-block">
-                        Learn more →</p>
+                    <a class="product-link" href="#parents"
+                        aria-labelledby="product-confiidence-link product-confiidence" id="product-confiidence-link">Learn more →</a>
                 </div>
-                <div class="pi" style="background:#D9A99C"></div>
+                <div class="pi">
+                    <img src="assets/products/confiidence-books-landscape.webp" width="1536" height="1024"
+                        alt="Confiidence course books and open workbooks arranged on a library table." loading="lazy" decoding="async">
+                </div>
             </div>
-            <div class="quote">
-                <h2 style="font-style:normal;font-size:56px">Not sure which fits?</h2>
-                <p style="font-size:19px;color:#5C554C">Tell us about your child or your school and we will point you
+            <div class="quote brand-callout">
+                <h2>Not sure <em>which fits?</em></h2>
+                <p>Tell us about your child or your school and we will point you
                     the right way.</p>
-                <p><a class="hello" style="display:inline-block;margin-top:10px" href="#contact">Say hello</a></p>
+                <p><a class="hello" href="#contact">Say hello</a></p>
             </div>
         </div>
     </div>
