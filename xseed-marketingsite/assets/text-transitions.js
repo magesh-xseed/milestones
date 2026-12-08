@@ -7,7 +7,8 @@
     const entering = 'text-reveal-enter';
     const copyPending = 'text-copy-pending';
     const copyEntering = 'text-copy-enter';
-    const copyBlocks = 'p, h3, h4, h5, h6, figcaption, blockquote, summary, label, button, .lst > div, .trust > div';
+    const copyBlocks = 'p, h3, h4, h5, h6, figcaption, blockquote, .trust > div';
+    const interactive = 'a, button, form, dialog, details, input, label, select, textarea';
     let activeView;
     let observer;
     let copyObserver;
@@ -51,10 +52,11 @@
             const node = walker.currentNode;
             const parent = node.parentElement;
             if (!node.textContent.trim() || !parent) continue;
-            if (parent.closest('.hero, [hidden], [aria-hidden="true"], svg, script, style, select, input, textarea')) continue;
-            if (parent.closest('h1, h2') && !parent.closest('dialog')) continue;
+            if (parent.closest('.hero, [hidden], [aria-hidden="true"], svg, script, style, h1, h2')) continue;
+            if (parent.closest(interactive)) continue;
 
-            targets.add(parent.closest(copyBlocks) || parent);
+            const target = parent.closest(copyBlocks) || parent;
+            if (!target.querySelector(interactive)) targets.add(target);
         }
 
         // Animate each text block once, even when it contains inline text or links.
@@ -109,7 +111,7 @@
         copyObserver = createObserver(copyPending, copyEntering);
 
         for (const heading of view.querySelectorAll('h1, h2')) {
-            if (heading.closest('[hidden], dialog')) continue;
+            if (heading.closest('[hidden], dialog, form, details')) continue;
             if (!heading.getClientRects().length || heading.getBoundingClientRect().bottom < 0) continue;
 
             prepareHeading(heading);

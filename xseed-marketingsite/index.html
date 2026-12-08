@@ -201,7 +201,7 @@
             font-weight: 500;
             display: block;
             line-height: 1;
-            color: #2A2622
+            color: #b5082c;
         }
 
         .trust span {
@@ -954,10 +954,6 @@
             color-scheme: light
         }
 
-        html {
-            scroll-behavior: smooth
-        }
-
         a {
             color: inherit;
             text-decoration: none
@@ -968,7 +964,7 @@
         }
 
         nav a.on {
-            border-bottom: 1.5px solid #A8563C
+            box-shadow: 0 1.5px #A8563C;
         }
 
         .v {
@@ -1004,7 +1000,6 @@
 
         .c3>div {
             flex: 1;
-            border-top: 1px solid #2A2622;
             padding-top: 24px
         }
 
@@ -1340,18 +1335,18 @@
             color: #25231f;
         }
 
-        :is(#v-philosophy, #v-parents, #v-products) .hero {
+        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: center;
             gap: 30px;
         }
 
-        :is(#v-philosophy, #v-parents, #v-products) .hero h1 {
+        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero h1 {
             font-size: clamp(50px, 6.65vw, 96px);
         }
 
-        :is(#v-philosophy, #v-parents, #v-products) .hero .lede {
+        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero .lede {
             font-size: clamp(17px, 1.6vw, 23px);
         }
 
@@ -1368,7 +1363,7 @@
             color: var(--xseed-crimson);
         }
 
-        :is(#v-philosophy, #v-parents, #v-products) .hero .eb {
+        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero .eb {
             font-weight: 800;
         }
 
@@ -1559,7 +1554,7 @@
         }
 
         @media (901px <= width <= 1200px) {
-            body:has(:is(#v-philosophy, #v-parents).on) > nav {
+            body:has(:is(#v-philosophy, #v-parents, #v-talent, #v-partners, #v-stories).on) > nav {
                 flex-wrap: wrap;
                 gap: 16px;
                 padding-inline: clamp(24px, 5.3vw, 79px);
@@ -1574,11 +1569,11 @@
         }
 
         @media (max-width: 767px) {
-            :is(#v-philosophy, #v-parents, #v-products) .hero {
+            :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero {
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            :is(#v-philosophy, #v-parents, #v-products) .hero h1 {
+            :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero h1 {
                 font-size: clamp(42px, 10vw, 64px);
             }
 
@@ -1682,37 +1677,14 @@
         }
 
         #v-philosophy .course-interest-form {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px 24px;
             margin-top: clamp(24px, 5vw, 36px);
-            font-size: 15px;
         }
 
-        :is(#v-philosophy, #v-parents) .course-interest-form label {
+        :is(#v-philosophy, #v-parents, #v-partners) .course-interest-form .course-interest-consent {
             display: grid;
-            gap: 8px;
         }
 
-        :is(#v-philosophy, #v-parents) .course-interest-form :is(input:not([type="checkbox"]), select) {
-            width: 100%;
-            min-width: 0;
-            min-height: 50px;
-            padding: 10px 14px;
-            border: 1px solid #bdb4a7;
-            border-radius: 6px;
-            background: #fffdf9;
-            color: inherit;
-            font: inherit;
-            font-size: 16px;
-        }
-
-        :is(#v-philosophy, #v-parents) .course-interest-form :is(input:not([type="checkbox"]), select):focus {
-            border-color: var(--xseed-crimson);
-            outline: none;
-        }
-
-        :is(#v-philosophy, #v-parents) .course-interest-consent input:focus-visible {
+        :is(#v-philosophy, #v-parents, #v-partners) .course-interest-consent input:focus-visible {
             outline: 1px solid var(--xseed-crimson);
             outline-offset: 0;
         }
@@ -1721,13 +1693,13 @@
             grid-column: 1 / -1;
         }
 
-        :is(#v-philosophy, #v-parents) .course-interest-form .course-interest-consent {
+        :is(#v-philosophy, #v-parents, #v-partners) .course-interest-form .course-interest-consent {
             grid-template-columns: auto minmax(0, 1fr);
             align-items: start;
             gap: 10px;
         }
 
-        :is(#v-philosophy, #v-parents) .course-interest-consent input {
+        :is(#v-philosophy, #v-parents, #v-partners) .course-interest-consent input {
             width: 18px;
             height: 18px;
             margin-top: 3px;
@@ -1752,11 +1724,6 @@
         }
 
         @media (max-width: 540px) {
-            #v-philosophy .course-interest-form {
-                grid-template-columns: minmax(0, 1fr);
-                gap: 16px;
-            }
-
             #v-philosophy .course-interest-form .hello {
                 justify-self: stretch;
             }
@@ -1790,8 +1757,15 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: start;
-            gap: 30px;
+            gap: 110px;
+            padding-block: 120px;
+            background: #f8f6f0;
             margin-bottom: 6rem;
+        }
+
+        #v-parents .parents-split h2 {
+            font-size: 68px;
+            line-height: 1.04;
         }
 
         #v-parents .parents-benefit-section {
@@ -1903,29 +1877,20 @@
         }
 
         #v-parents .parents-reply-time {
-            margin-top: 16px;
-            color: #5c554c;
+            margin-top: 20px;
+            font-size: 23px;
+            color: #4a443d;
         }
 
-        #v-parents .parents-form {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px 24px;
-            font-size: 15px;
-        }
-
-        #v-parents .parents-form label {
-            align-content: end;
-        }
-
-        #v-parents .parents-form :is(.parents-contact, .parents-consent, .parents-submit) {
-            grid-column: 1 / -1;
+        #v-parents .parents-form,
+        #v-parents .parents-submit {
+            margin-top: 10px;
         }
 
         #v-parents .parents-submit button {
             font-family: inherit;
-            min-height: 50px;
-            padding-inline: 30px;
+            min-height: 44px;
+            padding: 11px 24px;
             border: 0;
         }
 
@@ -1937,6 +1902,11 @@
         @media (max-width: 900px) {
             #v-parents .parents-split {
                 grid-template-columns: minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            #v-parents .parents-split h2 {
+                font-size: 44px;
             }
 
             #v-parents section {
@@ -1945,7 +1915,7 @@
         }
 
         @media (max-width: 767px) {
-            #v-parents :is(.philosophy-cards, .parents-form) {
+            #v-parents .philosophy-cards {
                 grid-template-columns: minmax(0, 1fr);
             }
 
@@ -1985,12 +1955,8 @@
                 animation: hero-eyebrow-in 1s cubic-bezier(.165, .84, .44, 1) backwards;
             }
 
-            .hero.text-reveal-enter :is(.lede, .links) {
+            .hero.text-reveal-enter .lede {
                 animation: hero-copy-in 1.15s cubic-bezier(.165, .84, .44, 1) .85s backwards;
-            }
-
-            .hero.text-reveal-enter .links:focus-within {
-                animation: none;
             }
 
             .text-copy-pending {
@@ -2023,6 +1989,1148 @@
             }
         }
 
+        @media (prefers-reduced-motion: no-preference) {
+            .talent-role-list details[open] > .talent-role-copy,
+            .course-interest[open] {
+                animation: panel-enter 220ms cubic-bezier(.2, .7, .3, 1);
+            }
+
+            .course-interest[open]::backdrop {
+                animation: backdrop-enter 180ms ease-out;
+            }
+
+            .hello {
+                transition: background-color 160ms ease-out;
+            }
+
+            .talent-role-toggle::after {
+                transition: transform 180ms ease-out, opacity 180ms ease-out;
+            }
+
+            @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+                .talent-role-list details::details-content {
+                    interpolate-size: allow-keywords;
+                    block-size: 0;
+                    overflow: clip;
+                    transition: block-size 240ms ease, content-visibility 240ms allow-discrete;
+                }
+
+                .talent-role-list details[open]::details-content {
+                    block-size: auto;
+                }
+            }
+
+            @keyframes panel-enter {
+                from { opacity: .78; translate: 0 6px; }
+            }
+
+            @keyframes backdrop-enter {
+                from { opacity: 0; }
+            }
+        }
+
+        @media (hover: hover) {
+            .hello:not(:disabled):hover {
+                background-color: #921027;
+            }
+        }
+
+        #v-schools {
+            --schools-gutter: clamp(24px, 6.67vw, 96px);
+            --schools-rule: #d8d0c3;
+            --schools-ivory: #f8f6f0;
+            color: #25231f;
+        }
+
+        #v-schools :is(section, .hero) {
+            padding-inline: var(--schools-gutter);
+        }
+
+        #v-schools section {
+            padding-block: clamp(52px, 7.8vw, 112px);
+        }
+
+        #v-schools .hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: clamp(20px, 3vw, 44px);
+            padding-block: clamp(28px, 4.2vw, 60px) clamp(40px, 5vw, 72px);
+        }
+
+        #v-schools h1 {
+            font-size: clamp(50px, 6.65vw, 96px);
+            text-wrap: balance;
+        }
+
+        #v-schools .lede {
+            font-size: clamp(17px, 1.6vw, 23px);
+            max-width: 39ch;
+        }
+
+        #v-schools :is(h1 em, h2 em, .eb, .schools-link, .schools-step-icon) {
+            color: var(--xseed-crimson);
+        }
+
+        #v-schools .eb {
+            font-weight: 800;
+        }
+
+        #v-schools img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #v-schools .schools-hero-image {
+            overflow: hidden;
+            aspect-ratio: 3 / 2;
+            clip-path: url(#schools-hero-curve);
+        }
+
+        #v-schools .schools-hero-image img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #v-schools h2 {
+            font-size: clamp(38px, 4.35vw, 65px);
+            line-height: 1.1;
+            text-wrap: balance;
+        }
+
+        #v-schools h3 {
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+            font-size: clamp(30px, 3.2vw, 48px);
+            line-height: 1.1;
+        }
+
+        #v-schools .schools-ivory {
+            background: var(--schools-ivory);
+        }
+
+        #v-schools :is(.schools-programme-grid, .schools-enquiry),
+        #v-talent .talent-profile-band {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(24px, 4vw, 56px);
+        }
+
+        #v-schools :is(.schools-programme-grid article, .schools-steps li) {
+            padding-top: 20px;
+        }
+
+        #v-schools :is(.schools-link, .schools-form-note a) {
+            text-decoration: underline;
+            text-underline-offset: .23em;
+        }
+
+        #v-schools .schools-programme-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(20px, 3vw, 40px);
+            margin-top: 36px;
+        }
+
+        #v-schools .schools-programme-grid article {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 9px;
+        }
+
+        #v-schools .schools-programme-grid img {
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        #v-schools .schools-programme-grid .schools-link {
+            margin-top: auto;
+        }
+
+        #v-schools .schools-steps {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(20px, 3vw, 44px);
+            margin-top: 36px;
+        }
+
+        #v-schools .schools-step-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #f8eee9;
+            margin-bottom: 15px;
+        }
+
+        #v-schools .schools-step-icon svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #v-schools .schools-steps h3 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        #v-schools .schools-steps p {
+            font-size: 16px;
+        }
+
+        #v-schools .schools-enquiry h2 + p,
+        #v-talent .talent-profile-intro h2 + p {
+            margin-top: 16px;
+            max-width: 31ch;
+        }
+
+        #v-schools .schools-form .schools-consent,
+        #v-talent .talent-form .talent-consent {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: start;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        #v-schools .schools-consent input,
+        #v-talent .talent-consent input {
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            accent-color: var(--xseed-crimson);
+        }
+
+        #v-schools .hello,
+        #v-talent .talent-form .hello {
+            display: inline-flex;
+            align-items: center;
+            justify-self: start;
+            min-height: 48px;
+            border: 0;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        #v-schools :focus-visible:not(:where(.xseed-field input)),
+        #v-talent :focus-visible {
+            outline: 2px solid var(--xseed-crimson);
+            outline-offset: 4px;
+        }
+
+        #v-schools .schools-form-note,
+        #v-talent .talent-form > p {
+            font-size: 14px;
+            color: #5c554c;
+            overflow-wrap: anywhere;
+        }
+
+        @media (901px <= width <= 1200px) {
+            body:has(#v-schools.on) > nav {
+                flex-wrap: wrap;
+                gap: 16px;
+                padding-inline: clamp(24px, 5.3vw, 79px);
+            }
+        }
+
+        @media (max-width: 900px) {
+            #v-schools .schools-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 767px) {
+            #v-schools :is(.hero, .schools-programme-grid, .schools-enquiry) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #v-schools h1 {
+                font-size: clamp(42px, 10vw, 64px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            #v-schools .schools-steps {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        #v-talent {
+            --talent-gutter: 96px;
+            --talent-band-inset: 32px;
+            --talent-section-space: clamp(48px, 6.5vw, 94px);
+            --talent-band: #f7f2eb;
+            --talent-line: #d9d1c8;
+            --talent-ink: #25201d;
+            --talent-copy: #4f4944;
+            color: var(--talent-ink);
+        }
+
+        #v-talent .sub > :is(.hero, section:not(.talent-band)) {
+            padding-inline: var(--talent-gutter);
+        }
+
+        #v-talent .hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            gap: 30px;
+            padding-block: clamp(28px, 4.2vw, 60px) clamp(14px, 2.2vw, 32px);
+        }
+
+        #v-talent .hero h1 {
+            font-size: clamp(50px, 6.65vw, 96px);
+        }
+
+        #v-talent .hero .lede {
+            color: var(--talent-copy);
+            font-size: clamp(17px, 1.6vw, 23px);
+            max-width: 47ch;
+        }
+
+        #v-talent :is(h1 em, h2 em, .eb, .c3 small, details a, .talent-form a) {
+            color: var(--xseed-crimson);
+        }
+
+        #v-talent .hero .eb,
+        #v-talent .c3 small {
+            font-weight: 800;
+        }
+
+        #v-talent .talent-hero-image {
+            width: min(100%, 480px);
+            justify-self: end;
+        }
+
+        #v-talent :is(.talent-hero-image, .talent-founder) img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #v-talent h2 {
+            font-size: clamp(38px, 4.35vw, 65px);
+            line-height: 1.1;
+        }
+
+        #v-talent .c3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(18px, 3vw, 44px);
+            margin-top: 0;
+        }
+
+        #v-talent .talent-values {
+            padding-block: 16px var(--talent-section-space);
+        }
+
+        #v-talent .talent-values .c3 > div {
+            padding-top: 12px;
+            /* border-top: 1px solid var(--talent-line); */
+        }
+
+        #v-talent .talent-values b {
+            margin: 2px 0 4px;
+            font-size: clamp(23px, 2.5vw, 34px);
+        }
+
+        #v-talent .talent-values p,
+        #v-talent .talent-founder p {
+            font-size: clamp(14px, 1.2vw, 17px);
+            color: var(--talent-copy);
+        }
+
+        #v-talent .talent-band {
+            margin-inline: var(--talent-band-inset);
+            padding-block: var(--talent-section-space);
+            padding-inline: calc(var(--talent-gutter) - var(--talent-band-inset));
+            border-radius: 7px;
+            background: var(--talent-band);
+        }
+
+        #v-talent .talent-founders {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(18px, 3vw, 44px);
+            margin-top: 20px;
+        }
+
+        #v-talent .talent-founder {
+            width: min(100%, 330px);
+        }
+
+        #v-talent .talent-founder img {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            object-position: center 38%;
+            border-radius: 7px;
+        }
+
+        #v-talent :is(.talent-founder, .talent-culture-list) h3 {
+            font: 600 clamp(19px, 1.85vw, 27px)/1.1 'Crimson Text', serif;
+        }
+
+        #v-talent .talent-founder h3 {
+            margin-top: 6px;
+        }
+
+        #v-talent .talent-founder p + p {
+            margin-top: 8px;
+        }
+
+        #v-talent .talent-culture {
+            padding-block: var(--talent-section-space) 0;
+        }
+
+        #v-talent .talent-culture > p {
+            margin-top: 7px;
+            color: var(--talent-copy);
+            font-size: clamp(15px, 1.45vw, 20px);
+        }
+
+        #v-talent .talent-culture-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(14px, 2vw, 30px);
+            padding: 0;
+            margin-top: clamp(18px, 2.3vw, 34px);
+            list-style: none;
+        }
+
+        #v-talent .talent-culture-list li {
+            display: flex;
+            gap: clamp(10px, 1.5vw, 22px);
+            align-items: flex-start;
+        }
+
+        #v-talent .talent-culture-list li + li {
+            border-inline-start: 1px solid var(--talent-line);
+            padding-inline-start: clamp(14px, 2vw, 30px);
+        }
+
+        #v-talent .talent-culture-list p {
+            margin-top: 4px;
+            font-size: clamp(14px, 1.25vw, 17px);
+            line-height: 1.4;
+            color: var(--talent-copy);
+        }
+
+        #v-talent .talent-culture-icon {
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: clamp(40px, 5.2vw, 66px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            color: var(--xseed-crimson);
+            background: #f6ecdf;
+        }
+
+        #v-talent .talent-culture-icon svg {
+            width: 58%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.35;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #talent-roles {
+            padding-block: var(--talent-section-space);
+        }
+
+        #v-talent .talent-role-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        #v-talent .talent-role-list li {
+            border-bottom: 1px solid #d9cfbe;
+        }
+
+        #v-talent summary {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, .85fr) auto;
+            align-items: center;
+            gap: 24px;
+            padding-block: 10px;
+            cursor: pointer;
+            font: 400 clamp(20px, 2vw, 28px)/1.2 'Crimson Text', serif;
+        }
+
+        #v-talent summary::-webkit-details-marker {
+            display: none;
+        }
+
+        #v-talent .talent-role-experience,
+        #v-talent .talent-role-meta {
+            display: block;
+            color: #655c51;
+            font: 400 14px/1.45 'DM Sans', sans-serif;
+        }
+
+        #v-talent .talent-role-experience {
+            margin-top: 3px;
+        }
+
+        #v-talent .talent-role-meta {
+            text-align: right;
+        }
+
+        #v-talent .talent-role-toggle {
+            display: grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border: 1px solid #d8d0c3;
+            border-radius: 50%;
+            color: var(--xseed-crimson);
+        }
+
+        #v-talent .talent-role-toggle::before,
+        #v-talent .talent-role-toggle::after {
+            content: "";
+            grid-area: 1 / 1;
+            width: 12px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+        }
+
+        #v-talent .talent-role-toggle::after {
+            transform: rotate(90deg);
+        }
+
+        #v-talent details[open] .talent-role-toggle::after {
+            transform: rotate(0deg);
+            opacity: 0;
+        }
+
+        #v-talent summary:hover .talent-role-title,
+        #v-talent details[open] .talent-role-title,
+        #v-talent .talent-role-copy a {
+            color: var(--xseed-crimson);
+        }
+
+        #v-talent .talent-role-copy {
+            max-width: 64ch;
+            padding: 2px 0 30px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        #v-talent .talent-role-copy h3 {
+            margin: 20px 0 6px;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        #v-talent .talent-role-copy p + p {
+            margin-top: 10px;
+        }
+
+        #v-talent .talent-role-copy a {
+            display: inline-block;
+            margin-top: 18px;
+            font-weight: 800;
+        }
+
+        #v-talent :is(details, .talent-form) a {
+            text-decoration: underline;
+            text-underline-offset: .22em;
+        }
+
+        #v-talent .talent-profile-band {
+            padding-block: var(--talent-section-space);
+            background: #f8f6f0;
+        }
+
+        @media (max-width: 900px) {
+            #v-talent {
+                --talent-gutter: 24px;
+                --talent-band-inset: 12px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #v-talent :is(.hero, .talent-profile-band) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #v-talent .hero h1 {
+                font-size: clamp(42px, 10vw, 64px);
+            }
+
+            #v-talent .talent-hero-image {
+                justify-self: center;
+            }
+
+        }
+
+        @media (max-width: 560px) {
+            #v-talent :is(.c3, .talent-culture-list, .talent-founders) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #v-talent .talent-culture-list li + li {
+                border-inline-start: 0;
+                padding-inline-start: 0;
+            }
+
+            #v-talent summary {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 6px 14px;
+            }
+
+            #v-talent .talent-role-meta {
+                grid-column: 1;
+                text-align: left;
+            }
+
+            #v-talent .talent-role-toggle {
+                grid-column: 2;
+                grid-row: 1;
+            }
+        }
+
+        #v-partners {
+            --partners-gutter: 96px;
+            --partners-space: clamp(48px, 6.5vw, 94px);
+            --partners-rule: #d8d0c3;
+            color: #25231f;
+        }
+
+        #v-partners :is(.hero, section) {
+            padding-inline: var(--partners-gutter);
+        }
+
+        #v-partners section {
+            padding-block: var(--partners-space);
+        }
+
+        #v-partners h2 {
+            font-size: clamp(38px, 4.35vw, 65px);
+            line-height: 1.1;
+        }
+
+        #v-partners :is(.hero .eb, h1 em, h2 em, .partners-label, .partners-step-icon) {
+            color: var(--xseed-crimson);
+        }
+
+        #v-partners .partners-ivory {
+            background: #f8f6f0;
+        }
+
+        #v-partners .partners-hero-image {
+            aspect-ratio: 3 / 2;
+            clip-path: url(#partners-philosophy-curve);
+        }
+
+        #v-partners figure img,
+        #v-partners .partners-cards img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        #v-partners .partners-cards,
+        #v-partners .partners-steps {
+            display: grid;
+            gap: clamp(18px, 2.8vw, 40px);
+            margin-top: clamp(24px, 3.2vw, 44px);
+        }
+
+        #v-partners .partners-cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        #v-partners .partners-cards img {
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        #v-partners .partners-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .16em;
+        }
+
+        #v-partners h3 {
+            margin-block: 5px 8px;
+            font: 600 clamp(23px, 2.5vw, 36px)/1.13 'Crimson Text', serif;
+        }
+
+        #v-partners :is(.partners-cards, .partners-steps) p {
+            font-size: 16px;
+            color: #5c554c;
+        }
+
+        #v-partners .partners-steps {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            padding: 0;
+            list-style: none;
+        }
+
+        #v-partners .partners-steps li {
+            border-top: 1px solid var(--partners-rule);
+            padding-top: 18px;
+        }
+
+        #v-partners .partners-step-icon {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: #f6ece2;
+            margin-bottom: 12px;
+        }
+
+        #v-partners .partners-step-icon svg {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #v-partners .partners-interest {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            align-items: start;
+        }
+
+        #v-partners .partners-reply-time {
+            margin-top: 16px;
+            color: #5c554c;
+        }
+
+        #v-partners .partners-submit button {
+            font-family: inherit;
+            min-height: 50px;
+            padding-inline: 30px;
+            border: 0;
+        }
+
+        #v-partners .partners-submit button:disabled {
+            opacity: .65;
+            cursor: default;
+        }
+
+        #v-partners .partners-submit p {
+            margin-top: 8px;
+            color: #5c554c;
+        }
+
+        @media (max-width: 900px) {
+            #v-partners {
+                --partners-gutter: 24px;
+            }
+
+            #v-partners .partners-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #v-partners .partners-interest {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            #v-partners .partners-cards {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            #v-partners .partners-steps {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        #v-stories {
+            --stories-gutter: 96px;
+            --stories-band-inset: 32px;
+            --stories-space: clamp(48px, 6.5vw, 94px);
+            --stories-rule: #d8d0c3;
+            color: #25231f;
+        }
+
+        #v-stories .sub {
+            position: relative;
+        }
+
+        #v-stories :is(section, .hero) {
+            padding-inline: var(--stories-gutter);
+        }
+
+        #v-stories .hero {
+            padding-block: clamp(28px, 4.2vw, 60px) clamp(24px, 4vw, 58px);
+        }
+
+        #v-stories .hero:not(:has(.stories-hero-image:not([hidden]))) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        #v-stories .hero:not(:has(.stories-hero-image:not([hidden]))) h1 {
+            max-width: 19ch;
+        }
+
+        #v-stories .stories-hero-image {
+            aspect-ratio: 3 / 2;
+            clip-path: url(#stories-photo-curve);
+        }
+
+        #v-stories .stories-hero-image img {
+            scale: 1.1;
+            transform-origin: 40% 58%;
+        }
+
+        #v-stories :is(.hero .eb, h1 em, h2 em, .stories-category, .stories-link, .stories-news-arrow) {
+            color: var(--xseed-crimson);
+        }
+
+        #v-stories h2 {
+            font-size: clamp(38px, 4.35vw, 65px);
+            line-height: 1.1;
+        }
+
+        #v-stories .stories-ivory {
+            margin-inline: var(--stories-band-inset);
+            padding-block: var(--stories-space);
+            padding-inline: calc(var(--stories-gutter) - var(--stories-band-inset));
+            background: #f8f6f0;
+            border-radius: 7px;
+        }
+
+        #v-schools .stories-ivory {
+            background: #f8f6f0;
+        }
+
+        :is(#v-stories, #v-schools) .stories-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(24px, 4vw, 56px);
+            align-items: center;
+        }
+
+        #v-stories #stories-featured-title {
+            color: var(--xseed-crimson);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font: 800 clamp(12px, 1.25vw, 16px)/1.3 'DM Sans', sans-serif;
+            margin-bottom: clamp(16px, 2vw, 28px);
+        }
+
+        #v-stories #stories-featured .stories-feature-grid {
+            grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+            gap: clamp(22px, 4vw, 58px);
+        }
+
+        #v-stories .stories-hero-image img,
+        .stories-feature-media img,
+        #v-stories .stories-card :is(img, video) {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+        }
+
+        #v-stories #stories-featured .stories-feature-media img {
+            aspect-ratio: 2.06;
+        }
+
+        .stories-feature-media img,
+        #v-stories .stories-card :is(img, video) {
+            border-radius: 8px;
+        }
+
+        .stories-feature-grid figure {
+            margin-block: 16px;
+        }
+
+        #v-stories #stories-featured figure {
+            margin: 0 0 12px;
+        }
+
+        .stories-feature-grid blockquote {
+            font: italic clamp(22px, 2.3vw, 34px)/1.22 'Crimson Text', serif;
+        }
+
+        #v-stories #stories-featured blockquote {
+            font: 400 clamp(25px, 3vw, 43px)/1.08 'Crimson Text', serif;
+            letter-spacing: -.024em;
+        }
+
+        .stories-feature-grid figcaption,
+        #v-stories :is(.stories-byline, time, #stories-status) {
+            font-size: clamp(12px, 1.2vw, 17px);
+            color: #5c554c;
+        }
+
+        .stories-feature-grid figcaption {
+            margin-top: 15px;
+        }
+
+        .stories-feature-grid .stories-link {
+            color: var(--xseed-crimson);
+            text-underline-offset: .2em;
+        }
+
+        #v-stories #stories-featured .stories-link {
+            font-size: clamp(14px, 1.4vw, 20px);
+            font-weight: 800;
+        }
+
+        #v-stories .stories-library {
+            padding-block: var(--stories-space);
+        }
+
+        #v-stories .stories-filters {
+            gap: clamp(8px, 1vw, 14px);
+            margin: 0 0 clamp(24px, 3.2vw, 44px);
+        }
+
+        #v-stories .stories-filters button {
+            border: 1px solid var(--stories-rule);
+            border-radius: 99px;
+            padding: 8px clamp(14px, 1.8vw, 24px);
+            min-height: 44px;
+            background: transparent;
+            color: inherit;
+            font: 500 clamp(12px, 1.18vw, 16px) 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+
+        #v-stories .stories-filters button[aria-pressed="true"] {
+            background: var(--xseed-crimson);
+            border-color: var(--xseed-crimson);
+            color: #fffdf9;
+        }
+
+        #v-stories :focus-visible,
+        #v-schools .stories-link:focus-visible {
+            outline: 2px solid var(--xseed-crimson);
+            outline-offset: 4px;
+        }
+
+        #v-stories .stories-grid:not([hidden]) {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(16px, 2.3vw, 32px);
+        }
+
+        #v-stories .stories-card {
+            display: grid;
+            align-content: start;
+            gap: 8px;
+        }
+
+        #v-stories .stories-card :is(img, video) {
+            aspect-ratio: 1.85;
+        }
+
+        #v-stories .stories-card blockquote,
+        #v-stories .stories-card h3 {
+            font: 400 clamp(20px, 2vw, 29px)/1.08 'Crimson Text', serif;
+            letter-spacing: -.018em;
+        }
+
+        #v-stories .stories-card .stories-byline {
+            margin-top: 5px;
+        }
+
+        #v-stories .stories-card :is(.stories-category, .stories-byline) {
+            padding-inline: 8px;
+        }
+
+        #v-stories .stories-category {
+            font-size: clamp(10px, 1vw, 13px);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+        }
+
+        #v-stories :is(.stories-card a, .stories-news-link, .stories-link):hover {
+            color: var(--xseed-crimson);
+            text-decoration: underline;
+        }
+
+        #v-stories #stories-news {
+            margin-bottom: clamp(24px, 3.5vw, 50px);
+        }
+
+        #v-stories .stories-news-list {
+            list-style: none;
+            padding: 0;
+            margin-top: clamp(18px, 2.4vw, 34px);
+        }
+
+        #v-stories .stories-news-list li:not(:last-child) {
+            border-block-end: 1px solid var(--stories-rule);
+        }
+
+        #v-stories .stories-news-link {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto auto;
+            align-items: baseline;
+            gap: 24px;
+            padding-block: 10px;
+            font: 500 clamp(17px, 1.7vw, 24px)/1.2 'Crimson Text', serif;
+        }
+
+        #v-stories .stories-news-link time {
+            text-align: right;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        #v-stories .stories-share {
+            padding-block: var(--stories-space);
+            margin-block: 0 clamp(24px, 4vw, 58px);
+        }
+
+        #stories-preview-note {
+            position: absolute;
+            right: var(--stories-gutter);
+            bottom: -18px;
+            max-width: calc(100% - 48px);
+            color: #5c554c;
+            font-size: 11px;
+        }
+
+        #v-stories .stories-sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        @media (max-width: 900px) {
+            #v-stories {
+                --stories-gutter: 24px;
+                --stories-band-inset: 12px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #v-stories .hero,
+            #v-stories #stories-featured .stories-feature-grid,
+            #v-schools .stories-feature-grid,
+            #v-stories .stories-grid:not([hidden]) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            #v-stories .stories-news-link {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 4px 12px;
+            }
+
+            #v-stories .stories-news-link time {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            #v-stories .stories-news-arrow {
+                grid-column: 2;
+                grid-row: 1;
+            }
+        }
+
+        .xseed-form {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+            align-content: start;
+            min-width: 0;
+            font-size: 15px;
+        }
+
+        .xseed-field:not([hidden]) {
+            position: relative;
+            display: block;
+            cursor: text;
+        }
+
+        .xseed-field > span {
+            position: absolute;
+            top: 16px;
+            left: 0;
+            color: #70675d;
+            font-size: 17px;
+            line-height: 1.6;
+            pointer-events: none;
+        }
+
+        .xseed-field:has(:focus, :is(input, textarea):not(:placeholder-shown), select) > span {
+            top: 3px;
+            font-size: 12px;
+        }
+
+        .xseed-field :is(input, select, textarea) {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            min-height: 61px;
+            padding: 21px 0 6px;
+            border: 0;
+            border-bottom: 1.5px solid #cfc6b8;
+            border-radius: 0;
+            background: transparent;
+            color: #25231f;
+            font: 400 16px 'DM Sans', sans-serif;
+        }
+
+        .xseed-field :is(input, select, textarea):focus {
+            border-bottom-color: var(--xseed-crimson);
+            outline: 0;
+            box-shadow: 0 1px var(--xseed-crimson);
+        }
+
+        .xseed-field :is(select, input[type="file"]) {
+            cursor: pointer;
+        }
+
+        .xseed-field textarea {
+            resize: vertical;
+        }
+
+        .xseed-field input[type="file"] {
+            font-size: 14px;
+        }
+
+        .xseed-field input[type="file"]::file-selector-button {
+            padding: 4px 10px;
+            margin-inline-end: 8px;
+            border: 1px solid #d9d1c8;
+            border-radius: 4px;
+            background: #fffdf9;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .xseed-form :is(.course-interest-consent, .schools-consent, .talent-consent) {
+            margin-top: 10px;
+        }
+
     </style>
 </head>
 
@@ -2046,8 +3154,9 @@
                             programmes</span></a></div>
             </div>
             <figure class="photo">
-                <img src="assets/young-scientists-classroom-uniform-v2.png" width="1831" height="859"
-                    alt="A teacher and three children examine a classroom plant through a magnifying glass.">
+                <img src="assets/young-scientists-classroom-uniform-v2.webp" width="1831" height="859"
+                    alt="A teacher and three children examine a classroom plant through a magnifying glass."
+                    loading="lazy" decoding="async">
                 <svg class="photo-sweep" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
                     <defs>
                         <linearGradient id="classroom-sweep" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -2235,33 +3344,11 @@
                 </div>
             </section>
 
-            <section class="parent-stories" aria-labelledby="parent-stories-title">
+            <section class="parent-stories" id="home-parent-stories" aria-labelledby="parent-stories-title" hidden>
                 <div class="method-intro">
                     <h2 id="parent-stories-title">What parents notice <em>at home.</em></h2>
                 </div>
-                <div class="parent-quotes">
-                    <figure>
-                        <img src="assets/parent-story-1.webp" alt="" width="300" height="300" loading="lazy"
-                            decoding="async">
-                        <blockquote><span aria-hidden="true">“</span>[ A short parent quote: speaks up, reads aloud,
-                            does homework alone ]”</blockquote>
-                        <figcaption><strong>[ Parent name ]</strong>[ City ]</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/parent-story-2.webp" alt="" width="300" height="300" loading="lazy"
-                            decoding="async">
-                        <blockquote><span aria-hidden="true">“</span>[ A short parent quote: speaks up, reads aloud,
-                            does homework alone ]”</blockquote>
-                        <figcaption><strong>[ Parent name ]</strong>[ City ]</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="assets/parent-story-3.webp" alt="" width="300" height="300" loading="lazy"
-                            decoding="async">
-                        <blockquote><span aria-hidden="true">“</span>[ A short parent quote: speaks up, reads aloud,
-                            does homework alone ]”</blockquote>
-                        <figcaption><strong>[ Parent name ]</strong>[ City ]</figcaption>
-                    </figure>
-                </div>
+                <div class="parent-quotes" id="home-parent-quotes"></div>
             </section>
 
             <div class="studied-at">
@@ -2327,12 +3414,12 @@
                 </ul>
             </section>
 
-            <section class="featured-story" aria-label="Featured story">
+            <section class="featured-story" id="home-featured-story" aria-label="Featured story" hidden>
                 <div class="audience-story">
                     <span class="audience-story-mark" aria-hidden="true">“</span>
                     <figure>
-                        <blockquote>[ A parent or school leader, in their own words. Approved and consented. ]</blockquote>
-                        <figcaption>Name, city</figcaption>
+                        <blockquote data-story-quote></blockquote>
+                        <figcaption data-story-person></figcaption>
                     </figure>
                     <a href="#stories">Read more stories <span aria-hidden="true">→</span></a>
                 </div>
@@ -2360,7 +3447,7 @@
                 </div>
                 <figure class="philosophy-hero-image philosophy-curved-image">
                     <img src="assets/philosophy-paper-bridge.webp" width="1440" height="960" alt=""
-                        decoding="async">
+                        loading="lazy" decoding="async">
                 </figure>
             </div>
             <section aria-labelledby="philosophy-values-title">
@@ -2486,22 +3573,26 @@
                     </button>
                     <div>
                         <h2 id="course-interest-title" tabindex="-1">Register <em>your interest</em></h2>
-                        <form class="course-interest-form" method="post" autocomplete="off" data-training-endpoint="">
-                            <label>Name
-                                <input name="name" required maxlength="120">
+                        <form class="course-interest-form xseed-form" method="post" autocomplete="off" data-training-endpoint="">
+                            <label class="xseed-field">
+                                <span>Name</span>
+                                <input name="name" required maxlength="120" placeholder=" ">
                             </label>
-                            <label>Role
+                            <label class="xseed-field">
+                                <span>Role</span>
                                 <select name="role" required>
                                     <option value="parent">Parent</option>
                                     <option value="teacher">Teacher</option>
                                     <option value="leader">Leader</option>
                                 </select>
                             </label>
-                            <label>Email
-                                <input name="email" type="email" required maxlength="254">
+                            <label class="xseed-field">
+                                <span>Email</span>
+                                <input name="email" type="email" required maxlength="254" placeholder=" ">
                             </label>
-                            <label>Country
-                                <input name="country" required maxlength="120">
+                            <label class="xseed-field">
+                                <span>Country</span>
+                                <input name="country" required maxlength="120" placeholder=" ">
                             </label>
                             <label class="course-interest-consent">
                                 <input name="consent" type="checkbox" required>
@@ -2711,22 +3802,27 @@
                     <p class="parents-reply-time">We reply within [ X hours ].</p>
                     <!-- Free trial remains pending CEO confirmation. -->
                 </div>
-                <form class="course-interest-form parents-form" method="post" aria-describedby="parents-form-status">
+                <form class="course-interest-form parents-form xseed-form" method="post" aria-describedby="parents-form-status">
                     <!-- Keep submission disabled until a Parents request endpoint is configured. -->
-                    <label>Your name
-                        <input name="name" autocomplete="name" maxlength="120" required>
+                    <label class="xseed-field">
+                        <span>Your name</span>
+                        <input name="name" autocomplete="name" maxlength="120" required placeholder=" ">
                     </label>
-                    <label>Your child’s age
-                        <input name="childAge" type="number" min="0" step="1" required>
+                    <label class="xseed-field">
+                        <span>Your child’s age</span>
+                        <input name="childAge" type="number" min="0" step="1" required placeholder=" ">
                     </label>
-                    <label>Country
-                        <input name="country" autocomplete="country-name" maxlength="120" required>
+                    <label class="xseed-field">
+                        <span>Country</span>
+                        <input name="country" autocomplete="country-name" maxlength="120" required placeholder=" ">
                     </label>
-                    <label>Hours you are interested in
-                        <input name="hours" type="text" required>
+                    <label class="xseed-field">
+                        <span>Hours you are interested in</span>
+                        <input name="hours" type="text" required placeholder=" ">
                     </label>
-                    <label class="parents-contact">Phone or email
-                        <input name="contact" maxlength="254" required>
+                    <label class="xseed-field">
+                        <span>Phone or email</span>
+                        <input name="contact" maxlength="254" required placeholder=" ">
                     </label>
                     <label class="course-interest-consent parents-consent">
                         <input name="consent" type="checkbox" autocomplete="off" required>
@@ -2741,12 +3837,25 @@
         </div>
     </div>
     <div class="v" id="v-schools">
-        <div class="sub">
+        <main class="sub" aria-labelledby="schools-title">
             <div class="hero">
-                <div class="eb">FOR SCHOOLS</div>
-                <h1>Parents who see XSEED, <em>stay.</em></h1>
-                <p class="lede">Evidence from tens of thousands of children, and a partnership that sets honest
-                    expectations on delivery.</p>
+                <div>
+                    <p class="eb">FOR SCHOOLS</p>
+                    <h1 id="schools-title">Parents who see XSEED, <em>stay.</em></h1>
+                    <p class="lede">Evidence from tens of thousands of children, and a partnership that sets honest
+                        expectations on delivery.</p>
+                </div>
+                <figure class="schools-hero-image">
+                    <img src="assets/schools-classroom-parent-hero.webp" width="1536" height="1024" loading="lazy"
+                        decoding="async" alt="A schoolgirl shows her mother a paper bridge she built in class.">
+                </figure>
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                    <defs>
+                        <clipPath id="schools-hero-curve" clipPathUnits="objectBoundingBox">
+                            <path d="M.021 .565C.041 .397 .103 .397 .151 .278C.199 .159 .278 .062 .397 .058C.482 .055 .56 .092 .635 .055C.744 .001 .831 .047 .901 .154C.967 .253 1 .368 .984 .484C.969 .6 .913 .641 .894 .746C.871 .876 .796 .932 .689 .931C.594 .93 .537 .961 .449 .982C.344 1 .264 .962 .188 .927C.085 .88 .002 .785 .018 .635Z"/>
+                        </clipPath>
+                    </defs>
+                </svg>
             </div>
             <div class="trust" style="border-top:1px solid #E6DECF">
                 <div><b>250,000</b><span>children learning with XSEED</span></div>
@@ -2754,64 +3863,157 @@
                 <div><b>61,000+</b><span>children tested in 2022</span></div>
                 <div><b>+21%</b><span>stronger than non-XSEED peers</span></div>
             </div>
-            <section style="background:#F8F2E8">
-                <h2>Our programmes for schools</h2>
-                <div class="c3">
-                    <div><small>01</small><b>SuperTeacher</b>
-                        <p>For growing schools.</p>
-                    </div>
-                    <div><small>02</small><b>MasterEdge</b>
-                        <p>For premium schools.</p>
-                    </div>
-                    <div><small>03</small><b>Confiidence School</b>
-                        <p>Bring it into your school.</p>
-                    </div>
+            <section class="schools-ivory" aria-labelledby="schools-programmes-title">
+                <h2 id="schools-programmes-title">Our programmes <em>for schools</em></h2>
+                <div class="schools-programme-grid">
+                    <article>
+                        <img src="assets/products/superteacher-learning-set-landscape.webp" width="1536" height="1024"
+                            alt="The XSEED bookpack and science book beside the SuperTeacher teacher and parent apps."
+                            loading="lazy" decoding="async">
+                        <h3>SuperTeacher</h3>
+                        <p>Better teaching in every classroom, for growing schools.</p>
+                        <a class="schools-link" href="https://web.xseedsuperteacher.com/">Explore SuperTeacher <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article>
+                        <img src="assets/products/masteredge-science-kit-landscape.webp" width="1536" height="1024"
+                            alt="The MasterEdge Grade 4 Science mastery book and bookpack beside a lesson on a laptop."
+                            loading="lazy" decoding="async">
+                        <h3>MasterEdge</h3>
+                        <p>A mastery-based programme for premium schools.</p>
+                        <a class="schools-link" href="https://master-edge.com/what-masteredge.html">Explore MasterEdge <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article>
+                        <img src="assets/products/confiidence-books-landscape.webp" width="1536" height="1024"
+                            alt="Confiidence course books and open workbooks on a library table."
+                            loading="lazy" decoding="async">
+                        <h3>Confiidence School</h3>
+                        <p>Bring Confiidence into your school. It combines flexible online learning with a human mentor.</p>
+                        <a class="schools-link" href="#parents">Explore Confiidence <span aria-hidden="true">→</span></a>
+                    </article>
                 </div>
             </section>
-            <section style="">
-                <h2>How delivery works</h2>
-                <div class="c3">
-                    <div><small>STEP 1</small><b>Assess</b>
-                        <p>[ Short description and timeline ]</p>
-                    </div>
-                    <div><small>STEP 2</small><b>Onboard</b>
-                        <p>[ Short description and timeline ]</p>
-                    </div>
-                    <div><small>STEP 3</small><b>Deliver</b>
-                        <p>[ Short description and timeline ]</p>
-                    </div>
-                    <div><small>STEP 4</small><b>Support</b>
-                        <p>[ Short description and timeline ]</p>
-                    </div>
-                </div>
+            <section aria-labelledby="schools-delivery-title">
+                <h2 id="schools-delivery-title">How delivery <em>works</em></h2>
+                <ol class="schools-steps">
+                    <li>
+                        <span class="schools-step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.5 4.5"/></svg>
+                        </span>
+                        <h3>Assess</h3>
+                        <p>Discuss your grades, classroom needs and goals to find the right programme.</p>
+                    </li>
+                    <li>
+                        <span class="schools-step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 4v4m8-4v4M4 10h16m-11 5 2 2 4-4"/></svg>
+                        </span>
+                        <h3>Onboard</h3>
+                        <p>Agree on a rollout plan and introduce teachers to the programme and materials.</p>
+                    </li>
+                    <li>
+                        <span class="schools-step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 6v14m0-14c-2-2-6-2-9-1v13c3-1 7-1 9 2 2-3 6-3 9-2V5c-3-1-7-1-9 1Z"/></svg>
+                        </span>
+                        <h3>Deliver</h3>
+                        <p>Put the lessons, learning materials and assessments to work in your classrooms.</p>
+                    </li>
+                    <li>
+                        <span class="schools-step-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M21 11.5a7 7 0 0 1-7.5 7H9l-5 3 1.3-5A7 7 0 0 1 3 11.5C3 7 6.7 4 12 4s9 3 9 7.5Z"/><path d="M8 11.5h8"/></svg>
+                        </span>
+                        <h3>Support</h3>
+                        <p>Review progress together and discuss where teachers or school leaders need support.</p>
+                    </li>
+                </ol>
             </section>
-            <section style="background:#F8F2E8">
-                <div class="two">
+            <section class="stories-ivory" id="schools-featured-story" aria-labelledby="schools-featured-title" hidden>
+                <div class="stories-feature-grid">
+                    <div class="stories-feature-media" data-story-media></div>
                     <div>
-                        <h2>Talk to us</h2>
-                        <p class="big" style="margin-top:20px">We reply within [ X hours ].</p>
-                    </div>
-                    <div>
-                        <div class="fld">School name</div>
-                        <div class="fld">Your name and role</div>
-                        <div class="fld">City</div>
-                        <div class="fld">Phone or email</div>
-                        <div class="fld">Number of students</div>
-                        <p style="margin-top:28px"><span class="hello" style="display:inline-block">Send enquiry</span>
-                        </p>
+                        <h2 id="schools-featured-title">Featured <em>school story</em></h2>
+                        <figure>
+                            <blockquote data-story-quote></blockquote>
+                            <figcaption data-story-person></figcaption>
+                        </figure>
+                        <a class="stories-link" data-story-link>Read the story <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
             </section>
-        </div>
+            <section class="schools-enquiry schools-ivory" aria-labelledby="schools-enquiry-title">
+                <div>
+                    <h2 id="schools-enquiry-title">Talk to <em>us</em></h2>
+                    <p>Tell us about your school and what you want to achieve. Address your enquiry to the Delhi school business team.</p>
+                </div>
+                <form class="schools-form xseed-form" id="schools-form" aria-describedby="schools-form-note">
+                    <label class="xseed-field">
+                        <span>School name</span>
+                        <input name="school" autocomplete="organization" maxlength="120" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Your name and role</span>
+                        <input name="nameAndRole" maxlength="120" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>City</span>
+                        <input name="city" autocomplete="address-level2" maxlength="120" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Phone or email</span>
+                        <input name="contact" maxlength="254" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Number of students</span>
+                        <input name="students" type="number" min="1" step="1" required placeholder=" ">
+                    </label>
+                    <label class="schools-consent">
+                        <input name="consent" type="checkbox" required>
+                        <span>I agree to be contacted by XSEED about this school enquiry.</span>
+                    </label>
+                    <button class="hello" type="submit" disabled>Send enquiry by email</button>
+                    <p class="schools-form-note" id="schools-form-note">Opens a draft in your email app for you to send.
+                        You can also write to <a id="schools-email" href="mailto:contact@xseededucation.com?subject=School%20enquiry%20for%20the%20Delhi%20school%20business%20team">contact@xseededucation.com</a>.</p>
+                </form>
+            </section>
+        </main>
     </div>
+    <script>
+        (() => {
+            const form = document.getElementById('schools-form');
+            const enquiryEmail = document.getElementById('schools-email');
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const details = new FormData(form);
+                const body = [
+                    'For the attention of the Delhi school business team',
+                    '',
+                    'School name: ' + details.get('school'),
+                    'Name and role: ' + details.get('nameAndRole'),
+                    'City: ' + details.get('city'),
+                    'Phone or email: ' + details.get('contact'),
+                    'Number of students: ' + details.get('students'),
+                    'I agree to be contacted by XSEED about this school enquiry.'
+                ].join('\r\n');
+                window.location.href = enquiryEmail.href + '&body=' + encodeURIComponent(body);
+            });
+
+            form.querySelector('button[type="submit"]').disabled = false;
+        })();
+    </script>
     <div class="v" id="v-talent">
         <div class="sub">
             <div class="hero">
-                <div class="eb">FOR TALENT</div>
-                <h1>Work that <em>matters.</em></h1>
-                <p class="lede">Join a mission-led team reshaping how children learn across Asia.</p>
+                <div>
+                    <p class="eb">FOR TALENT</p>
+                    <h1 id="talent-title">Work that<br><em>matters.</em></h1>
+                    <p class="lede">Join a mission-led team reshaping how children learn across Asia.</p>
+                </div>
+                <figure class="talent-hero-image">
+                    <img src="main/assets/careers-section3.png" width="1254" height="1254"
+                        alt="A group collaborates around a table with learning materials."
+                        loading="lazy" decoding="async">
+                </figure>
             </div>
-            <section style="">
+            <section class="talent-values" aria-label="Purpose, standards and growth">
                 <div class="c3">
                     <div><small>01</small><b>Purpose</b>
                         <p>Work that shapes children’s futures.</p>
@@ -2824,74 +4026,396 @@
                     </div>
                 </div>
             </section>
-            <section style="background:#F8F2E8">
-                <h2>The people</h2>
-                <div class="c3">
-                    <div>
-                        <div class="ph">Photo</div><b style="font-size:26px">[ First name ]</b>
-                        <p>[ Role, one-line bio ]</p>
-                    </div>
-                    <div>
-                        <div class="ph">Photo</div><b style="font-size:26px">[ First name ]</b>
-                        <p>[ Role, one-line bio ]</p>
-                    </div>
-                    <div>
-                        <div class="ph">Photo</div><b style="font-size:26px">[ First name ]</b>
-                        <p>[ Role, one-line bio ]</p>
-                    </div>
+            <section class="talent-people talent-band" aria-labelledby="talent-people-title">
+                <h2 id="talent-people-title">The <em>people</em></h2>
+                <div class="talent-founders">
+                    <article class="talent-founder">
+                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt=""
+                            loading="lazy" decoding="async">
+                        <h3>Ashish Rajpal</h3>
+                        <p>Founder, XSEED Education</p>
+                        <p>Building a school of the future for every child.</p>
+                    </article>
+                    <article class="talent-founder">
+                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt=""
+                            loading="lazy" decoding="async">
+                        <h3>Ashish Rajpal</h3>
+                        <p>Founder, XSEED Education</p>
+                        <p>Building a school of the future for every child.</p>
+                    </article>
+                    <article class="talent-founder">
+                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt=""
+                            loading="lazy" decoding="async">
+                        <h3>Ashish Rajpal</h3>
+                        <p>Founder, XSEED Education</p>
+                        <p>Building a school of the future for every child.</p>
+                    </article>
                 </div>
             </section>
-            <section style="">
-                <h2>Open roles</h2>
-                <div class="lst" style="margin-top:30px">
-                    <div>[ Role title ]<span>[ Location ] · [ Team ]</span></div>
-                    <div>[ Role title ]<span>[ Location ] · [ Team ]</span></div>
-                    <div>[ Role title ]<span>[ Location ] · [ Team ]</span></div>
-                </div>
+
+            <!-- <section class="talent-culture" aria-labelledby="talent-culture-title">
+                <h2 id="talent-culture-title">Working <em>here</em></h2>
+                <p>A thoughtful, people-first place for those who care about learning.</p>
+                <ul class="talent-culture-list">
+                    <li>
+                        <span class="talent-culture-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2ZM5.5 5a2.5 2.5 0 0 0 0 5M18.5 5a2.5 2.5 0 0 1 0 5M4.5 12A4 4 0 0 0 1 16v1h3m15.5-5a4 4 0 0 1 3.5 4v1h-3"/></svg>
+                        </span>
+                        <div><h3>A shared mission</h3><p>Better learning for more children.</p></div>
+                    </li>
+                    <li>
+                        <span class="talent-culture-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 15C6 15 3 11 3 6c5 0 9 3 9 9Zm0-3c0-5 4-8 9-8 0 5-4 8-9 8Z"/></svg>
+                        </span>
+                        <div><h3>Meaningful work</h3><p>Real impact in classrooms and homes.</p></div>
+                    </li>
+                    <li>
+                        <span class="talent-culture-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zM10 9h4v12h-4zM17 3h4v18h-4z"/></svg>
+                        </span>
+                        <div><h3>A place to grow</h3><p>Learn, take ownership and lead.</p></div>
+                    </li>
+                </ul>
+            </section> -->
+
+            <section id="talent-roles" aria-labelledby="talent-roles-title">
+                <h2 id="talent-roles-title">Open <em>roles</em></h2>
+                <!-- Careers listings for direct-file previews and offline use. -->
+                <ul class="talent-role-list">
+                    <li>
+                        <details name="talent-roles">
+                            <summary>
+                                <span>
+                                    <span class="talent-role-title">Education Coach</span>
+                                    <span class="talent-role-experience">1–3 years experience</span>
+                                </span>
+                                <span class="talent-role-meta">Location: Multiple locations, including Hyderabad and Dimapur</span>
+                                <span class="talent-role-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="talent-role-copy">
+                                <p>Every child deserves a great teacher. Help make that possible.</p>
+                                <h3>Responsibilities</h3>
+                                <p>Train, support and uplift teachers across schools so students get the learning they deserve.</p>
+                                <h3>Requirements</h3>
+                                <p>1–3 years of hands-on teaching or training experience, preferably in Pre-K–8; TFI experience is a plus. Excellent presentation and facilitation skills, fluency in English and at least one regional language, and a love of travel are essential.</p>
+                                <a href="mailto:career@xseededucation.com?subject=Application%20for%20Education%20Coach" data-apply-role="Education Coach">Apply for Education Coach <span aria-hidden="true">→</span></a>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="talent-roles">
+                            <summary>
+                                <span>
+                                    <span class="talent-role-title">QC Resource</span>
+                                    <span class="talent-role-experience">2–4 years experience</span>
+                                </span>
+                                <span class="talent-role-meta">K–8 Learning Content</span>
+                                <span class="talent-role-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="talent-role-copy">
+                                <p>Help create accurate, engaging, high-quality content for K–8 learners.</p>
+                                <h3>Responsibilities</h3>
+                                <p>Edit and proofread educational content for accuracy, consistency, grammar and alignment with learning objectives. Review assessments, activities and solutions; collaborate with curriculum teams, subject matter experts and designers; and identify ways to improve content quality.</p>
+                                <h3>Requirements</h3>
+                                <p>A bachelor’s or master’s degree in a relevant field, 2–4 years of editing, proofreading or QC experience, excellent language skills and strong attention to detail. Education or publishing experience and familiarity with AI tools for editing and review are added advantages.</p>
+                                <a href="mailto:career@xseededucation.com?subject=Application%20for%20QC%20Resource" data-apply-role="QC Resource">Apply for QC Resource <span aria-hidden="true">→</span></a>
+                            </div>
+                        </details>
+                    </li>
+                    <li>
+                        <details name="talent-roles">
+                            <summary>
+                                <span>
+                                    <span class="talent-role-title">Subject Matter Experts</span>
+                                    <span class="talent-role-experience">3–4 years experience</span>
+                                </span>
+                                <span class="talent-role-meta">Science, Math, Social Science, Hindi, Early Childhood, Computer Science and English</span>
+                                <span class="talent-role-toggle" aria-hidden="true"></span>
+                            </summary>
+                            <div class="talent-role-copy">
+                                <p>Create learning content that sparks curiosity and builds conceptual understanding.</p>
+                                <h3>Responsibilities</h3>
+                                <p>Write, review and edit engaging educational content for Grades K–8 (ages 3–13), working with cross-functional teams to develop innovative learning materials and products.</p>
+                                <p>Design subject-specific texts, questions, activities and assessments aligned with age-appropriate learning goals. Integrate cross-disciplinary themes, including English, mathematics and social-emotional learning, where appropriate. Work with curriculum teams to align content with learning outcomes, pedagogy and educational standards, and improve it through feedback, research and curriculum best practices.</p>
+                                <h3>Requirements</h3>
+                                <p>A bachelor’s or master’s degree in a relevant subject, 3–4 years of subject-specific educational content development experience and a strong writing portfolio, including at least 2 years with a quality publishing or curriculum organization. Strong writing and research skills, experience creating content for primary and middle school learners, the ability to simplify complex ideas, and experience using generative AI tools and prompts for content creation and revision.</p>
+                                <a href="mailto:career@xseededucation.com?subject=Application%20for%20Subject%20Matter%20Expert" data-apply-role="Subject Matter Experts">Apply for Subject Matter Experts <span aria-hidden="true">→</span></a>
+                            </div>
+                        </details>
+                    </li>
+                </ul>
             </section>
-            <div class="quote">
-                <h2 style="font-style:normal;font-size:56px">Don’t see your role?</h2>
-                <p style="font-size:19px;color:#5C554C">Tell us who you are and what you want to build.</p>
-                <p><a class="hello" style="display:inline-block;margin-top:10px" href="#contact">Send your profile</a>
-                </p>
-            </div>
+            <section class="talent-profile-band" aria-labelledby="talent-profile-title">
+                <div class="talent-profile-intro">
+                    <h2 id="talent-profile-title">Send your <em>profile.</em></h2>
+                    <p>Tell us who you are and what you want to build.</p>
+                </div>
+                <form id="talent-profile" class="talent-form xseed-form" aria-describedby="talent-profile-note">
+                    <label class="xseed-field">
+                        <span>Name</span>
+                        <input name="name" autocomplete="name" maxlength="120" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Email</span>
+                        <input name="email" type="email" autocomplete="email" maxlength="254" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Role you’re interested in</span>
+                        <select name="role" required>
+                            <option value="">Select a role</option>
+                            <option>Education Coach</option>
+                            <option>QC Resource</option>
+                            <option>Subject Matter Experts</option>
+                            <option value="other">Other role</option>
+                        </select>
+                    </label>
+                    <label class="xseed-field">
+                        <span>LinkedIn or portfolio link</span>
+                        <input name="profile" type="url" maxlength="1000" placeholder=" ">
+                    </label>
+                    <label class="xseed-field" hidden>
+                        <span>Specify the role</span>
+                        <input name="otherRole" disabled maxlength="120" placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>CV (PDF, up to 5 MB)</span>
+                        <input name="cv" type="file" accept=".pdf,application/pdf">
+                    </label>
+                    <div class="talent-consent">
+                        <input id="talent-consent" name="consent" type="checkbox" required>
+                        <label for="talent-consent">I agree to the
+                            <a href="https://xseededucation.com/privacy-policy/">privacy policy</a> and consent to
+                            XSEED contacting me about relevant opportunities. *</label>
+                    </div>
+                    <button type="submit" class="hello" disabled>Send your profile</button>
+                    <p id="talent-profile-note">Opens an email draft. Attach your selected PDF in your email app before
+                        sending, or write to <a id="talent-hr-email" href="mailto:career@xseededucation.com">career@xseededucation.com</a>.</p>
+                    <p id="talent-profile-status" role="status" hidden></p>
+                </form>
+            </section>
         </div>
     </div>
+    <script>
+        (() => {
+            const roles = document.getElementById('talent-roles');
+            const form = document.getElementById('talent-profile');
+            const fields = form.elements;
+            const status = document.getElementById('talent-profile-status');
+            const hr = document.getElementById('talent-hr-email');
+            const maxCvBytes = 5_000_000;
+
+            fields.role.addEventListener('change', () => {
+                const showOther = fields.role.value === 'other';
+                fields.otherRole.closest('label').hidden = !showOther;
+                fields.otherRole.required = showOther;
+                fields.otherRole.disabled = !showOther;
+            });
+
+            function profileError() {
+                const file = fields.cv.files[0];
+                if (file && (!/\.pdf$/i.test(file.name) || (file.type && file.type !== 'application/pdf') || !file.size)) {
+                    return 'Choose a valid PDF CV.';
+                }
+                if (file && file.size > maxCvBytes) return 'Choose a PDF CV of 5 MB or less.';
+                if (fields.profile.value && !/^https?:\/\//i.test(fields.profile.value)) {
+                    return 'Use a profile link beginning with https:// or http://.';
+                }
+                if (!file && !fields.profile.value) return 'Add a profile link or select a PDF CV.';
+                return '';
+            }
+
+            roles.addEventListener('click', event => {
+                const link = event.target.closest('a[data-apply-role]');
+                if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+
+                const title = link.dataset.applyRole;
+                const knownRole = Array.from(fields.role.options).some(option => option.value === title);
+                fields.role.value = knownRole ? title : 'other';
+                fields.role.dispatchEvent(new Event('change', { bubbles: true }));
+                if (!knownRole) fields.otherRole.value = title;
+
+                status.textContent = '';
+                status.hidden = true;
+                fields.name.focus({ preventScroll: true });
+                const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+                form.closest('section').scrollIntoView({ behavior, block: 'start' });
+            });
+
+            form.addEventListener('input', () => {
+                status.textContent = '';
+                status.hidden = true;
+            });
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                const error = profileError();
+                if (error) {
+                    status.hidden = false;
+                    status.textContent = error;
+                    return;
+                }
+
+                const file = fields.cv.files[0];
+                const body = [
+                    'Name: ' + fields.name.value.trim(),
+                    'Email: ' + fields.email.value.trim(),
+                    'Role: ' + (fields.role.value === 'other' ? fields.otherRole.value.trim() : fields.role.value),
+                    fields.profile.value && 'Profile: ' + fields.profile.value,
+                    file && 'CV to attach: ' + file.name,
+                    'I agree to be contacted by XSEED about my application.'
+                ].filter(Boolean).join('\r\n');
+
+                status.hidden = false;
+                status.textContent = file
+                    ? 'Attach your selected PDF to the email draft before sending it.'
+                    : 'Review and send the draft from your email app.';
+                window.location.href = hr.href + '?subject=' + encodeURIComponent('XSEED career profile') +
+                    '&body=' + encodeURIComponent(body);
+            });
+            form.querySelector('button').disabled = false;
+
+            function makeRole(item) {
+                const title = item.querySelector('.role-title')?.textContent.trim();
+                const apply = item.querySelector('.role-link')?.getAttribute('href');
+                if (!title || !apply?.startsWith(hr.getAttribute('href') + '?')) return null;
+
+                const entry = document.createElement('li');
+                const details = document.createElement('details');
+                details.setAttribute('name', 'talent-roles');
+                const summary = document.createElement('summary');
+                const name = document.createElement('span');
+                name.className = 'talent-role-title';
+                name.textContent = title;
+                const heading = document.createElement('span');
+                heading.append(name);
+
+                function addMeta(selector, className) {
+                    const source = item.querySelector(selector);
+                    if (!source) return null;
+                    const meta = document.createElement('span');
+                    meta.className = className;
+                    meta.textContent = source.textContent.replace(/^Experience:\s*/, '').trim();
+                    return meta;
+                }
+
+                const experience = addMeta('.role-exp', 'talent-role-experience');
+                if (experience) heading.append(experience);
+                summary.append(heading);
+
+                const meta = addMeta('.role-meta-item', 'talent-role-meta');
+                if (meta) summary.append(meta);
+                const toggle = document.createElement('span');
+                toggle.className = 'talent-role-toggle';
+                toggle.setAttribute('aria-hidden', 'true');
+                summary.append(toggle);
+
+                const copy = document.createElement('div');
+                copy.className = 'talent-role-copy';
+                const intro = item.querySelector('.role-summary');
+                if (intro) {
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = intro.textContent.trim();
+                    copy.append(paragraph);
+                }
+
+                let group;
+                for (const {textContent} of item.querySelectorAll('.role-detail')) {
+                    const text = textContent.trim();
+                    const nextGroup = text.startsWith('Requirements:') ? 'Requirements' : 'Responsibilities';
+                    if (group !== nextGroup) {
+                        const label = document.createElement('h3');
+                        label.textContent = nextGroup;
+                        copy.append(label);
+                        group = nextGroup;
+                    }
+                    const paragraph = document.createElement('p');
+                    paragraph.textContent = text.replace(/^(Requirements|What you’ll do):\s*/, '');
+                    copy.append(paragraph);
+                }
+
+                const link = document.createElement('a');
+                link.href = apply;
+                link.dataset.applyRole = title;
+                link.textContent = 'Apply for ' + title + ' ';
+                const arrow = document.createElement('span');
+                arrow.setAttribute('aria-hidden', 'true');
+                arrow.textContent = '→';
+                link.append(arrow);
+                copy.append(link);
+                details.append(summary, copy);
+                entry.append(details);
+                return entry;
+            }
+
+            async function loadRoles() {
+                if (location.hash !== '#talent' || location.protocol === 'file:') return;
+                try {
+                    const response = await fetch('main/careers.html');
+                    if (!response.ok) return;
+                    const careers = new DOMParser().parseFromString(await response.text(), 'text/html');
+                    const entries = Array.from(careers.querySelectorAll('#open-roles:not([hidden]) .role-item:not([hidden])'), makeRole).filter(Boolean);
+                    roles.querySelector('ul').replaceChildren(...entries);
+                    roles.hidden = entries.length === 0;
+                } catch {
+                    // Keep the bundled listings available if Careers cannot be loaded.
+                }
+            }
+            window.addEventListener('hashchange', loadRoles);
+            document.addEventListener('DOMContentLoaded', loadRoles, { once: true });
+        })();
+    </script>
     <div class="v" id="v-stories">
-        <div class="sub">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <clipPath id="stories-photo-curve" clipPathUnits="objectBoundingBox">
+                <path d="M.014 .542C.054 .343 .192 .117 .323 .044C.493 -.053 .571 .03 .704 .102C.799 .154 .891 .139 .957 .258C1.009 .35 1.02 .472 .992 .612C.963 .76 .868 .907 .772 .967C.677 1.024 .596 .93 .518 .913C.422 .893 .335 .993 .259 .998C.111 1.006 -.033 .844 .014 .542Z"/>
+            </clipPath>
+        </svg>
+        <main class="sub" aria-labelledby="stories-title">
             <div class="hero">
-                <div class="eb">STORIES · MILESTONES · NEWS</div>
-                <h1>The people behind <em>the numbers.</em></h1>
-                <p class="lede">Hear from parents, schools and teachers, and follow what is new.</p>
+                <div>
+                    <div class="eb">STORIES · MILESTONES · NEWS</div>
+                    <h1 id="stories-title">The people behind<br><em>the numbers.</em></h1>
+                    <p class="lede">Hear from parents, schools and teachers, and follow what is new.</p>
+                </div>
+                <figure class="stories-hero-image" id="stories-hero-image" hidden></figure>
             </div>
-            <section style="">
-                <div class="chips" style="margin-top:0"><span class="on">All</span><span class="">Parents</span><span
-                        class="">Schools</span><span class="">Teachers</span><span class="">Milestones</span><span
-                        class="">News</span></div>
-                <div class="c3">
+            <section class="stories-ivory" id="stories-featured" aria-labelledby="stories-featured-title" hidden>
+                <h2 id="stories-featured-title">Featured story</h2>
+                <div class="stories-feature-grid">
+                    <div class="stories-feature-media" data-story-media></div>
                     <div>
-                        <div class="ph">Photo or film</div><b style="font-size:28px">“[ Short quote ]”</b>
-                        <p>Name, city</p>
-                    </div>
-                    <div>
-                        <div class="ph">Photo or film</div><b style="font-size:28px">“[ Short quote ]”</b>
-                        <p>Name, city</p>
-                    </div>
-                    <div>
-                        <div class="ph">Photo or film</div><b style="font-size:28px">“[ Short quote ]”</b>
-                        <p>Name, city</p>
+                        <figure>
+                            <blockquote data-story-quote></blockquote>
+                            <figcaption data-story-person></figcaption>
+                        </figure>
+                        <a class="stories-link" data-story-link>Read story <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
             </section>
-            <section style="background:#F8F2E8">
-                <h2>Latest news</h2>
-                <div class="lst" style="margin-top:30px">
-                    <div>[ Headline ]<span>[ Date ]</span></div>
-                    <div>[ Headline ]<span>[ Date ]</span></div>
-                    <div>[ Headline ]<span>[ Date ]</span></div>
+            <section class="stories-library" aria-label="Browse stories">
+                <div class="chips stories-filters" id="stories-filters" role="group" aria-label="Filter stories">
+                    <button type="button" data-story-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-story-filter="parent" aria-pressed="false">Parents</button>
+                    <button type="button" data-story-filter="school" aria-pressed="false">Schools</button>
+                    <button type="button" data-story-filter="teacher" aria-pressed="false">Teachers</button>
+                    <button type="button" data-story-filter="milestone" aria-pressed="false">Milestones</button>
+                    <button type="button" data-story-filter="news" aria-pressed="false">News</button>
                 </div>
+                <p id="stories-status" role="status">No published stories yet.</p>
+                <div class="stories-grid" id="stories-grid" hidden></div>
             </section>
-        </div>
+            <section class="stories-ivory" id="stories-news" aria-labelledby="stories-news-title" hidden>
+                <h2 id="stories-news-title">Latest <em>news</em></h2>
+                <ul class="stories-news-list"></ul>
+            </section>
+            <section class="quote brand-callout stories-share" aria-labelledby="stories-share-title">
+                <h2 id="stories-share-title">Share <em>your story.</em></h2>
+                <p>Tell us about your experience with XSEED.</p>
+                <p><a class="hello" href="mailto:contact@xseededucation.com?subject=Share%20your%20XSEED%20story">Share your story</a></p>
+            </section>
+            <p id="stories-preview-note" hidden>Design preview · Illustrative images and example stories</p>
+        </main>
     </div>
     <div class="v" id="v-contact">
         <div class="sub">
@@ -2919,61 +4443,113 @@
         </div>
     </div>
     <div class="v" id="v-partners">
-        <div class="sub">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <clipPath id="partners-philosophy-curve" clipPathUnits="objectBoundingBox">
+                <path d="M.027 .418C.047 .267 .163 .096 .291 .051C.457 -.008 .544 .083 .653 .13C.75 .171 .838 .18 .904 .261C.974 .34 .994 .435 .972 .533C.949 .643 .874 .668 .879 .759C.888 .868 .811 .933 .7 .938C.581 .942 .5 .88 .387 .915C.276 .95 .213 .996 .124 .949C.028 .899 .041 .811 .065 .729C.089 .648 .006 .592 .027 .418Z"/>
+            </clipPath>
+        </svg>
+        <main class="sub" aria-labelledby="partners-title">
             <div class="hero">
-                <div class="eb">PARTNERS</div>
-                <h1>Run a Confiidence<br><em>micro-school.</em></h1>
-                <p class="lede">Register your interest in running a small local Confiidence School in your city. We are
-                    starting with one or two places of our own first.</p>
+                <div>
+                    <div class="eb">PARTNERS</div>
+                    <h1 id="partners-title">Run a Confiidence<br><em>micro-school.</em></h1>
+                    <p class="lede">Register your interest in running a small local Confiidence School in your city. We are
+                        starting with one or two places of our own first.</p>
+                </div>
+                <figure class="partners-hero-image">
+                    <img src="assets/partners-micro-school.webp" width="1536" height="1024" loading="lazy" decoding="async"
+                        alt="A mentor and children examine leaves together around a table in a small classroom.">
+                </figure>
             </div>
-            <section style="background:#F8F2E8">
-                <h2>What a micro-school is</h2>
-                <div class="c3">
-                    <div><small>01</small><b>Small and local</b>
+            <section class="partners-ivory" aria-labelledby="partners-model-title">
+                <h2 id="partners-model-title">What a <em>micro-school</em> is</h2>
+                <div class="partners-cards">
+                    <article>
+                        <img src="assets/partners-small-and-local.webp" width="1200" height="800" loading="lazy" decoding="async"
+                            alt="A small group of children reads with a mentor in a sunlit room.">
+                        <small class="partners-label">01</small>
+                        <h3>Small and local</h3>
                         <p>A room, a mentor and a group of children.</p>
-                    </div>
-                    <div><small>02</small><b>Powered by the Method</b>
+                    </article>
+                    <article>
+                        <img src="assets/partners-powered-by-method.webp" width="1200" height="800" loading="lazy" decoding="async"
+                            alt="A folded paper bridge, an open workbook and a tablet on a learning table.">
+                        <small class="partners-label">02</small>
+                        <h3>Powered by the Method</h3>
                         <p>Books, AI and assessment from XSEED.</p>
-                    </div>
-                    <div><small>03</small><b>Yours to run</b>
+                    </article>
+                    <article>
+                        <img src="assets/partners-yours-to-run.webp" width="1200" height="800" loading="lazy" decoding="async"
+                            alt="A mentor sets out notebooks in a small classroom before a lesson.">
+                        <small class="partners-label">03</small>
+                        <h3>Yours to run</h3>
                         <p>[ Partner model to be confirmed ]</p>
-                    </div>
+                    </article>
                 </div>
             </section>
-            <section style="">
-                <h2>How it works</h2>
-                <div class="c3">
-                    <div><small>STEP 1</small><b>Apply</b>
+            <section aria-labelledby="partners-steps-title">
+                <h2 id="partners-steps-title">How it <em>works</em></h2>
+                <ol class="partners-steps">
+                    <li>
+                        <span class="partners-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10Zm0 0v7h7M8 14h8m-8 3h6"/></svg></span>
+                        <small class="partners-label">STEP 1</small>
+                        <h3>Apply</h3>
                         <p>[ Short description ]</p>
-                    </div>
-                    <div><small>STEP 2</small><b>Conversation</b>
+                    </li>
+                    <li>
+                        <span class="partners-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11a7 7 0 0 1-7 7H9l-5 3 1-5a7 7 0 0 1-2-5c0-4 4-7 8.5-7S20 7 20 11ZM7 10h9m-9 3h6"/></svg></span>
+                        <small class="partners-label">STEP 2</small>
+                        <h3>Conversation</h3>
                         <p>[ Short description ]</p>
-                    </div>
-                    <div><small>STEP 3</small><b>Training</b>
+                    </li>
+                    <li>
+                        <span class="partners-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v14m0-14c-2-2-6-2-9-1v13c3-1 7-1 9 2 2-3 6-3 9-2V5c-3-1-7-1-9 1Z"/></svg></span>
+                        <small class="partners-label">STEP 3</small>
+                        <h3>Training</h3>
                         <p>[ Short description ]</p>
-                    </div>
-                    <div><small>STEP 4</small><b>Launch</b>
+                    </li>
+                    <li>
+                        <span class="partners-step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V4m0 1c3-2 5-2 8 0s5 2 8 0v10c-3 2-5 2-8 0s-5-2-8 0"/></svg></span>
+                        <small class="partners-label">STEP 4</small>
+                        <h3>Launch</h3>
                         <p>[ Short description ]</p>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </section>
-            <section style="background:#F8F2E8">
-                <div class="two">
-                    <div>
-                        <h2>Register your interest</h2>
-                        <p class="big" style="margin-top:20px">We reply within [ X hours ].</p>
-                    </div>
-                    <div>
-                        <div class="fld">Your name</div>
-                        <div class="fld">City and country</div>
-                        <div class="fld">Your background</div>
-                        <div class="fld">Phone or email</div>
-                        <p style="margin-top:28px"><span class="hello" style="display:inline-block">Send interest</span>
-                        </p>
-                    </div>
+            <section class="partners-ivory partners-interest" aria-labelledby="partners-interest-title">
+                <div>
+                    <h2 id="partners-interest-title">Register <em>your interest</em></h2>
+                    <p class="partners-reply-time">We reply within [ X hours ].</p>
                 </div>
+                <form class="course-interest-form partners-form xseed-form" method="post" aria-describedby="partners-form-status">
+                    <!-- Enable submission when the Partners endpoint is configured. -->
+                    <label class="xseed-field">
+                        <span>Your name</span>
+                        <input name="name" autocomplete="name" maxlength="120" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>City and country</span>
+                        <input name="location" maxlength="180" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Your background</span>
+                        <textarea name="background" rows="3" maxlength="2000" required placeholder=" "></textarea>
+                    </label>
+                    <label class="xseed-field">
+                        <span>Phone or email</span>
+                        <input name="contact" maxlength="254" required placeholder=" ">
+                    </label>
+                    <label class="course-interest-consent">
+                        <input name="consent" type="checkbox" required>
+                        <span>I agree to be contacted about my Confiidence School partner interest.</span>
+                    </label>
+                    <div class="partners-submit">
+                        <button class="hello" type="submit" disabled>Send interest</button>
+                        <p id="partners-form-status">Online requests are currently unavailable.</p>
+                    </div>
+                </form>
             </section>
-        </div>
+        </main>
     </div>
     <footer><span class="footer-brand">
             <img src="assets/logo-foundation-for-life.png" alt="XSEED Foundation for Life" width="1024" height="390"
@@ -2984,7 +4560,62 @@
                 href="#schools">Schools</a> · <a href="#talent">Talent</a> · <a href="#partners">Partners</a> · <a
                 href="#stories">Stories</a> · <a href="#contact">Contact</a></span><span>© XSEED Education</span>
     </footer>
-    <script>function r() { var h = location.hash.slice(1) || 'home', m = h === 'method', t = m ? 'home' : h; if (!V[t]) t = 'home'; document.querySelectorAll('.v').forEach(function (e) { e.classList.toggle('on', e.id === 'v-' + t) }); document.querySelectorAll('nav a[data-r]').forEach(function (a) { a.classList.toggle('on', a.dataset.r === h) }); if (m) { var e = document.getElementById('method'); if (e) e.scrollIntoView() } else scrollTo(0, 0) } var V = { home: 1, philosophy: 1, products: 1, parents: 1, schools: 1, talent: 1, stories: 1, contact: 1, partners: 1 }; addEventListener('hashchange', r); r();</script>
+    <script>
+        (() => {
+            const views = new Map(Array.from(document.querySelectorAll('.v'), view => [view.id.slice(2), view]));
+            const navLinks = document.querySelectorAll('nav a[data-r]');
+            const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+            const method = document.getElementById('method');
+            let activeView;
+
+            function showRoute() {
+                const route = location.hash.slice(1) || 'home';
+                const isMethod = route === 'method';
+                const view = views.get(isMethod ? 'home' : route) || views.get('home');
+                const previousView = activeView;
+                const moveFocus = previousView && previousView !== view &&
+                    previousView.contains(document.activeElement);
+
+                if (view !== previousView) {
+                    previousView?.classList.remove('on');
+                    view.classList.add('on');
+                    activeView = view;
+                    const image = view.querySelector('.hero img, .photo img');
+                    if (image) {
+                        if (!previousView) image.fetchPriority = 'high';
+                        image.loading = 'eager';
+                    }
+                }
+
+                for (const link of navLinks) {
+                    const current = link.dataset.r === route;
+                    link.classList.toggle('on', current);
+                    if (current) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
+                }
+
+                if (isMethod && method) {
+                    const behavior = view === previousView && !reduceMotion.matches ? 'smooth' : 'instant';
+                    method.scrollIntoView({ behavior });
+                } else {
+                    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+                }
+
+                if (moveFocus) {
+                    const heading = isMethod ? method?.querySelector('h2') : view.querySelector('h1');
+                    if (heading) {
+                        heading.tabIndex = -1;
+                        heading.focus({ preventScroll: true });
+                    }
+                }
+            }
+
+            window.addEventListener('hashchange', showRoute);
+            showRoute();
+        })();
+    </script>
+    <script src="assets/stories-data.js" defer></script>
+    <script src="assets/stories.js" defer></script>
     <script src="assets/text-transitions.js" defer></script>
     <script src="assets/philosophy-interest.js" defer></script>
 </body>
