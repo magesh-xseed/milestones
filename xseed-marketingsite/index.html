@@ -146,45 +146,51 @@
             border: 1px solid transparent;
         }
 
-        .country-switcher select {
+        .country-switcher .xseed-select {
+            --select-chevron-offset: 7px;
+            --select-chevron-size: 8px;
             position: absolute;
             inset-inline: 0;
             top: 50%;
             transform: translateY(-50%);
-            width: 100%;
             height: 32px;
-            appearance: none;
             padding: 0 17px 0 24px;
             white-space: nowrap;
-            border: 1px solid #CFC6B8;
+        }
+
+        .xseed-select {
+            appearance: none;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #cfc6b8;
             border-radius: 99px;
-            background: transparent;
+            background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='%235c554c' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 3.5 3.5 3 3.5-3'/%3E%3C/svg%3E") no-repeat right var(--select-chevron-offset, 16px) center / var(--select-chevron-size, 10px);
             color: inherit;
             font: inherit;
             cursor: pointer;
         }
 
-        .country-switcher select:focus {
+        .xseed-select:focus {
             outline: none;
         }
 
-        .country-switcher select:is(:focus-visible, :open) {
+        .xseed-select:is(:focus-visible, :open) {
             border-color: var(--xseed-crimson);
         }
 
         @supports (appearance: base-select) {
-            .country-switcher select,
-            .country-switcher select::picker(select) {
+            .xseed-select,
+            .xseed-select::picker(select) {
                 appearance: base-select;
             }
 
-            .country-switcher select {
+            .xseed-select {
                 align-items: center;
                 justify-content: flex-start;
                 text-align: left;
             }
 
-            .country-switcher select > button {
+            .xseed-select > button {
                 flex: 1;
                 min-width: 0;
                 padding: 0;
@@ -195,44 +201,45 @@
                 text-align: inherit;
             }
 
-            .country-switcher selectedcontent {
+            .xseed-select selectedcontent {
                 display: block;
                 white-space: nowrap;
             }
 
-            .country-switcher select::picker-icon {
+            .xseed-select::picker-icon {
                 display: none;
             }
 
-            .country-switcher select::picker(select) {
+            .xseed-select::picker(select) {
                 min-width: 168px;
+                min-width: max(168px, anchor-size(width));
                 margin-block: 6px;
                 padding: 4px;
-                border: 1px solid #E6DECF;
+                border: 1px solid #e6decf;
                 border-radius: 12px;
-                background: #FFFDF9;
-                color: #2A2622;
+                background: #fffdf9;
+                color: #2a2622;
                 box-shadow: 0 8px 20px rgb(42 38 34 / .10);
             }
 
-            .country-switcher option {
+            .xseed-select option {
                 min-height: 36px;
                 padding: 8px 10px;
                 border-radius: 8px;
                 white-space: nowrap;
             }
 
-            .country-switcher option:checked {
+            .xseed-select option:checked {
                 color: var(--xseed-crimson);
             }
 
-            .country-switcher option:is(:hover, :focus-visible) {
-                background: #F8F2E8;
+            .xseed-select option:is(:hover, :focus-visible) {
+                background: #f8f2e8;
             }
         }
 
         @media (forced-colors: active) {
-            .country-switcher select:is(:focus-visible, :open) {
+            .xseed-select:is(:focus-visible, :open) {
                 border-color: Highlight;
             }
         }
@@ -249,12 +256,6 @@
             left: 8px;
             width: 12px;
             height: 12px;
-        }
-
-        .country-switcher-chevron {
-            right: 7px;
-            width: 8px;
-            height: 8px;
         }
 
         .hello {
@@ -3628,7 +3629,7 @@
             font-size: 12px;
         }
 
-        .xseed-field :is(input, select, textarea) {
+        .xseed-field :is(input, textarea) {
             display: block;
             width: 100%;
             min-width: 0;
@@ -3642,13 +3643,29 @@
             font: 400 16px 'DM Sans', sans-serif;
         }
 
-        .xseed-field :is(input, select, textarea):focus {
+        .xseed-field :is(input, textarea):focus {
             border-bottom-color: var(--xseed-crimson);
             outline: 0;
             box-shadow: 0 1px var(--xseed-crimson);
         }
 
-        .xseed-field :is(select, input[type="file"]) {
+        .xseed-field .xseed-select {
+            --select-chevron-offset: 5px;
+            min-height: 61px;
+            padding: 21px 24px 6px 0;
+            border: 0;
+            border-bottom: 1.5px solid #cfc6b8;
+            border-radius: 0;
+            color: #25231f;
+            font: 400 16px 'DM Sans', sans-serif;
+        }
+
+        .xseed-field .xseed-select:is(:focus, :open) {
+            border-bottom-color: var(--xseed-crimson);
+            box-shadow: 0 1px var(--xseed-crimson);
+        }
+
+        .xseed-field input[type="file"] {
             cursor: pointer;
         }
 
@@ -3694,7 +3711,7 @@
                     <ellipse cx="8" cy="8" rx="3" ry="6.5"/>
                     <path d="M1.5 8h13"/>
                 </svg>
-                <select aria-label="Country">
+                <select class="xseed-select" aria-label="Country">
                     <button type="button"><selectedcontent></selectedcontent></button>
                     <option>Saudi Arabia</option>
                     <option>Qatar</option>
@@ -3705,9 +3722,6 @@
                     <option>Nepal</option>
                     <option>Singapore</option>
                 </select>
-                <svg class="country-switcher-chevron" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-                    <path d="m1 2.5 3 3 3-3"/>
-                </svg>
             </div>
             <a class="hello" href="#contact">Say hello</a>
         </nav>
@@ -4034,7 +4048,8 @@
                             </label>
                             <label class="xseed-field">
                                 <span>Role</span>
-                                <select name="role" required>
+                                <select class="xseed-select" name="role" required>
+                                    <button type="button"><selectedcontent></selectedcontent></button>
                                     <option value="parent">Parent</option>
                                     <option value="teacher">Teacher</option>
                                     <option value="leader">Leader</option>
@@ -4709,7 +4724,8 @@
                     </label>
                     <label class="xseed-field">
                         <span>Role you’re interested in</span>
-                        <select name="role" required>
+                        <select class="xseed-select" name="role" required>
+                            <button type="button"><selectedcontent></selectedcontent></button>
                             <option value="">Select a role</option>
                             <option>Education Coach</option>
                             <option>QC Resource</option>
@@ -5033,7 +5049,8 @@
                 <form id="contact-form" class="xseed-form" action="/api/contact" method="post">
                     <label class="xseed-field">
                         <span>I am a</span>
-                        <select id="contact-role" name="role" required>
+                        <select class="xseed-select" id="contact-role" name="role" required>
+                            <button type="button"><selectedcontent></selectedcontent></button>
                             <option value="">Select one</option>
                             <option value="parent">Parent</option>
                             <option value="school">School</option>
@@ -5052,7 +5069,8 @@
                     </label>
                     <label class="xseed-field">
                         <span>Country</span>
-                        <select id="contact-country" name="country" autocomplete="country-name" required>
+                        <select class="xseed-select" id="contact-country" name="country" autocomplete="country-name" required>
+                            <button type="button"><selectedcontent></selectedcontent></button>
                             <option value="">Select your country</option>
                             <option>Saudi Arabia</option>
                             <option>Qatar</option>
