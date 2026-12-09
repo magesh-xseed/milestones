@@ -26,6 +26,10 @@
         });
     }
     const examples = useLocalPreview ? window.xseedStoriesPreview : null;
+    const previewNewsItems = examples?.news.slice(0, 3);
+    const schoolsTestimonialPreview = document.querySelector('#schools-testimonial-preview');
+    if (useLocalPreview && schoolsTestimonialPreview) schoolsTestimonialPreview.hidden = false;
+
 
     function safeURL(value) {
         if (typeof value !== 'string' || !value.trim()) return '';
@@ -123,7 +127,7 @@
     }
 
     function renderFilter(type) {
-        const entries = examples ? (type === 'news' ? examples.news : examples.cards) : stories;
+        const entries = examples ? (type === 'news' ? previewNewsItems : examples.cards) : stories;
         const cards = entries.filter(story => type === 'all' || type === story.type).map(cardFor).filter(Boolean);
         for (const button of filters.querySelectorAll('button')) {
             button.setAttribute('aria-pressed', String(button.dataset.storyFilter === type));
@@ -151,19 +155,6 @@
         .filter(story => story && hasQuote(story) && hasPhoto(story) && linkFor(story));
     populateFeature(document.querySelector('#stories-featured'), examples?.featured ||
         featured.find(story => story.type === 'parent') || featured[0]);
-    const homeFeature = document.querySelector('#home-featured-story');
-    const homeParentStory = featured.find(story => story.type === 'parent');
-    const previewParentStory = examples?.featured;
-    const homeStory = homeParentStory || previewParentStory;
-    if (homeStory) {
-        populateFeature(homeFeature, {
-            ...homeStory,
-            quote: homeStory.quote.replace(/^“|”$/g, ''),
-        });
-        if (!homeParentStory) {
-            homeFeature.querySelector('[data-story-person]').append(' · Illustrative quote');
-        }
-    }
     populateFeature(document.querySelector('#schools-featured-story'),
         featured.find(story => story.type === 'school'));
 
@@ -194,20 +185,126 @@
     const newsSection = document.querySelector('#stories-news');
     const newsList = newsSection.querySelector('ul');
     const newsItems = examples?.news || news;
-    if (newsItems.length) {
-        newsList.replaceChildren(...newsItems.map(story => {
+    const articlePath = story => '#news/' + encodeURIComponent(story.id);
+    const newsByPath = new Map(newsItems.map(story => [articlePath(story), story]));
+
+    function newsMedia(story) {
+        const previewThumbnail = examples && safeURL(story.thumbnail);
+        if (!previewThumbnail) return mediaFor(story);
+        const image = element('img');
+        image.src = previewThumbnail;
+        image.alt = story.thumbnailAlt || '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        return image;
+    }
+
+    const listItems = previewNewsItems || newsItems;
+    if (listItems.length) {
+        newsList.replaceChildren(...listItems.map(story => {
             const item = element('li');
-            const href = linkFor(story);
-            const row = href ? element('a', 'stories-news-link') : element('div', 'stories-news-link');
-            if (href) row.href = href;
-            const arrow = element('span', 'stories-news-arrow', '↗');
+            const row = element('a', 'stories-news-link');
+            row.href = articlePath(story);
+            const arrow = element('span', 'stories-news-arrow', '→');
             arrow.setAttribute('aria-hidden', 'true');
-            row.append(element('span', 'stories-news-title', story.title), timeFor(story), arrow);
+            if (hasPhoto(story) || (examples && story.thumbnail)) {
+                const thumbnail = newsMedia(story);
+                if (thumbnail) {
+                    thumbnail.classList.add('stories-news-thumbnail');
+                    thumbnail.alt = '';
+                    row.append(thumbnail);
+                }
+            }
+            const copy = element('div', 'stories-news-copy');
+            copy.append(element('h3', 'stories-news-title', story.title), timeFor(story));
+            row.append(copy, arrow);
             item.append(row);
             return item;
         }));
         newsSection.hidden = false;
+        if (location.hash === '#latest-news') newsSection.scrollIntoView();
     }
+
+    const articleView = document.querySelector('#v-news-article');
+    const articleMeta = articleView.querySelector('.news-meta');
+    const articleTitle = articleView.querySelector('h1');
+    const articleSummary = articleView.querySelector('.news-summary');
+    const articleMedia = articleView.querySelector('.news-hero-media');
+    const articleBody = articleView.querySelector('.news-body');
+    const relatedNews = articleView.querySelector('.news-related');
+    const relatedGrid = articleView.querySelector('.news-related-grid');
+
+    function articleMetadata(story) {
+        const date = timeFor(story);
+        const calendar = document.getElementById('news-calendar-icon').content.cloneNode(true);
+        date.prepend(calendar);
+        return [element('span', 'news-category', story.article?.category || 'News'), date];
+    }
+
+    function relatedNewsCard(story) {
+        const card = element('article');
+        if (hasPhoto(story) || (examples && story.thumbnail)) {
+            const image = newsMedia(story);
+            if (image) card.append(image);
+        }
+        const meta = element('p', 'news-related-meta');
+        meta.append(...articleMetadata(story));
+        const link = arrowLink(articlePath(story), 'Read more', 'news-related-link');
+        link.setAttribute('aria-label', 'Read more: ' + story.title);
+        card.append(meta, element('h3', '', story.title), link);
+        return card;
+    }
+
+    function storyContent(story) {
+        const content = story.article || {};
+        const paragraphs = Array.isArray(content.paragraphs) ? content.paragraphs.filter(hasText) : [];
+        const body = paragraphs.map(paragraph => element('p', '', paragraph));
+        if (hasText(content.quote?.text)) {
+            const figure = element('figure', 'news-pullquote');
+            const mark = element('span', 'news-quote-mark', '“');
+            mark.setAttribute('aria-hidden', 'true');
+            figure.append(mark, element('blockquote', '', content.quote.text));
+            if (hasText(content.quote.credit)) {
+                figure.append(element('figcaption', '', content.quote.credit));
+            }
+            body.push(figure);
+        }
+        const takeaways = Array.isArray(content.takeaways) ? content.takeaways.filter(hasText) : [];
+        if (takeaways.length) {
+            const section = element('section', 'news-takeaways');
+            const list = element('ul');
+            list.append(...takeaways.map(takeaway => element('li', '', takeaway)));
+            section.append(element('h2', '', 'Key takeaways'), list);
+            body.push(section);
+        }
+        if (hasText(content.closing)) body.push(element('p', '', content.closing));
+        const sourceURL = linkFor(story);
+        if (sourceURL) body.push(arrowLink(sourceURL, 'Read the original article', 'news-source'));
+        return body;
+    }
+
+    function renderNewsArticle() {
+        if (!location.hash.startsWith('#news/')) return;
+        const story = newsByPath.get(location.hash);
+        articleView.querySelector('.news-preview-label').hidden = !story || !examples;
+        articleMeta.replaceChildren(...(story ? articleMetadata(story) : []));
+        articleTitle.textContent = story?.title || 'News article unavailable';
+        articleSummary.textContent = story ? (story.article?.summary || '') : 'Return to Latest news to browse available articles.';
+        articleSummary.hidden = !articleSummary.textContent;
+        const media = story ? newsMedia(story) : null;
+        if (media?.tagName === 'IMG') media.loading = 'eager';
+        articleMedia.replaceChildren(...(media ? [media] : []));
+        articleMedia.hidden = !media;
+        const body = story ? storyContent(story) : [];
+        articleBody.replaceChildren(...body);
+        articleBody.hidden = !body.length;
+        const related = story ? newsItems.filter(item => item !== story).slice(0, 3) : [];
+        relatedGrid.replaceChildren(...related.map(relatedNewsCard));
+        relatedNews.hidden = !related.length;
+    }
+
+    window.addEventListener('hashchange', renderNewsArticle);
+    renderNewsArticle();
 
     const previewNote = document.querySelector('#stories-preview-note');
     if (examples && previewNote) previewNote.hidden = false;

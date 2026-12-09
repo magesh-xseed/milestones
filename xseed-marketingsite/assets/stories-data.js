@@ -5,6 +5,8 @@ window.xseedStories = {
     // consentReference, date (YYYY-MM-DD), published.
     // type: parent | school | teacher | milestone | news
     // media: null or { src, alt, kind: 'image' | 'video' }
+    // News records can also include article: { category, summary, paragraphs,
+    // quote: { text, credit }, takeaways, closing }. Add an approved original URL to links.
     stories: [],
     // Set to a published parent story ID with an approved parent-and-child photo.
     heroId: '',

@@ -4,7 +4,22 @@
     const formStatus = document.getElementById('contact-form-status');
     const whatsappStatus = document.getElementById('contact-whatsapp-status');
     const whatsapp = [...document.querySelectorAll('[data-whatsapp]')];
+    const trackedWhatsApp = new Set();
+    const replyTimes = document.querySelectorAll('[data-contact-reply-time]');
+    const headerCountry = document.querySelector('.country-switcher select');
+    const country = form.elements.country;
+    let countryEdited = false;
     let optionsLoaded = false;
+
+    function preselectCountry() {
+        if (!countryEdited && headerCountry) {
+            country.value = headerCountry.value;
+        }
+    }
+
+    headerCountry?.addEventListener('change', preselectCountry);
+    country.addEventListener('change', () => { countryEdited = true; });
+    preselectCountry();
 
     if (document.referrer) {
         const entry = new URL(document.referrer);
@@ -12,26 +27,22 @@
     }
 
     async function loadOptions() {
-        if (location.hash !== '#contact' || optionsLoaded) return;
+        if (!['#contact', '#contact-confirmation'].includes(location.hash) || optionsLoaded) return;
         optionsLoaded = true;
         try {
             const response = await fetch('/api/contact/options');
             if (!response.ok) throw new Error();
             const options = await response.json();
-            for (const button of whatsapp) {
-                const number = options.whatsappNumbers?.[button.dataset.whatsapp];
-                button.disabled = !number;
-                if (number) {
-                    const label = button.querySelector('.contact-whatsapp-number');
-                    label.textContent = number;
-                    label.hidden = false;
-                    button.setAttribute('aria-label', button.getAttribute('aria-label') + ' ' + number);
-                }
+            for (const link of whatsapp) {
+                const number = options.whatsappNumbers?.[link.dataset.whatsapp];
+                const digits = typeof number === 'string' ? number.replace(/[^\d]/g, '') : '';
+                if (!/^\d{8,15}$/.test(digits)) continue;
+                link.querySelector('.contact-whatsapp-number').textContent = number;
+                link.href = 'https://wa.me/' + digits;
+                trackedWhatsApp.add(link);
             }
-            const responseTime = document.getElementById('contact-response-time');
-            if (options.responseTime) {
-                responseTime.textContent = ' ' + options.responseTime;
-                responseTime.hidden = false;
+            if (typeof options.responseTime === 'string' && options.responseTime.trim()) {
+                replyTimes.forEach(line => { line.textContent = options.responseTime.trim(); });
             }
         } catch {
             optionsLoaded = false;
@@ -49,22 +60,25 @@
         return result;
     }
 
-    for (const button of whatsapp) {
-        button.addEventListener('click', async () => {
-            button.disabled = true;
+    for (const link of whatsapp) {
+        link.addEventListener('click', async event => {
+            if (!trackedWhatsApp.has(link) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (link.getAttribute('aria-busy') === 'true') return;
+            link.setAttribute('aria-busy', 'true');
             whatsappStatus.textContent = '';
             try {
                 const result = await post('/api/contact/whatsapp', {
-                    country: button.dataset.whatsapp,
+                    country: link.dataset.whatsapp,
                     source: form.elements.source.value,
                     entry: form.elements.entry.value,
                 });
                 location.assign(result.url);
             } catch (error) {
-                whatsappStatus.textContent = error instanceof SyntaxError
-                    ? 'Please use the form or email to reach us.' : error.message;
+                whatsappStatus.textContent = error instanceof SyntaxError || error instanceof TypeError
+                    ? 'We couldn’t open WhatsApp. Please try again or use the form.' : error.message;
             } finally {
-                button.disabled = false;
+                link.removeAttribute('aria-busy');
             }
         });
     }
@@ -80,6 +94,8 @@
         try {
             await post(form.action, new FormData(form));
             form.reset();
+            countryEdited = false;
+            preselectCountry();
             form.elements.submission_id.value = '';
             location.hash = 'contact-confirmation';
             requestAnimationFrame(() => document.getElementById('contact-confirmation-title').focus());

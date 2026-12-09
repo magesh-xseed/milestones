@@ -130,12 +130,131 @@
             height: auto;
         }
 
-        .sm {
+        .country-switcher {
+            position: relative;
+            flex: none;
             font-size: 13px;
+            color: inherit;
+        }
+
+        /* Reserve room for the longest country label so selecting an option does not move the nav. */
+        .country-switcher-size {
+            display: block;
+            visibility: hidden;
+            white-space: nowrap;
+            padding: 6px 17px 6px 24px;
+            border: 1px solid transparent;
+        }
+
+        .country-switcher select {
+            position: absolute;
+            inset-inline: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            height: 32px;
+            appearance: none;
+            padding: 0 17px 0 24px;
             white-space: nowrap;
             border: 1px solid #CFC6B8;
             border-radius: 99px;
-            padding: 6px 14px
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .country-switcher select:focus {
+            outline: none;
+        }
+
+        .country-switcher select:is(:focus-visible, :open) {
+            border-color: var(--xseed-crimson);
+        }
+
+        @supports (appearance: base-select) {
+            .country-switcher select,
+            .country-switcher select::picker(select) {
+                appearance: base-select;
+            }
+
+            .country-switcher select {
+                align-items: center;
+                justify-content: flex-start;
+                text-align: left;
+            }
+
+            .country-switcher select > button {
+                flex: 1;
+                min-width: 0;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                color: inherit;
+                font: inherit;
+                text-align: inherit;
+            }
+
+            .country-switcher selectedcontent {
+                display: block;
+                white-space: nowrap;
+            }
+
+            .country-switcher select::picker-icon {
+                display: none;
+            }
+
+            .country-switcher select::picker(select) {
+                min-width: 168px;
+                margin-block: 6px;
+                padding: 4px;
+                border: 1px solid #E6DECF;
+                border-radius: 12px;
+                background: #FFFDF9;
+                color: #2A2622;
+                box-shadow: 0 8px 20px rgb(42 38 34 / .10);
+            }
+
+            .country-switcher option {
+                min-height: 36px;
+                padding: 8px 10px;
+                border-radius: 8px;
+                white-space: nowrap;
+            }
+
+            .country-switcher option:checked {
+                color: var(--xseed-crimson);
+            }
+
+            .country-switcher option:is(:hover, :focus-visible) {
+                background: #F8F2E8;
+            }
+        }
+
+        @media (forced-colors: active) {
+            .country-switcher select:is(:focus-visible, :open) {
+                border-color: Highlight;
+            }
+        }
+
+        .country-switcher svg {
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+
+        .country-switcher-globe {
+            left: 8px;
+            width: 12px;
+            height: 12px;
+        }
+
+        .country-switcher-chevron {
+            right: 7px;
+            width: 8px;
+            height: 8px;
         }
 
         .hello {
@@ -157,6 +276,31 @@
             font-size: 12px;
             font-weight: 500;
             color: #A8563C
+        }
+
+        /* Reserve the hero's established copy space across the existing mobile layout. */
+        #v-home .hero .lede {
+            min-height: 2lh;
+        }
+
+        @media (max-width: 703px) {
+            #v-home .hero .lede { min-height: 3lh; }
+        }
+
+        @media (max-width: 517px) {
+            #v-home .hero .lede { min-height: 4lh; }
+        }
+
+        @media (max-width: 400px) {
+            #v-home .hero .lede { min-height: 5lh; }
+        }
+
+        @media (max-width: 332px) {
+            #v-home .hero .lede { min-height: 6lh; }
+        }
+
+        @media (max-width: 316px) {
+            #v-home .hero .lede { min-height: 7lh; }
         }
 
         #v-home .hero .eb {
@@ -284,6 +428,11 @@
             color: #b5082c;
         }
 
+        #v-home .trust span {
+            color: #4a443d;
+            font-weight: 500;
+        }
+
         .trust span {
             font-size: 14px;
             color: #6A6258;
@@ -319,17 +468,11 @@
             color: #4A443D
         }
 
-        #method,
+        #home-lesson,
         .programmes,
-        .parent-stories,
-        .audience-paths,
-        .featured-story {
+        .parent-stories {
             padding: clamp(64px, 4.5vw + 16px, 84px) clamp(24px, 5.3vw, 79px) clamp(64px, 6vw, 88px);
             color: #25231f;
-        }
-
-        #method {
-            background: #F8F6F0;
         }
 
         .method-intro {
@@ -345,7 +488,8 @@
             letter-spacing: .28em;
         }
 
-        .method-intro h2 {
+        .method-intro h2,
+        .method-lesson h2 {
             font-size: clamp(38px, 4.35vw, 65px);
             font-weight: 500;
             line-height: 1.1;
@@ -368,81 +512,6 @@
             max-width: 39ch;
         }
 
-        .method-callout {
-            margin-top: clamp(18px, 2vw, 30px);
-            padding: 9px 22px;
-            border-left: 3px solid var(--xseed-crimson);
-            border-radius: 0 6px 6px 0;
-            background: #efebe1;
-            color: #5b554a;
-            font-size: clamp(16px, 1.4vw, 21px);
-            line-height: 1.27;
-        }
-
-        .method-callout span {
-            display: block;
-            max-width: 36ch;
-        }
-
-        .method-principles {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(20px, 4.5vw, 67px);
-            margin: clamp(30px, 2.9vw, 44px) 0 0;
-            padding: 0;
-            border-top: 1px solid #cfc7b8;
-            list-style: none;
-        }
-
-        .method-principles li {
-            position: relative;
-            padding-bottom: 16px;
-        }
-
-        .method-principles li+li::before {
-            content: "";
-            position: absolute;
-            top: 48px;
-            bottom: 0;
-            left: calc(clamp(20px, 4.5vw, 67px) / -2);
-            width: 1px;
-            background: #d8d0c3;
-        }
-
-        .method-principle-mark {
-            display: flex;
-            min-height: 96px;
-            align-items: center;
-            justify-content: space-between;
-            color: var(--xseed-crimson);
-            font-size: 18px;
-            letter-spacing: .22em;
-        }
-
-        .method-principle-mark svg {
-            width: 56px;
-            height: 56px;
-            flex: none;
-            margin-right: 6px;
-        }
-
-        .method-principles h3 {
-            margin: 8px 0 12px;
-            font: 600 clamp(24px, 2.08vw, 30px)/1.08 'Crimson Text', serif;
-            letter-spacing: -.025em;
-        }
-
-        .method-principles p {
-            max-width: 33ch;
-            color: #5b554a;
-            font-size: clamp(16px, 1.42vw, 21px);
-            line-height: 1.45;
-        }
-
-        .method-lesson {
-            margin-top: 200px;
-        }
-
         .method-lesson .car small {
             color: var(--xseed-crimson);
         }
@@ -458,43 +527,13 @@
             object-fit: contain;
         }
 
-        .method-principles br {
-            display: none;
-        }
-
-        @media (min-width: 1100px) {
-            .method-principles p {
-                max-width: none;
-                font-size: clamp(14px, 1.3vw, 19px);
-            }
-
-            .method-principles br {
-                display: initial;
-            }
-        }
-
         @media (max-width: 767px) {
-
-            .method-intro,
-            .method-principles {
+            .method-intro {
                 grid-template-columns: minmax(0, 1fr);
             }
 
             .method-copy {
                 padding-top: 0;
-            }
-
-            .method-principles li+li::before {
-                top: 0;
-                right: 0;
-                bottom: auto;
-                left: 0;
-                width: auto;
-                height: 1px;
-            }
-
-            .method-principle-mark {
-                min-height: 74px;
             }
         }
 
@@ -565,8 +604,8 @@
             }
         }
 
-        .parent-stories {
-            background: #FAF7F1;
+        #v-home :is(.trust, .parent-stories) {
+            background: #F8F6F0;
         }
 
         .parent-stories h2 {
@@ -721,6 +760,28 @@
             object-fit: cover;
         }
 
+        .brand-cards .brand-image-method {
+            filter: saturate(.88);
+        }
+
+        .brand-cards .brand-image-superteacher {
+            filter: brightness(1.05) saturate(.86);
+        }
+
+        .brand-cards .brand-image-masteredge {
+            filter: brightness(1.04) saturate(.8) contrast(1.04);
+        }
+
+        .brand-cards .brand-image-confiidence {
+            filter: saturate(.9);
+            object-position: 57% center;
+        }
+
+        .brand-cards .car p {
+            color: #4a443d;
+            font-weight: 500;
+        }
+
         .brand-cards .car small {
             margin-top: 4px;
             color: #6A6258;
@@ -803,151 +864,10 @@
             z-index: 2
         }
 
-        .audience-paths {
-            background: #FAF7F2;
-        }
-
-        .audience-paths .method-intro {
-            display: block;
-            text-align: center;
-        }
-
-        .audience-paths h2 em {
-            display: block;
-        }
-
-        .audience-links {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 16px;
-            margin-top: clamp(32px, 4vw, 54px);
-            padding: 0;
-            list-style: none;
-        }
-
-        .audience-links a {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            align-items: center;
-            gap: 14px 12px;
-            height: 100%;
-            padding: clamp(18px, 2vw, 28px);
-            border: 1px solid #eaded4;
-            border-radius: 16px;
-            background: #FFFDF9;
-            box-shadow: 0 3px 8px #2a26220a;
-            color: #25231f;
-            text-decoration: none;
-        }
-
-        .audience-links a:hover,
-        .audience-links a:focus-visible {
-            border-color: var(--xseed-crimson);
-        }
-
-        .audience-links a:focus-visible,
-        .audience-story a:focus-visible {
-            outline: 2px solid var(--xseed-crimson);
-            outline-offset: 3px;
-        }
-
-        .audience-links svg {
-            grid-column: 1 / -1;
-            width: 48px;
-            height: 48px;
-            color: var(--xseed-crimson);
-        }
-
-        .audience-links strong {
-            font: 600 clamp(24px, 2.15vw, 32px) / 1.05 'Crimson Text', serif;
-        }
-
-        .audience-arrow {
-            display: grid;
-            place-items: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #f8e6e0;
-            color: var(--xseed-crimson);
-            font-size: 22px;
-        }
-
-        .featured-story {
-            background: #FFFDF9;
-        }
-
-        .audience-story {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto;
-            align-items: center;
-            gap: clamp(16px, 3vw, 42px);
-            max-width: 1120px;
-            margin-inline: auto;
-        }
-
-        .audience-story-mark {
-            align-self: start;
-            color: var(--xseed-crimson);
-            font: 600 84px / .85 'Crimson Text', serif;
-        }
-
-        .audience-story figure {
-            padding-inline: clamp(16px, 2.4vw, 32px);
-            border-inline: 1px solid #e5d9ca;
-        }
-
-        .audience-story blockquote {
-            font: italic clamp(24px, 2.3vw, 32px) / 1.2 'Crimson Text', serif;
-        }
-
-        .audience-story figcaption {
-            margin-top: 10px;
-            color: #5C554C;
-            font-size: 15px;
-        }
-
-        .audience-story a {
-            justify-self: start;
-            padding-bottom: 4px;
-            border-bottom: 1px solid currentColor;
-            color: var(--xseed-crimson);
-            font-size: 15px;
-            font-weight: 800;
-        }
-
-        @media (max-width: 1050px) {
-            .audience-links {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 767px) {
-            .audience-story {
-                grid-template-columns: auto minmax(0, 1fr);
-            }
-
-            .audience-story figure {
-                padding-inline-end: 0;
-                border-inline-end: 0;
-            }
-
-            .audience-story a {
-                grid-column: 2;
-            }
-        }
-
-        @media (max-width: 520px) {
-            .audience-links {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
         .quote {
             padding: 130px 96px;
             text-align: center;
             background: #F4EBDD;
-            margin-bottom: 6rem;
         }
 
         .quote h2 {
@@ -992,13 +912,13 @@
             min-height: 44px;
         }
 
-        .brand-callout .hello:hover,
         .brand-callout .hello:focus-visible {
             outline: 2px solid var(--xseed-crimson);
             outline-offset: 4px;
         }
 
         footer {
+            margin-top: 6rem;
             padding: 60px 96px;
             padding-inline: max(96px, calc((100% - 1440px) / 2 + 96px));
             display: flex;
@@ -1021,6 +941,16 @@
             display: block;
             width: clamp(108px, 10vw, 144px);
             height: auto;
+        }
+
+        body:has(#v-home.on) footer {
+            color: #4a443d;
+            font-weight: 500;
+        }
+
+        footer a {
+            color: #4A443D;
+            font-weight: 500;
         }
 
         footer a:hover,
@@ -1057,6 +987,10 @@
 
         .sub .hero {
             padding: 60px 96px 30px
+        }
+
+        :is(#v-parents, #v-schools, #v-talent) .sub > section {
+            padding-inline: 96px;
         }
 
         .sub h1 {
@@ -1107,9 +1041,24 @@
             --products-gutter: 96px;
         }
 
-        body:has(#v-products.on) > .site-header > nav,
-        #v-products .hero {
+        body:has(#v-products.on) > .site-header > nav {
             padding-inline: var(--products-gutter);
+        }
+
+        @media (901px <= width <= 1200px) {
+            body:has(#v-products.on) {
+                --products-gutter: clamp(24px, 5.3vw, 79px);
+            }
+
+            body:has(#v-products.on) > .site-header > nav {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            body:has(#v-products.on) {
+                --products-gutter: 24px;
+            }
         }
 
         @media (900px < width <= 1300px) {
@@ -1119,13 +1068,43 @@
         }
 
         #v-products .sub {
+            --brand-panel-inset: clamp(24px, 4.9vw, 72px);
+            --brand-panel-gutter: clamp(24px, 7.5vw, 108px);
             display: grid;
-            grid-template-rows: auto repeat(4, 1fr) auto;
+            gap: clamp(12px, 1.25vw, 18px);
+        }
+
+        #v-products .sub > :not(.hero) {
+            margin-inline: var(--brand-panel-gutter);
+        }
+
+        #v-products .hero {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: center;
+            padding-block: clamp(36px, 3.6vw, 52px) clamp(36px, 5vw, 72px);
+            gap: 30px;
+        }
+
+        #v-products .hero h1 {
+            margin: 20px 0 24px;
+            font-size: clamp(48px, 6vw, 86px);
+            line-height: .98;
+        }
+
+        #v-products .hero .lede {
+            max-width: 39ch;
+            font-size: clamp(17px, 1.6vw, 23px);
+            line-height: 1.5;
         }
 
         #v-products .eb,
         #v-products .hero em {
             color: var(--xseed-crimson);
+        }
+
+        #v-products .hero .eb {
+            font-weight: 800;
         }
 
         #v-products .products-hero-mask {
@@ -1134,82 +1113,83 @@
 
         #v-products .products-hero-image {
             aspect-ratio: 3 / 2;
-            overflow: hidden;
             clip-path: url(#products-photo-curve);
+            overflow: hidden;
         }
 
-        #v-products .products-hero-image img {
+        #v-products :is(.products-hero-image, .pi) img {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        #v-products .product-brand {
-            width: fit-content;
-            max-width: 100%;
-            margin-bottom: 20px;
-            text-align: left;
-        }
-
         #v-products .prod {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: center;
-            gap: clamp(30px, 5vw, 70px);
-            padding: clamp(40px, 5vw, 72px) var(--products-gutter);
+            gap: clamp(24px, 2.65vw, 38px);
+            padding: clamp(28px, 4vw, 58px) var(--brand-panel-inset);
+            border-radius: 12px;
             background: var(--product-surface);
         }
 
         #v-products .prod-method {
-            --product-surface: #f5eee1;
-            margin-top: 6rem; 
+            --product-surface: #f6efe4;
         }
 
         #v-products .prod-superteacher {
-            --product-surface: #f3e6cb;
-            --product-image-focus: 75%;
+            --product-surface: #f8eed9;
         }
 
         #v-products .prod-masteredge {
-            --product-surface: #e8ebef;
-            --product-image-scale: 1.09;
-            --product-image-focus: 65%;
+            --product-surface: #eeedf3;
         }
 
         #v-products .prod-confiidence {
-            --product-surface: #f3e4e0;
-            --product-image-scale: 1.12;
-            --product-image-focus: 92%;
+            --product-surface: #faebe7;
+        }
+
+        #v-products .prod .eb {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .19em;
         }
 
         #v-products .prod h2 {
-            margin: 10px 0 16px;
-            font-size: 78px;
+            margin: 12px 0 18px;
+            font-size: clamp(34px, 4.7vw, 68px);
         }
 
-        #v-products .product-brand h2 {
-            margin-bottom: 8px;
+        #v-products .prod .big,
+        #v-products .brand-facts {
+            max-width: 40ch;
+            color: #2a2622;
+            font-size: clamp(16px, 1.55vw, 23px);
+            line-height: 1.45;
         }
 
-        #v-products .prod .big {
-            color: #46423b;
-            margin-top: 2rem;
+        #v-products .brand-facts {
+            margin-top: 14px;
+            font-size: clamp(15px, 1.4vw, 21px);
+        }
+
+        #v-products .brand-facts dt,
+        #v-products .brand-facts dd {
+            display: inline;
+        }
+
+        #v-products .brand-facts dt {
+            font-weight: 800;
         }
 
         #v-products .product-link {
-            display: inline-flex;
-            align-items: center;
-            min-height: 44px;
-            margin-top: 26px;
+            display: inline-block;
+            margin-top: 20px;
             color: var(--xseed-crimson);
-            font-weight: 500;
+            font-weight: 800;
             text-decoration: underline;
             text-underline-offset: .35em;
-        }
-
-        #v-products .product-brand ~ .product-link {
-            margin-top: 14px;
         }
 
         #v-products .product-link:focus-visible {
@@ -1219,48 +1199,95 @@
 
         #v-products .pi {
             position: relative;
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
             aspect-ratio: 3 / 2;
             overflow: hidden;
             border-radius: 10px;
-            background: rgb(42 38 34 / .05);
         }
 
         #v-products .pi img {
+            transform: scale(1.09);
+        }
+
+        #v-products .pi .ins {
+            top: 14px;
+            left: 16px;
+            letter-spacing: .09em;
+            font-weight: 800;
+        }
+
+        #v-products .confiidence-modes {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            margin: -10px 0 0;
+            padding: 28px 0 0;
+            border-top: 1px solid #e7ceca;
+            text-align: center;
+            list-style: none;
+        }
+
+        #v-products .confiidence-modes li {
+            padding-inline: 16px;
+        }
+
+        #v-products .confiidence-modes li + li {
+            border-inline-start: 1px solid #e7ceca;
+        }
+
+        #v-products .confiidence-modes svg {
             display: block;
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            object-fit: contain;
-            transform: scale(var(--product-image-scale, 1.16));
-            transform-origin: center var(--product-image-focus, 50%);
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 10px;
+            color: var(--xseed-crimson);
         }
 
-        @media (901px <= width <= 1200px) {
-            body:has(#v-products.on) {
-                --products-gutter: clamp(24px, 5.3vw, 79px);
-            }
-
-            body:has(#v-products.on) > .site-header > nav {
-                flex-wrap: wrap;
-                gap: 16px;
-            }
+        #v-products .confiidence-modes h3 {
+            font-size: clamp(17px, 1.85vw, 27px);
+            line-height: 1.2;
         }
 
-        @media (max-width: 900px) {
-            body:has(#v-products.on) {
-                --products-gutter: 24px;
-            }
+        #v-products .confiidence-modes p {
+            margin-top: 4px;
+            font-size: clamp(14px, 1.35vw, 20px);
+            line-height: 1.45;
+        }
 
-            #v-products .prod h2 {
-                font-size: clamp(44px, 8vw, 78px);
-            }
+        #v-products .brand-callout {
+            margin-top: clamp(20px, 3.4vw, 50px);
+            margin-bottom: 0;
+            padding: clamp(36px, 5vw, 72px) var(--brand-panel-inset);
+            border-radius: 12px;
+            background: #f7f5f1;
+        }
+
+        #v-products .brand-callout h2 {
+            font-size: clamp(34px, 4.2vw, 60px);
         }
 
         @media (max-width: 767px) {
+            #v-products .sub {
+                --brand-panel-inset: 22px;
+                --brand-panel-gutter: 16px;
+            }
+
+            #v-products .hero,
             #v-products .prod {
                 grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            #v-products .confiidence-modes {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 18px;
+                padding-top: 18px;
+            }
+
+            #v-products .confiidence-modes li + li {
+                padding-top: 18px;
+                border-inline-start: 0;
+                border-top: 1px solid #e7ceca;
             }
         }
 
@@ -1372,7 +1399,8 @@
             section,
             .quote,
             footer,
-            .sub .hero {
+            .sub .hero,
+            :is(#v-parents, #v-schools, #v-talent) .sub > section {
                 padding-left: 24px;
                 padding-right: 24px
             }
@@ -1414,18 +1442,18 @@
             color: #25231f;
         }
 
-        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero {
+        :is(#v-philosophy, #v-parents, #v-schools, #v-talent, #v-partners, #v-stories) .hero {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: center;
             gap: 30px;
         }
 
-        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero h1 {
+        :is(#v-philosophy, #v-parents, #v-schools, #v-talent, #v-partners, #v-stories) .hero h1 {
             font-size: clamp(50px, 6.65vw, 96px);
         }
 
-        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero .lede {
+        :is(#v-philosophy, #v-parents, #v-schools, #v-talent, #v-partners, #v-stories) .hero .lede {
             font-size: clamp(17px, 1.6vw, 23px);
         }
 
@@ -1442,7 +1470,7 @@
             color: var(--xseed-crimson);
         }
 
-        :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero .eb {
+        :is(#v-philosophy, #v-parents, #v-schools, #v-talent, #v-partners, #v-stories) .hero .eb {
             font-weight: 800;
         }
 
@@ -1478,7 +1506,7 @@
             object-fit: cover;
         }
 
-        :is(#v-philosophy, #v-parents) section h2 {
+        :is(#v-philosophy, #v-parents, #v-schools, #v-talent) section h2 {
             font-size: clamp(38px, 4.35vw, 65px);
             line-height: 1.1;
         }
@@ -1547,13 +1575,16 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 30px;
-            margin-top: 56px;
             padding: 0;
             list-style: none;
         }
 
         :is(#v-philosophy, #v-parents) .philosophy-cards .car {
             padding-top: 24px;
+        }
+
+        #v-philosophy .philosophy-course .philosophy-cards {
+            margin-top: 28px;
         }
 
         #v-philosophy .philosophy-course .car {
@@ -1599,8 +1630,7 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 12px 0;
-            border-top: 1px solid var(--philosophy-rule);
+            padding: 16px 0;
             font-size: clamp(15px, 1.3vw, 19px);
             line-height: 1.35;
         }
@@ -1613,7 +1643,13 @@
         }
 
         #v-philosophy .method-principle-mark {
+            display: flex;
             min-height: 44px;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--xseed-crimson);
+            font-size: 18px;
+            letter-spacing: .22em;
         }
 
         #v-philosophy .method-principle-mark small {
@@ -1623,10 +1659,10 @@
         #v-philosophy .method-principle-mark svg {
             width: 38px;
             height: 38px;
+            flex: none;
             margin: 0;
         }
 
-        #v-philosophy .hello:hover,
         #v-philosophy .hello:focus-visible {
             outline: 2px solid var(--xseed-crimson);
             outline-offset: 4px;
@@ -1648,11 +1684,11 @@
         }
 
         @media (max-width: 767px) {
-            :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero {
+            :is(#v-philosophy, #v-parents, #v-schools, #v-talent, #v-partners, #v-stories) .hero {
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            :is(#v-philosophy, #v-parents, #v-products, #v-partners, #v-stories) .hero h1 {
+            :is(#v-philosophy, #v-parents, #v-schools, #v-talent, #v-partners, #v-stories) .hero h1 {
                 font-size: clamp(42px, 10vw, 64px);
             }
 
@@ -1828,48 +1864,239 @@
             color: var(--xseed-crimson);
         }
 
-        #v-parents .parents-ivory {
-            background: #f8f6f0;
+        #v-parents :is(.parents-ivory, .parents-voice) {
+            background: #F8F6F0;
+            border-radius: 10px;
         }
 
         #v-parents .parents-split {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: start;
-            gap: 110px;
-            padding-block: 120px;
-            background: #f8f6f0;
-            margin-bottom: 6rem;
+            gap: clamp(24px, 4.2vw, 68px);
+            padding-block: clamp(48px, 5.2vw, 76px);
         }
 
         #v-parents .parents-split h2 {
-            font-size: 68px;
+            font-size: clamp(40px, 4.75vw, 68px);
             line-height: 1.04;
         }
 
-        #v-parents .parents-benefit-section {
-            padding-block: 30px 60px;
-            margin-top: 4rem;
+        #v-parents .sub {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: clamp(12px, 1.25vw, 18px);
         }
 
-        #v-parents .parents-benefits {
-            margin-top: 0;
+        #v-parents .hero {
+            padding-block: clamp(36px, 3.6vw, 52px) 26px;
         }
 
-        #v-parents .parents-benefits .car {
-            border-top: 1px solid var(--parents-rule);
+        #v-parents .hero h1 {
+            margin: 20px 0 26px;
         }
 
-        #v-parents .parents-benefits svg {
-            display: block;
-            width: 32px;
-            height: 32px;
+        #v-parents section:not(.parents-split) {
+            padding-block: clamp(56px, 6vw, 88px);
+        }
+
+        #v-parents section h2 {
+            font-size: clamp(32px, 3.75vw, 54px);
+            line-height: 1.06;
+        }
+
+        #v-parents .parents-grid,
+        #v-parents .parents-format {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(20px, 2.2vw, 32px);
+            margin-top: clamp(24px, 2vw, 32px);
+        }
+
+        #v-parents :is(.parents-audience-list, .parents-hours-list, .parents-inclusions) {
+            padding: 0;
+            list-style: none;
+        }
+
+        #v-parents :is(.parents-audience-list, .parents-inclusions, .parents-format) svg {
+            flex: none;
+            width: 42px;
+            height: 42px;
             fill: none;
             stroke: var(--xseed-crimson);
-            stroke-width: 1.5;
+            stroke-width: 1.45;
             stroke-linecap: round;
             stroke-linejoin: round;
+        }
+
+        #v-parents .parents-audience-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            line-height: 1.4;
+        }
+
+        #v-parents .parents-audience-list span {
+            max-width: 17ch;
+            color: #5C554C;
+            font: 400 clamp(22px, 2.2vw, 32px)/1.15 'Crimson Text', serif;
+            letter-spacing: -.015em;
+        }
+
+        #v-parents .parents-hours > p {
+            margin-top: 12px;
+        }
+
+        #v-parents .parents-hours-list li {
+            padding: clamp(18px, 2.2vw, 32px);
+            border: 1px solid #eee7dc;
+            border-radius: 12px;
+            background: #f8f5ee;
+        }
+
+        #v-parents .parents-hours-meter {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
             margin-bottom: 14px;
+        }
+
+        #v-parents .parents-hours-meter i {
+            height: 8px;
+            border-radius: 99px;
+            background: #e8dfd1;
+        }
+
+        #v-parents .parents-hours-meter i:first-child,
+        #v-parents .parents-hours-list li:nth-child(2) i:nth-child(2),
+        #v-parents .parents-hours-list li:nth-child(3) i {
+            background: var(--xseed-crimson);
+        }
+
+        #v-parents :is(.parents-hours-list, .parents-format) h3 {
+            font: 600 clamp(22px, 2.2vw, 32px)/1.15 'Crimson Text', serif;
+            margin-bottom: 8px;
+        }
+
+        #v-parents .parents-inclusions {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        #v-parents .parents-inclusions li {
+            padding: 0 10px;
+            font-size: clamp(14px, 1.4vw, 20px);
+            line-height: 1.35;
+        }
+
+        #v-parents .parents-inclusions li + li {
+            border-inline-start: 1px solid var(--parents-rule);
+        }
+
+        #v-parents .parents-inclusions svg {
+            display: block;
+            margin: 0 auto 8px;
+        }
+
+        #v-parents .parents-format {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        #v-parents .parents-format > div {
+            padding: 18px 24px;
+            border: 1px solid var(--parents-rule);
+            border-radius: 12px;
+            background: #faf7f1;
+        }
+
+        #v-parents .parents-format h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #v-parents .parents-format svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        #v-parents .parents-format ul {
+            padding-inline-start: 26px;
+        }
+
+        #v-parents .parents-format li + li {
+            margin-top: 4px;
+        }
+
+        #v-parents .parents-voice-status {
+            margin-top: 8px;
+            color: #5c554c;
+            font-size: 14px;
+        }
+
+        #v-parents .parents-testimonials {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(24px, 4vw, 58px);
+            margin-top: clamp(22px, 3vw, 40px);
+        }
+
+        #v-parents .parents-testimonial {
+            display: grid;
+            grid-template-columns: clamp(68px, 9vw, 126px) minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(14px, 2.4vw, 34px);
+            background: none;
+        }
+
+        #v-parents .parents-testimonial img {
+            width: 100%;
+            aspect-ratio: 1;
+            height: auto;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        #v-parents .parents-testimonial blockquote {
+            color: #2a2622;
+            font: italic 600 clamp(22px, 2vw, 30px)/1.28 'Crimson Text', serif;
+        }
+
+        #v-parents .parents-testimonial-mark {
+            display: block;
+            height: .65em;
+            color: var(--xseed-crimson);
+            font: 700 clamp(38px, 4vw, 58px)/.9 'Crimson Text', serif;
+        }
+
+        #v-parents .parents-testimonial-credit {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 767px) {
+            #v-parents .parents-testimonials {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+            #v-parents .parents-grid,
+            #v-parents .parents-format {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #v-parents .parents-inclusions {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 20px 8px;
+            }
+
+            #v-parents .parents-inclusions li + li {
+                border-inline-start: 0;
+            }
         }
 
         #v-parents .parents-week img {
@@ -1892,15 +2119,10 @@
             font-weight: 400;
         }
 
-        #v-parents :is(.parents-image-note, .parents-submit p) {
+        #v-parents .parents-submit p {
             color: #5c554c;
             font-size: 13px;
             margin-top: 12px;
-        }
-
-        #v-parents .parents-faq-content {
-            max-width: 820px;
-            margin-inline: auto;
         }
 
         #v-parents .parents-faq {
@@ -1951,10 +2173,6 @@
             outline-offset: 3px;
         }
 
-        #v-parents .parents-voice {
-            text-align: center;
-        }
-
         #v-parents .parents-reply-time {
             margin-top: 20px;
             font-size: 23px;
@@ -1964,6 +2182,23 @@
         #v-parents .parents-form,
         #v-parents .parents-submit {
             margin-top: 10px;
+        }
+
+        #v-parents .parents-form {
+            gap: 16px;
+        }
+
+        #v-parents .parents-form .xseed-field > span {
+            color: #4a443d;
+        }
+
+        #v-parents .parents-form .xseed-field:has(input:is(:focus, :not(:placeholder-shown))) > span {
+            font-size: 14px;
+        }
+
+        #v-parents .parents-form .xseed-field input {
+            min-height: 64px;
+            padding-top: 24px;
         }
 
         #v-parents .parents-submit button {
@@ -1984,25 +2219,7 @@
                 gap: 30px;
             }
 
-            #v-parents .parents-split h2 {
-                font-size: 44px;
-            }
-
-            #v-parents section {
-                padding-block: 60px;
-            }
         }
-
-        @media (max-width: 767px) {
-            #v-parents .philosophy-cards {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            #v-parents .parents-week {
-                margin-top: 30px;
-            }
-        }
-
 
         .text-reveal-mask,
         .text-reveal-line {
@@ -2115,39 +2332,34 @@
         }
 
         #v-schools {
-            --schools-gutter: clamp(24px, 6.67vw, 96px);
-            --schools-rule: #d8d0c3;
             --schools-ivory: #f8f6f0;
             color: #25231f;
         }
 
-        #v-schools :is(section, .hero) {
-            padding-inline: var(--schools-gutter);
+        #v-schools .sub {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(18px, 3vw, 44px);
         }
 
         #v-schools section {
-            padding-block: clamp(52px, 7.8vw, 112px);
+            padding-block: clamp(26px, 2.7vw, 40px);
         }
 
         #v-schools .hero {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: center;
-            gap: clamp(20px, 3vw, 44px);
-            padding-block: clamp(28px, 4.2vw, 60px) clamp(40px, 5vw, 72px);
+            padding-block: clamp(32px, 4.5vw, 66px) 0;
         }
 
-        #v-schools h1 {
-            font-size: clamp(50px, 6.65vw, 96px);
-            text-wrap: balance;
+        #v-schools .hero h1 {
+            margin: 22px 0 24px;
         }
 
         #v-schools .lede {
-            font-size: clamp(17px, 1.6vw, 23px);
-            max-width: 39ch;
+            max-width: 42ch;
+            line-height: 1.5;
         }
 
-        #v-schools :is(h1 em, h2 em, .eb, .schools-link, .schools-step-icon) {
+        #v-schools :is(h1 em, h2 em, .eb, .schools-link, .schools-step-icon, .schools-quote-mark) {
             color: var(--xseed-crimson);
         }
 
@@ -2172,33 +2384,60 @@
             object-fit: cover;
         }
 
-        #v-schools h2 {
-            font-size: clamp(38px, 4.35vw, 65px);
-            line-height: 1.1;
-            text-wrap: balance;
-        }
-
         #v-schools h3 {
             font-family: 'Crimson Text', serif;
             font-weight: 600;
-            font-size: clamp(30px, 3.2vw, 48px);
+            font-size: clamp(25px, 3vw, 43px);
             line-height: 1.1;
         }
 
         #v-schools .schools-ivory {
             background: var(--schools-ivory);
+            border-radius: 12px;
         }
 
-        #v-schools :is(.schools-programme-grid, .schools-enquiry),
-        #v-talent .talent-profile-band {
+        #v-schools :is(.schools-programme-grid, .schools-testimonial-grid) {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: clamp(24px, 4vw, 56px);
-            margin-bottom: 6rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(22px, 3.25vw, 48px);
+            margin-top: clamp(24px, 3vw, 44px);
         }
 
-        #v-schools :is(.schools-programme-grid article, .schools-steps li) {
-            padding-top: 20px;
+        #v-schools :is(.schools-programme-grid article, .schools-steps li, .schools-testimonial-grid figure) {
+            position: relative;
+        }
+
+        #v-schools :is(.schools-programme-grid article + article, .schools-steps li + li, .schools-testimonial-grid figure + figure)::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: calc(clamp(22px, 3.25vw, 48px) / -2);
+            width: 1px;
+            background: var(--schools-rule);
+        }
+
+        #v-schools .schools-programme-grid article {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        #v-schools .schools-programme-grid img {
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        #v-schools .schools-programme-grid .eb {
+            letter-spacing: .12em;
+            font-size: 13px;
+        }
+
+        #v-schools :is(.schools-programme-grid, .schools-steps) p {
+            font-size: clamp(15px, 1.35vw, 19px);
+            line-height: 1.45;
         }
 
         #v-schools :is(.schools-link, .schools-form-note a) {
@@ -2206,26 +2445,10 @@
             text-underline-offset: .23em;
         }
 
-        #v-schools .schools-programme-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(20px, 3vw, 40px);
-            margin-top: 36px;
-        }
-
-        #v-schools .schools-programme-grid article {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 9px;
-        }
-
-        #v-schools .schools-programme-grid img {
-            border-radius: 10px;
-            margin-bottom: 12px;
-        }
-
         #v-schools .schools-programme-grid .schools-link {
             margin-top: auto;
+            padding-top: 12px;
+            font-weight: 800;
         }
 
         #v-schools .schools-steps {
@@ -2233,8 +2456,8 @@
             padding: 0;
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: clamp(20px, 3vw, 44px);
-            margin-top: 36px;
+            gap: clamp(22px, 3.25vw, 48px);
+            margin-top: clamp(24px, 3vw, 44px);
         }
 
         #v-schools .schools-step-icon {
@@ -2244,12 +2467,12 @@
             height: 48px;
             border-radius: 50%;
             background: #f8eee9;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         #v-schools .schools-step-icon svg {
-            width: 23px;
-            height: 23px;
+            width: 25px;
+            height: 25px;
             fill: none;
             stroke: currentColor;
             stroke-width: 1.6;
@@ -2258,12 +2481,54 @@
         }
 
         #v-schools .schools-steps h3 {
-            font-size: 32px;
-            margin-bottom: 8px;
+            font-size: clamp(24px, 2.2vw, 32px);
+            margin-bottom: 6px;
         }
 
-        #v-schools .schools-steps p {
-            font-size: 16px;
+        #v-schools .schools-preview-note {
+            margin-top: 8px;
+            color: #5c554c;
+            font-size: 14px;
+        }
+
+        #v-schools .schools-testimonial-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 22px;
+        }
+
+        #v-schools .schools-testimonial-grid figure {
+            display: grid;
+            grid-template-columns: clamp(64px, 8.3vw, 120px) minmax(0, 1fr);
+            align-items: start;
+            gap: clamp(16px, 2.5vw, 36px);
+        }
+
+        #v-schools .schools-testimonial-grid img {
+            aspect-ratio: 1;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        #v-schools .schools-quote-mark {
+            display: block;
+            height: .65em;
+            font: 700 44px/.9 'Crimson Text', serif;
+        }
+
+        #v-schools .schools-testimonial-grid blockquote {
+            margin-bottom: 8px;
+            font: italic 600 clamp(21px, 1.9vw, 28px)/1.25 'Crimson Text', serif;
+        }
+
+        #v-schools .schools-testimonial-grid figcaption > span:last-child {
+            font-size: 14px;
+        }
+
+        #v-schools .schools-enquiry,
+        #v-talent .talent-profile-band {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(24px, 4vw, 56px);
         }
 
         #v-schools .schools-enquiry h2 + p,
@@ -2327,15 +2592,24 @@
             #v-schools .schools-steps {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+
+            #v-schools .schools-steps li:nth-child(3)::before {
+                display: none;
+            }
         }
 
         @media (max-width: 767px) {
-            #v-schools :is(.hero, .schools-programme-grid, .schools-enquiry) {
+            #v-schools :is(.schools-programme-grid, .schools-testimonial-grid, .schools-enquiry) {
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            #v-schools h1 {
-                font-size: clamp(42px, 10vw, 64px);
+            #v-schools :is(.schools-programme-grid article + article, .schools-testimonial-grid figure + figure)::before {
+                display: none;
+            }
+
+            #v-schools :is(.schools-programme-grid article + article, .schools-testimonial-grid figure + figure) {
+                border-top: 1px solid var(--schools-rule);
+                padding-top: 20px;
             }
         }
 
@@ -2343,190 +2617,139 @@
             #v-schools .schools-steps {
                 grid-template-columns: minmax(0, 1fr);
             }
+
+            #v-schools .schools-steps li + li::before {
+                display: none;
+            }
         }
 
         #v-talent {
-            --talent-gutter: 96px;
-            --talent-band-inset: 32px;
-            --talent-section-space: clamp(48px, 6.5vw, 94px);
-            --talent-band: #f7f2eb;
+            --talent-band: #f8f6f0;
             --talent-line: #d9d1c8;
             --talent-ink: #25201d;
-            --talent-copy: #4f4944;
+            --talent-copy: #5C554C;
             color: var(--talent-ink);
         }
 
-        #v-talent .sub > :is(.hero, section:not(.talent-band)) {
-            padding-inline: var(--talent-gutter);
+        #v-talent .sub {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: clamp(18px, 3vw, 44px);
+        }
+
+        #v-talent section {
+            padding-block: clamp(32px, 4vw, 58px);
         }
 
         #v-talent .hero {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: center;
-            gap: 30px;
-            padding-block: clamp(28px, 4.2vw, 60px) clamp(14px, 2.2vw, 32px);
-        }
-
-        #v-talent .hero h1 {
-            font-size: clamp(50px, 6.65vw, 96px);
+            padding-block: clamp(28px, 4.2vw, 60px) clamp(16px, 2.2vw, 32px);
         }
 
         #v-talent .hero .lede {
-            color: var(--talent-copy);
-            font-size: clamp(17px, 1.6vw, 23px);
-            max-width: 47ch;
+            max-width: 42ch;
         }
 
         #v-talent :is(h1 em, h2 em, .eb, .c3 small, details a, .talent-form a) {
             color: var(--xseed-crimson);
         }
 
-        #v-talent .hero .eb,
         #v-talent .c3 small {
             font-weight: 800;
         }
 
         #v-talent .talent-hero-image {
-            width: min(100%, 480px);
-            justify-self: end;
+            aspect-ratio: 3 / 2;
+            overflow: hidden;
+            clip-path: url(#talent-hero-curve);
         }
 
         #v-talent :is(.talent-hero-image, .talent-founder) img {
             display: block;
             width: 100%;
-            height: auto;
+            object-fit: cover;
         }
 
-        #v-talent h2 {
-            font-size: clamp(38px, 4.35vw, 65px);
-            line-height: 1.1;
+        #v-talent .talent-hero-image img {
+            height: 100%;
+            object-position: center 47%;
         }
 
-        #v-talent .c3 {
+        #v-talent :is(.talent-founders, .talent-values .c3) {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(18px, 3vw, 44px);
-            margin-top: 0;
-        }
-
-        #v-talent .talent-values {
-            padding-block: 16px var(--talent-section-space);
-        }
-
-        #v-talent .talent-values .c3 > div {
-            padding-top: 12px;
-            /* border-top: 1px solid var(--talent-line); */
-        }
-
-        #v-talent .talent-values b {
-            margin: 2px 0 4px;
-            font-size: clamp(23px, 2.5vw, 34px);
-        }
-
-        #v-talent .talent-values p,
-        #v-talent .talent-founder p {
-            font-size: clamp(14px, 1.2vw, 17px);
-            color: var(--talent-copy);
+            gap: clamp(22px, 4.25vw, 62px);
+            margin-top: clamp(20px, 3vw, 44px);
         }
 
         #v-talent .talent-band {
-            margin-inline: var(--talent-band-inset);
-            padding-block: var(--talent-section-space);
-            padding-inline: calc(var(--talent-gutter) - var(--talent-band-inset));
-            border-radius: 7px;
+            border-radius: 12px;
             background: var(--talent-band);
         }
 
-        #v-talent .talent-founders {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(18px, 3vw, 44px);
-            margin-top: 20px;
-        }
-
-        #v-talent .talent-founder {
-            width: min(100%, 330px);
-        }
-
         #v-talent .talent-founder img {
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            object-position: center 38%;
-            border-radius: 7px;
+            height: auto;
+            aspect-ratio: 3 / 2;
+            object-position: center 32%;
+            border-radius: 10px;
         }
 
-        #v-talent :is(.talent-founder, .talent-culture-list) h3 {
-            font: 600 clamp(19px, 1.85vw, 27px)/1.1 'Crimson Text', serif;
+        #v-talent .talent-portrait-placeholder {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 3 / 2;
+            border-radius: 10px;
+            background: #ebe5da;
+            color: #786e62;
+        }
+
+        #v-talent .talent-portrait-placeholder svg {
+            width: 30%;
+            max-width: 76px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.3;
+            stroke-linecap: round;
+        }
+
+        #v-talent .talent-founder h3,
+        #v-talent .talent-values h3 {
+            font: 600 clamp(22px, 2.4vw, 35px)/1.12 'Crimson Text', serif;
         }
 
         #v-talent .talent-founder h3 {
-            margin-top: 6px;
+            margin-top: 14px;
+        }
+
+        #v-talent .talent-founder-role {
+            color: var(--talent-copy);
         }
 
         #v-talent .talent-founder p + p {
             margin-top: 8px;
         }
 
-        #v-talent .talent-culture {
-            padding-block: var(--talent-section-space) 0;
-        }
-
-        #v-talent .talent-culture > p {
-            margin-top: 7px;
-            color: var(--talent-copy);
-            font-size: clamp(15px, 1.45vw, 20px);
-        }
-
-        #v-talent .talent-culture-list {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(14px, 2vw, 30px);
+        #v-talent .talent-values .c3 > div {
+            position: relative;
             padding: 0;
-            margin-top: clamp(18px, 2.3vw, 34px);
-            list-style: none;
+            border: 0;
         }
 
-        #v-talent .talent-culture-list li {
-            display: flex;
-            gap: clamp(10px, 1.5vw, 22px);
-            align-items: flex-start;
+        #v-talent .talent-values .c3 > div + div::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            inset-inline-start: calc(clamp(22px, 4.25vw, 62px) / -2);
+            width: 1px;
+            background: var(--talent-line);
         }
 
-        #v-talent .talent-culture-list li + li {
-            border-inline-start: 1px solid var(--talent-line);
-            padding-inline-start: clamp(14px, 2vw, 30px);
+        #v-talent .talent-values h3 {
+            margin-block: 6px;
         }
 
-        #v-talent .talent-culture-list p {
-            margin-top: 4px;
-            font-size: clamp(14px, 1.25vw, 17px);
-            line-height: 1.4;
-            color: var(--talent-copy);
-        }
-
-        #v-talent .talent-culture-icon {
-            flex: 0 0 auto;
-            display: grid;
-            place-items: center;
-            width: clamp(40px, 5.2vw, 66px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-            color: var(--xseed-crimson);
-            background: #f6ecdf;
-        }
-
-        #v-talent .talent-culture-icon svg {
-            width: 58%;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.35;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        #talent-roles {
-            padding-block: var(--talent-section-space);
+        #v-talent :is(.talent-values, .talent-founder) p {
+            font-size: clamp(15px, 1.35vw, 19px);
+            line-height: 1.5;
         }
 
         #v-talent .talent-role-list {
@@ -2553,6 +2776,10 @@
             display: none;
         }
 
+        #v-talent .talent-role-title {
+            font-weight: 600;
+        }
+
         #v-talent .talent-role-experience,
         #v-talent .talent-role-meta {
             display: block;
@@ -2573,7 +2800,7 @@
             place-items: center;
             width: 26px;
             height: 26px;
-            border: 1px solid #d8d0c3;
+            border: 1px solid currentColor;
             border-radius: 50%;
             color: var(--xseed-crimson);
         }
@@ -2631,43 +2858,22 @@
             text-underline-offset: .22em;
         }
 
-        #v-talent .talent-profile-band {
-            padding-block: var(--talent-section-space);
-            background: #f8f6f0;
-        }
-
-        @media (max-width: 900px) {
-            #v-talent {
-                --talent-gutter: 24px;
-                --talent-band-inset: 12px;
-            }
-        }
-
         @media (max-width: 767px) {
-            #v-talent :is(.hero, .talent-profile-band) {
+            #v-talent :is(.talent-profile-band, .talent-founders, .talent-values .c3) {
                 grid-template-columns: minmax(0, 1fr);
             }
 
-            #v-talent .hero h1 {
-                font-size: clamp(42px, 10vw, 64px);
+            #v-talent .talent-values .c3 > div + div::before {
+                display: none;
             }
 
-            #v-talent .talent-hero-image {
-                justify-self: center;
+            #v-talent .talent-values .c3 > div + div {
+                border-top: 1px solid var(--talent-line);
+                padding-top: 16px;
             }
-
         }
 
         @media (max-width: 560px) {
-            #v-talent :is(.c3, .talent-culture-list, .talent-founders) {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            #v-talent .talent-culture-list li + li {
-                border-inline-start: 0;
-                padding-inline-start: 0;
-            }
-
             #v-talent summary {
                 grid-template-columns: minmax(0, 1fr) auto;
                 gap: 6px 14px;
@@ -2897,7 +3103,7 @@
             padding-block: var(--stories-space);
             padding-inline: calc(var(--stories-gutter) - var(--stories-band-inset));
             background: #f8f6f0;
-            border-radius: 7px;
+            border-radius: 12px;
         }
 
         #v-schools .stories-ivory {
@@ -2974,13 +3180,20 @@
             text-underline-offset: .2em;
         }
 
-        #v-stories #stories-featured .stories-link {
-            font-size: clamp(14px, 1.4vw, 20px);
-            font-weight: 800;
+        #v-stories #stories-featured:not([hidden]) {
+            border-end-start-radius: 0;
+            border-end-end-radius: 0;
+            padding-bottom: 0;
         }
 
-        #v-stories .stories-library {
-            padding-block: var(--stories-space);
+        #v-stories #stories-featured:not([hidden]) + .stories-library {
+            border-start-start-radius: 0;
+            border-start-end-radius: 0;
+            padding-top: clamp(28px, 4vw, 56px);
+        }
+
+        #v-stories :is(.stories-library, #stories-news) {
+            margin-bottom: clamp(24px, 3.5vw, 50px);
         }
 
         #v-stories .stories-filters {
@@ -3048,19 +3261,20 @@
             letter-spacing: .12em;
         }
 
-        #v-stories :is(.stories-card a, .stories-news-link, .stories-link):hover {
+        #v-stories :is(.stories-card a, .stories-link):hover {
             color: var(--xseed-crimson);
             text-decoration: underline;
         }
 
         #v-stories #stories-news {
-            margin-bottom: clamp(24px, 3.5vw, 50px);
+            padding-block: clamp(28px, 4vw, 56px);
+            background: transparent;
         }
 
         #v-stories .stories-news-list {
             list-style: none;
             padding: 0;
-            margin-top: clamp(18px, 2.4vw, 34px);
+            margin-top: clamp(14px, 1.65vw, 24px);
         }
 
         #v-stories .stories-news-list li:not(:last-child) {
@@ -3069,16 +3283,60 @@
 
         #v-stories .stories-news-link {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) auto auto;
-            align-items: baseline;
-            gap: 24px;
-            padding-block: 10px;
-            font: 500 clamp(17px, 1.7vw, 24px)/1.2 'Crimson Text', serif;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: clamp(14px, 2.25vw, 32px);
+            padding-block: clamp(12px, 1.4vw, 20px);
+        }
+
+        #v-stories .stories-news-link:has(.stories-news-thumbnail) {
+            grid-template-columns: clamp(88px, 12vw, 168px) minmax(0, 1fr) auto;
+        }
+
+        #v-stories .stories-news-thumbnail {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        #v-stories .stories-news-title {
+            font: 600 clamp(20px, 2.3vw, 32px)/1.15 'Crimson Text', serif;
+            overflow-wrap: anywhere;
         }
 
         #v-stories .stories-news-link time {
-            text-align: right;
-            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 6px;
+            color: #5C554C;
+            font-size: clamp(13px, 1.2vw, 17px);
+        }
+
+        #v-stories .stories-news-link time::before {
+            content: '';
+            flex: none;
+            width: 1em;
+            height: 1em;
+            background: var(--xseed-crimson);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='16' rx='2'/%3E%3Cpath d='M7.5 3v4m9-4v4M4 10h16m-12 4h1m4 0h1m-6 3h1'/%3E%3C/svg%3E") center / contain no-repeat;
+        }
+
+        #v-stories .stories-news-arrow {
+            display: grid;
+            place-items: center;
+            width: clamp(32px, 3.3vw, 44px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #f3e4e1;
+            font-size: clamp(18px, 2vw, 25px);
+            line-height: 1;
+        }
+
+        #v-stories a.stories-news-link:is(:hover, :focus-visible) .stories-news-title {
+            color: var(--xseed-crimson);
         }
 
         #v-stories .stories-share {
@@ -3121,18 +3379,222 @@
 
         @media (max-width: 520px) {
             #v-stories .stories-news-link {
-                grid-template-columns: minmax(0, 1fr) auto;
-                gap: 4px 12px;
+                gap: 12px;
+            }
+
+            #v-stories .stories-news-link:has(.stories-news-thumbnail) {
+                grid-template-columns: clamp(58px, 19vw, 86px) minmax(0, 1fr) auto;
+            }
+
+            #v-stories .stories-news-thumbnail {
+                border-radius: 8px;
             }
 
             #v-stories .stories-news-link time {
-                grid-column: 1;
-                grid-row: 2;
+                margin-top: 6px;
+            }
+        }
+
+        #v-news-article .news-page {
+            padding: clamp(24px, 4vw, 56px) 96px 0;
+        }
+
+        #v-news-article :is(.news-back, .news-source, .news-related-link) {
+            color: var(--xseed-crimson);
+            font-weight: 800;
+        }
+
+        #v-news-article :is(.news-back, .news-source, .news-related-link):hover {
+            text-decoration: underline;
+            text-underline-offset: .2em;
+        }
+
+        #v-news-article .news-back {
+            display: inline-block;
+            margin-bottom: clamp(22px, 3vw, 42px);
+        }
+
+        #v-news-article :is(.news-meta, .news-related-meta) {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            color: #5C554C;
+        }
+
+        #v-news-article .news-meta {
+            font-size: clamp(14px, 1.4vw, 19px);
+        }
+
+        #v-news-article .news-category {
+            color: var(--xseed-crimson);
+            font-size: .78em;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        #v-news-article time {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding-inline-start: 10px;
+            border-inline-start: 1px solid #d8d0c3;
+        }
+
+        #v-news-article time svg {
+            width: 1em;
+            height: 1em;
+            flex: none;
+            color: var(--xseed-crimson);
+        }
+
+        #v-news-article h1 {
+            margin: 12px 0 14px;
+            font-size: clamp(38px, 5.15vw, 74px);
+            line-height: 1.08;
+            letter-spacing: -.035em;
+        }
+
+        #v-news-article .news-summary {
+            max-width: 62ch;
+            color: #5C554C;
+            font-size: clamp(18px, 1.9vw, 27px);
+            line-height: 1.45;
+        }
+
+        #v-news-article .news-preview-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #5C554C;
+            font-size: 13px;
+        }
+
+        #v-news-article .news-preview-label[hidden] {
+            display: none;
+        }
+
+        #v-news-article .news-hero-media {
+            overflow: hidden;
+            margin-top: clamp(24px, 3vw, 44px);
+            border-radius: 14px;
+            background: #F8F6F0;
+        }
+
+        #v-news-article .news-hero-media :is(img, video) {
+            display: block;
+            width: 100%;
+            aspect-ratio: 12 / 5;
+            object-fit: cover;
+            object-position: center 36%;
+        }
+
+        #v-news-article .news-hero-media video {
+            object-fit: contain;
+        }
+
+        #v-news-article .news-body {
+            width: min(100%, 78ch);
+            margin: clamp(24px, 3vw, 44px) auto 0;
+            font-size: clamp(16px, 1.45vw, 21px);
+            line-height: 1.65;
+        }
+
+        #v-news-article .news-body > * + * {
+            margin-top: 18px;
+        }
+
+        #v-news-article .news-pullquote {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: 4px 16px;
+            padding: clamp(18px, 2.5vw, 34px);
+            border-radius: 12px;
+            background: #F8F6F0;
+        }
+
+        #v-news-article .news-quote-mark {
+            grid-row: span 2;
+            color: var(--xseed-crimson);
+            font: 700 clamp(38px, 5vw, 64px)/.9 'Crimson Text', serif;
+        }
+
+        #v-news-article .news-pullquote blockquote {
+            font: italic 600 clamp(22px, 2.3vw, 33px)/1.2 'Crimson Text', serif;
+        }
+
+        #v-news-article .news-pullquote figcaption {
+            grid-column: 2;
+            margin-top: 8px;
+            color: #5C554C;
+            font-size: .85em;
+        }
+
+        #v-news-article .news-takeaways {
+            padding: 12px 0 0;
+        }
+
+        #v-news-article .news-takeaways h2 {
+            font-size: clamp(26px, 2.8vw, 38px);
+        }
+
+        #v-news-article .news-takeaways ul {
+            padding-inline-start: 1.5em;
+        }
+
+        #v-news-article .news-takeaways li::marker,
+        #v-news-article .news-related h2 em {
+            color: var(--xseed-crimson);
+        }
+
+        #v-news-article .news-related {
+            margin-top: clamp(30px, 4vw, 56px);
+            padding: clamp(24px, 3.2vw, 46px) 0 0;
+            border-top: 1px solid #e6ded1;
+        }
+
+        #v-news-article .news-related h2 {
+            font-size: clamp(31px, 3.5vw, 48px);
+        }
+
+        #v-news-article .news-related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(20px, 3vw, 44px);
+            margin-top: 20px;
+        }
+
+        #v-news-article .news-related-grid img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        #v-news-article .news-related-meta {
+            margin: 10px 0 7px;
+            font-size: 13px;
+        }
+
+        #v-news-article .news-related-grid h3 {
+            margin-bottom: 8px;
+            font: 600 clamp(23px, 2.25vw, 32px)/1.1 'Crimson Text', serif;
+        }
+
+        @media (max-width: 900px) {
+            #v-news-article .news-page {
+                padding-inline: 24px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            #v-news-article .news-hero-media :is(img, video) {
+                aspect-ratio: 3 / 2;
             }
 
-            #v-stories .stories-news-arrow {
-                grid-column: 2;
-                grid-row: 1;
+            #v-news-article .news-related-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -3221,11 +3683,33 @@
     <header class="site-header">
         <nav><a class="logo" href="#home" aria-label="XSEED home">
                 <img src="assets/logo.png" alt="" width="1024" height="278">
-            </a><a data-r="philosophy" href="#philosophy">Our philosophy</a><a data-r="method" href="#method">The
-                Method</a><a data-r="products" href="#products">Products</a><a data-r="parents"
+            </a><a data-r="philosophy" href="#philosophy">The Method</a><a data-r="products" href="#brands">Brands</a><a data-r="parents"
                 href="#parents">Parents</a><a data-r="schools" href="#schools">Schools</a><a data-r="talent"
-                href="#talent">Talent</a><a data-r="partners" href="#partners">Partners</a><a data-r="stories"
-                href="#stories">Stories</a><span class="sm">English ▾</span><a class="hello" href="#contact">Say hello</a>
+                href="#talent">Talent</a><a data-r="stories" href="#stories">Stories</a><a data-r="partners"
+                href="#partners">Partners</a>
+            <div class="country-switcher">
+                <span class="country-switcher-size" aria-hidden="true">United Arab Emirates</span>
+                <svg class="country-switcher-globe" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.5"/>
+                    <ellipse cx="8" cy="8" rx="3" ry="6.5"/>
+                    <path d="M1.5 8h13"/>
+                </svg>
+                <select aria-label="Country">
+                    <button type="button"><selectedcontent></selectedcontent></button>
+                    <option>Saudi Arabia</option>
+                    <option>Qatar</option>
+                    <option>United Arab Emirates</option>
+                    <option>Oman</option>
+                    <option>Uzbekistan</option>
+                    <option selected>India</option>
+                    <option>Nepal</option>
+                    <option>Singapore</option>
+                </select>
+                <svg class="country-switcher-chevron" viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                    <path d="m1 2.5 3 3 3-3"/>
+                </svg>
+            </div>
+            <a class="hello" href="#contact">Say hello</a>
         </nav>
     </header>
     <div class="v" id="v-home">
@@ -3233,9 +3717,8 @@
             <div class="hero">
                 <div class="eb">XSEED EDUCATION</div>
                 <h1>Foundation<br>for <em>life.</em></h1>
-                <p class="lede">We help children think clearly, speak up, and learn with quiet confidence. One method,
-                    trusted in thousands of classrooms.</p>
-                <div class="links"><a href="#method"><span>See how it works</span></a><a href="#products"><span>Meet our
+                <p class="lede">One method that helps children think, speak up and learn with confidence.</p>
+                <div class="links"><a href="#home-lesson"><span>See how it works</span></a><a href="#products"><span>Meet our
                             programmes</span></a></div>
             </div>
             <figure class="photo">
@@ -3268,113 +3751,10 @@
                     </g>
                 </svg>
             </figure>
-            <div class="trust">
-                <div><b>250,000</b><span>children learning with XSEED</span></div>
-                <div><b>500</b><span>schools across India</span></div>
-                <div><b>61,000+</b><span>children tested in the 2022 XSEED results report</span></div>
-                <div><b>+21%</b><span>stronger than non-XSEED peers on the same test</span></div>
-            </div>
-            <section id="method" aria-labelledby="method-title">
-                <div class="method-intro">
-                    <div>
-                        <p class="method-eyebrow">THE XSEED METHOD</p>
-                        <h2 id="method-title">The thinking behind <em>every programme.</em></h2>
-                    </div>
-                    <div class="method-copy">
-                        <p>The XSEED Method is how we teach children to think: ask better questions, use their own
-                            words, stay with a hard problem. It is the engine underneath everything we make.</p>
-                        <p class="method-callout"><span>It has been studied at Harvard Business School and MIT, and
-                                tested on tens of thousands of children.</span></p>
-                    </div>
-                </div>
-                <ol class="method-principles" role="list">
-                    <li>
-                        <div class="method-principle-mark">
-                            <span aria-hidden="true">01</span>
-                            <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.2"
-                                stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Curiosity">
-                                <path d="M28 3v6M6 12l5 4m30 0 5-4M16 39a16 16 0 1 1 24 0l-4 4-3 7H23l-3-7zM24 55h8" />
-                            </svg>
-                        </div>
-                        <h3>Start with the child</h3>
-                        <p>Learning begins with how each child<br> thinks, not with the syllabus.</p>
-                    </li>
-                    <li>
-                        <div class="method-principle-mark">
-                            <span aria-hidden="true">02</span>
-                            <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.2"
-                                stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Guidance">
-                                <path
-                                    d="M28 13c-8-7-16-8-24-5v36c8-3 16-2 24 5 8-7 16-8 24-5V8c-8-3-16-2-24 5v36M11 21l10 3m-10 6 10 3m14-9 10-3m-10 12 10-3" />
-                            </svg>
-                        </div>
-                        <h3>Equip the adult</h3>
-                        <p>Teachers and parents get the tools<br> and the confidence to guide.</p>
-                    </li>
-                    <li>
-                        <div class="method-principle-mark">
-                            <span aria-hidden="true">03</span>
-                            <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.2"
-                                stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Assessment">
-                                <rect x="8" y="3" width="40" height="50" rx="5" />
-                                <path d="m16 18 4 4 9-9m-13 24 4 4 9-9m6-13h5m-5 18h5" />
-                            </svg>
-                        </div>
-                        <h3>Check that learning happens</h3>
-                        <p>Simple evidence shows what is working,<br> so we can keep improving.</p>
-                    </li>
-                </ol>
-                <div class="method-lesson">
-                    <div class="two" style="align-items:flex-end">
-                        <h2>One lesson, <em>in four steps.</em></h2>
-                        <p class="big" style="max-width:430px">This is what changes for your child, in an ordinary
-                            lesson.</p>
-                    </div>
-                    <div class="fam" style="margin-top:60px">
-                        <div class="car">
-                            <div class="img">
-                                <img src="assets/lesson-child-asks.webp" width="1200" height="800"
-                                    alt="A boy raises his hand to ask a question while classmates sit behind him."
-                                    loading="lazy" decoding="async">
-                            </div><small>STEP 01</small>
-                            <h3 style="font-size:34px">Child asks</h3>
-                            <p>A question comes first. The child leads the thinking.</p>
-                        </div>
-                        <div class="car">
-                            <div class="img">
-                                <img src="assets/lesson-child-explains.webp" width="1200" height="800"
-                                    alt="A girl gestures as she explains an idea to her classmates." loading="lazy"
-                                    decoding="async">
-                            </div><small>STEP 02</small>
-                            <h3 style="font-size:34px">Child explains</h3>
-                            <p>In their own words, out loud, to the class.</p>
-                        </div>
-                        <div class="car">
-                            <div class="img">
-                                <img src="assets/lesson-child-tries-alone.webp" width="1200" height="800"
-                                    alt="A boy writes independently in an open notebook." loading="lazy"
-                                    decoding="async">
-                            </div><small>STEP 03</small>
-                            <h3 style="font-size:34px">Child tries alone</h3>
-                            <p>A short task, without the teacher stepping in.</p>
-                        </div>
-                        <div class="car">
-                            <div class="img">
-                                <img src="assets/lesson-teacher-checks.webp" width="1200" height="800"
-                                    alt="A teacher sits beside a girl and reviews her work." loading="lazy"
-                                    decoding="async">
-                            </div><small>STEP 04</small>
-                            <h3 style="font-size:34px">Teacher checks</h3>
-                            <p>A quick check shows who understood, and who needs help.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
             <section class="programmes" aria-labelledby="programmes-title">
                 <div class="method-intro">
                     <div>
-                        <p class="method-eyebrow">Meet our programmes</p>
+                        <!-- <p class="method-eyebrow">Meet our programmes</p> -->
                         <h2 id="programmes-title">Four ways<br>into <em>XSEED.</em></h2>
                     </div>
                     <div class="method-copy">
@@ -3385,8 +3765,8 @@
                     <div class="car">
                         <div class="img">
                             <span class="ins">THE METHOD</span>
-                            <img src="assets/xseed-method-easel.webp"
-                                alt="The XSEED Method on an easel, showing Aim, Action, Analysis, Application and Assessment."
+                            <img class="brand-image-method" src="assets/products/xseed-method-classroom.webp" width="1440" height="644"
+                                alt="A teacher and children use a magnifying glass to study a plant in class."
                                 loading="lazy" decoding="async">
                         </div>
                         <small>FOR PARENTS, TEACHERS AND LEADERS</small>
@@ -3396,7 +3776,7 @@
                     <div class="car">
                         <div class="img">
                             <span class="ins">POWERED BY XSEED</span>
-                            <img src="assets/superteacher-learning-set.webp"
+                            <img class="brand-image-superteacher" src="assets/superteacher-learning-set.webp"
                                 alt="XSEED Solution 5 kit and science book beside the Super Teacher apps for teachers and parents."
                                 loading="lazy" decoding="async">
                         </div>
@@ -3407,7 +3787,7 @@
                     <div class="car">
                         <div class="img">
                             <span class="ins">POWERED BY XSEED</span>
-                            <img src="assets/masteredge-science-kit.webp"
+                            <img class="brand-image-masteredge" src="assets/masteredge-science-kit.webp"
                                 alt="MasterEdge Grade 4 Science mastery book and the Light and Shadows lesson on a laptop."
                                 loading="lazy" decoding="async">
                         </div>
@@ -3418,13 +3798,65 @@
                     <div class="car">
                         <div class="img">
                             <span class="ins">POWERED BY XSEED</span>
-                            <img src="assets/confiidence-books.webp"
-                                alt="Confiidence course books and open workbooks displayed on a table." loading="lazy"
+                            <img class="brand-image-confiidence" src="assets/parents/mentor-at-home.webp" width="1440" height="960"
+                                alt="A child talks with an online mentor while working in a notebook at home." loading="lazy"
                                 decoding="async">
                         </div>
                         <small>FOR PARENTS</small>
                         <h3>Confiidence School</h3>
                         <p>An online school with a human mentor.</p><span class="go">Visit Confiidence School →</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="trust">
+                <div><b>250,000</b><span>children learning with XSEED</span></div>
+                <div><b>500</b><span>schools across India</span></div>
+                <div><b>61,000+</b><span>children tested in the 2022 XSEED results report</span></div>
+                <div><b>+21%</b><span>stronger than non-XSEED peers on the same test</span></div>
+            </div>
+            <section id="home-lesson" class="method-lesson" aria-labelledby="home-lesson-title">
+                <div class="two" style="align-items:flex-end">
+                    <h2 id="home-lesson-title">One lesson,<br><em>in four steps.</em></h2>
+                    <p class="big" style="max-width:430px">This is what changes for your child, in an ordinary
+                        lesson.</p>
+                </div>
+                <div class="fam" style="margin-top:60px">
+                    <div class="car">
+                        <div class="img">
+                            <img src="assets/lesson-child-asks.webp" width="1200" height="800"
+                                alt="A boy raises his hand to ask a question while classmates sit behind him."
+                                loading="lazy" decoding="async">
+                        </div><small>STEP 01</small>
+                        <h3 style="font-size:34px">Child asks</h3>
+                        <p>A question comes first. The child leads the thinking.</p>
+                    </div>
+                    <div class="car">
+                        <div class="img">
+                            <img src="assets/lesson-child-explains.webp" width="1200" height="800"
+                                alt="A girl gestures as she explains an idea to her classmates." loading="lazy"
+                                decoding="async">
+                        </div><small>STEP 02</small>
+                        <h3 style="font-size:34px">Child explains</h3>
+                        <p>In their own words, out loud, to the class.</p>
+                    </div>
+                    <div class="car">
+                        <div class="img">
+                            <img src="assets/lesson-child-tries-alone.webp" width="1200" height="800"
+                                alt="A boy writes independently in an open notebook." loading="lazy"
+                                decoding="async">
+                        </div><small>STEP 03</small>
+                        <h3 style="font-size:34px">Child tries alone</h3>
+                        <p>A short task, without the teacher stepping in.</p>
+                    </div>
+                    <div class="car">
+                        <div class="img">
+                            <img src="assets/lesson-teacher-checks.webp" width="1200" height="800"
+                                alt="A teacher sits beside a girl and reviews her work." loading="lazy"
+                                decoding="async">
+                        </div><small>STEP 04</small>
+                        <h3 style="font-size:34px">Teacher checks</h3>
+                        <p>A quick check shows who understood, and who needs help.</p>
                     </div>
                 </div>
             </section>
@@ -3457,87 +3889,13 @@
                     </figure>
                 </div>
             </section>
-
-            <div class="studied-at">
-                <p class="eb studied-at-label">STUDIED AT</p>
-                <div class="studied-at-institution">
-                    <img class="studied-at-harvard" src="assets/studied-at-harvard-trimmed.png" alt="" width="870" height="1029"
-                        loading="lazy">
-                    <span>Harvard<br>Business School</span>
-                </div>
-                <div class="studied-at-institution">
-                    <img class="studied-at-mit" src="assets/studied-at-mit-trimmed.png" alt="" width="872" height="453"
-                        loading="lazy">
-                    <span>MIT Legatum<br>Center</span>
-                </div>
-            </div>
-
-            <section class="audience-paths" aria-labelledby="audience-paths-title">
-                <div class="method-intro">
-                    <p class="method-eyebrow">YOUR NEXT STEP</p>
-                    <h2 id="audience-paths-title">Where would you like <em>to begin?</em></h2>
-                </div>
-                <ul class="audience-links" role="list">
-                    <li>
-                        <a href="#parents">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="12" cy="7" r="3"/><path d="M6 21v-2a6 6 0 0 1 12 0v2M4 8a2.5 2.5 0 0 0 0 5m0 0a4 4 0 0 0-3 4v2m19-11a2.5 2.5 0 0 1 0 5m0 0a4 4 0 0 1 3 4v2"/>
-                            </svg>
-                            <strong>I’m a parent</strong>
-                            <span class="audience-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#schools">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M1 21h22M3 21v-9h4m14 9v-9h-4M7 21V9l5-4 5 4v12m-7 0v-5h4v5M12 5V1h4v2h-4"/><circle cx="12" cy="10" r="1.5"/>
-                            </svg>
-                            <strong>I lead a school</strong>
-                            <span class="audience-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#talent">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="2" y="6" width="20" height="15" rx="2"/><path d="M9 6V3h6v3M2 11a23 23 0 0 0 8 2m4 0a23 23 0 0 0 8-2"/><rect x="10" y="12" width="4" height="3" rx=".5"/>
-                            </svg>
-                            <strong>I’d like to join</strong>
-                            <span class="audience-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="#partners">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="m1 11 4-7 4 2-4 7-4-2Zm22 0-4-7-4 2 4 7 4-2ZM8 8l3-1 3 1 4 5a2 2 0 0 1-2 3l-4-3m3 3a2 2 0 0 1-2 3l-3-3m3 3a2 2 0 0 1-3 1l-5-6m10-7-3 1-3 3a1.5 1.5 0 0 0 2 2l2-2"/>
-                            </svg>
-                            <strong>I’d like to partner</strong>
-                            <span class="audience-arrow" aria-hidden="true">→</span>
-                        </a>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="featured-story" id="home-featured-story" aria-label="Featured story" hidden>
-                <div class="audience-story">
-                    <span class="audience-story-mark" aria-hidden="true">“</span>
-                    <figure>
-                        <blockquote data-story-quote></blockquote>
-                        <figcaption data-story-person></figcaption>
-                    </figure>
-                    <a href="#stories">Read more stories <span aria-hidden="true">→</span></a>
-                </div>
-            </section>
         </div>
     </div>
     <div class="v" id="v-philosophy">
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
             <defs>
                 <clipPath id="philosophy-photo-curve" clipPathUnits="objectBoundingBox">
-                    <path d="M.027 .418C.047 .267 .163 .096 .291 .051C.457 -.008 .544 .083 .653 .13C.75 .171 .838 .18 .904 .261C.974 .34 .994 .435 .972 .533C.949 .643 .874 .668 .879 .759C.888 .868 .811 .933 .7 .938C.581 .942 .5 .88 .387 .915C.276 .95 .213 .996 .124 .949C.028 .899 .041 .811 .065 .729C.089 .648 .006 .592 .027 .418Z"/>
+                    <path d="M.029 .406C.055 .258 .156 .104 .286 .061C.43 .013 .525 .061 .645 .105C.741 .141 .843 .158 .91 .242C.977 .326 .999 .435 .972 .554C.948 .658 .907 .708 .898 .787C.886 .887 .81 .944 .7 .955C.579 .968 .498 .926 .391 .945C.28 .965 .199 .987 .116 .944C.035 .902 .029 .826 .05 .741C.072 .652 .003 .558 .029 .406Z"/>
                 </clipPath>
                 <clipPath id="philosophy-habits-curve" clipPathUnits="objectBoundingBox">
                     <path d="M.051 .393C.1 .322 .075 .236 .153 .157C.231 .077 .318 .106 .414 .124C.52 .143 .58 .053 .69 .036C.798 .02 .871 .103 .904 .217C.934 .322 .996 .37 .987 .49C.978 .599 .901 .623 .875 .716C.852 .803 .825 .889 .726 .918C.618 .948 .551 .883 .449 .896C.344 .91 .287 .975 .183 .946C.078 .916 .06 .829 .083 .738C.108 .64 .018 .598 .017 .513C.015 .465 .029 .423 .051 .393Z"/>
@@ -3548,12 +3906,13 @@
             <div class="hero">
                 <div>
                     <div class="eb">OUR PHILOSOPHY</div>
-                    <h1>A foundation,<br>not just <em>marks.</em></h1>
+                    <h1>Confidence,<br>not just <em>marks.</em></h1>
                     <p class="lede">We want every child to grow in confidence, curiosity and character. Marks matter. They
                         are not the whole story.</p>
                 </div>
                 <figure class="philosophy-hero-image philosophy-curved-image">
-                    <img src="assets/philosophy-paper-bridge.webp" width="1440" height="960" alt=""
+                    <img src="assets/philosophy-paper-bridge.webp" width="1440" height="960"
+                        alt="Two children and their teacher test a paper bridge with small wooden weights."
                         loading="lazy" decoding="async">
                 </figure>
             </div>
@@ -3573,28 +3932,16 @@
                 </div>
                 <ol class="philosophy-cards" role="list">
                     <li class="car">
-                        <figure class="img">
-                            <img src="assets/philosophy-care-listening.webp" width="1200" height="800" alt="" loading="lazy"
-                                decoding="async">
-                        </figure>
                         <small>01</small>
                         <h3>Care</h3>
                         <p>Every child and every adult treated as someone who matters.</p>
                     </li>
                     <li class="car">
-                        <figure class="img">
-                            <img src="assets/philosophy-rigour-measurement.webp" width="1200" height="800" alt="" loading="lazy"
-                                decoding="async">
-                        </figure>
                         <small>02</small>
                         <h3>Rigour</h3>
                         <p>High standards, applied with warmth and evidence.</p>
                     </li>
                     <li class="car">
-                        <figure class="img">
-                            <img src="assets/philosophy-humility-dialogue.webp" width="1200" height="800" alt="" loading="lazy"
-                                decoding="async">
-                        </figure>
                         <small>03</small>
                         <h3>Humility</h3>
                         <p>We keep learning from classrooms and from families.</p>
@@ -3757,8 +4104,11 @@
                     <div class="eb">FOR PARENTS, TEACHERS AND LEADERS</div>
                     <h2 id="product-method">XSEED Method</h2>
                     <p class="big">Courses that teach the Method, in three versions.</p>
-                    <a class="product-link" href="#method"
-                        aria-labelledby="product-method-link product-method" id="product-method-link">Learn more →</a>
+                    <dl class="brand-facts">
+                        <div><dt>For whom:</dt> <dd>Parents, teachers and leaders</dd></div>
+                        <div><dt>Where:</dt> <dd>Course delivery format — to confirm</dd></div>
+                    </dl>
+                    <a class="product-link" href="#method">Learn the Method <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="pi">
                     <span class="ins">THE METHOD</span>
@@ -3769,12 +4119,13 @@
             <div class="prod prod-superteacher">
                 <div class="pt">
                     <div class="eb">FOR SCHOOLS</div>
-                    <div class="product-brand">
-                        <h2 id="product-superteacher">SuperTeacher</h2>
-                    </div>
+                    <h2 id="product-superteacher">SuperTeacher</h2>
                     <p class="big">Better teaching in every classroom, for growing schools.</p>
-                    <a class="product-link" href="https://web.xseedsuperteacher.com/"
-                        aria-labelledby="product-superteacher-link product-superteacher" id="product-superteacher-link">Learn more →</a>
+                    <dl class="brand-facts">
+                        <div><dt>For whom:</dt> <dd>Growing schools</dd></div>
+                        <div><dt>Where:</dt> <dd>In schools</dd></div>
+                    </dl>
+                    <a class="product-link" href="https://web.xseedsuperteacher.com/">Visit SuperTeacher <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="pi">
                     <span class="ins">POWERED BY XSEED</span>
@@ -3785,12 +4136,13 @@
             <div class="prod prod-masteredge">
                 <div class="pt">
                     <div class="eb">FOR PREMIUM SCHOOLS</div>
-                    <div class="product-brand">
-                        <h2 id="product-masteredge">MasterEdge</h2>
-                    </div>
+                    <h2 id="product-masteredge">MasterEdge</h2>
                     <p class="big">A mastery-based programme for leading schools.</p>
-                    <a class="product-link" href="https://master-edge.com/what-masteredge.html"
-                        aria-labelledby="product-masteredge-link product-masteredge" id="product-masteredge-link">Learn more →</a>
+                    <dl class="brand-facts">
+                        <div><dt>For whom:</dt> <dd>Premium schools</dd></div>
+                        <div><dt>Where:</dt> <dd>In schools</dd></div>
+                    </dl>
+                    <a class="product-link" href="https://master-edge.com/what-masteredge.html">Visit MasterEdge <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="pi">
                     <span class="ins">POWERED BY XSEED</span>
@@ -3801,19 +4153,43 @@
             <div class="prod prod-confiidence">
                 <div class="pt">
                     <div class="eb">FOR PARENTS</div>
-                    <div class="product-brand">
-                        <h2 id="product-confiidence">Confiidence School</h2>
-                    </div>
+                    <h2 id="product-confiidence">Confiidence School</h2>
                     <p class="big">An online school with a human mentor. Choose your hours. A
                         small physical school may follow in one or two places, and schools can bring it in too.</p>
-                    <a class="product-link" href="#parents"
-                        aria-labelledby="product-confiidence-link product-confiidence" id="product-confiidence-link">Learn more →</a>
+                    <dl class="brand-facts">
+                        <div><dt>For whom:</dt> <dd>Parents and children</dd></div>
+                        <div><dt>Where:</dt> <dd>Online, with a human mentor</dd></div>
+                    </dl>
+                    <a class="product-link" href="#parents">Visit Confiidence School <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="pi">
                     <span class="ins">POWERED BY XSEED</span>
                     <img src="assets/products/confiidence-books-landscape.webp" width="1535" height="1024"
                         alt="Confiidence course books and open workbooks arranged on a library table." loading="lazy" decoding="async">
                 </div>
+                <ul class="confiidence-modes" aria-label="Ways to use Confiidence School" role="list">
+                    <li>
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="5" y="5" width="22" height="16" rx="1"/><path d="m5 21-3 4v2h28v-2l-3-4"/>
+                        </svg>
+                        <h3>Online first</h3>
+                        <p>With a human mentor.</p>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 27V13h5m14 0h5v14H4m5 0V10l7-6 7 6v17m-10 0v-8h6v8"/><circle cx="16" cy="12" r="1.5"/>
+                        </svg>
+                        <h3>Physical school</h3>
+                        <p>May follow in one or two places.</p>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="16" cy="12" r="4"/><path d="M9 27v-3a7 7 0 0 1 14 0v3M5 7a3 3 0 1 1 0 6m22-6a3 3 0 1 0 0 6M2 24v-3a5 5 0 0 1 5-5m23 8v-3a5 5 0 0 0-5-5"/>
+                        </svg>
+                        <h3>For schools</h3>
+                        <p>Schools can bring it in too.</p>
+                    </li>
+                </ul>
             </div>
             <div class="quote brand-callout">
                 <h2>Not sure <em>which fits?</em></h2>
@@ -3833,7 +4209,7 @@
             <div class="hero">
                 <div>
                     <p class="eb">FOR PARENTS · CONFIIDENCE SCHOOL</p>
-                    <h1>A school for the <em>21st century.</em></h1>
+                    <h1>A school for the<br><em>21st century.</em></h1>
                     <p class="lede">Online, with a human mentor. Choose the hours that suit your child.</p>
                 </div>
                 <figure class="parents-hero-image">
@@ -3841,46 +4217,108 @@
                         alt="A girl talking with an online mentor on a laptop at home." loading="lazy" decoding="async">
                 </figure>
             </div>
-            <section class="parents-benefit-section" aria-label="Benefits">
-                <ul class="philosophy-cards parents-benefits" role="list">
-                    <li class="car">
-                        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="18" height="18" rx="3"/><path d="m21 13 8-4v14l-8-4"/></svg>
-                        <h3>Online and live</h3>
-                        <p>Small groups of about ten children, taught by a real mentor.</p>
-                    </li>
-                    <li class="car">
-                        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v8l5 3"/></svg>
-                        <h3>Your hours</h3>
-                        <p>Choose low, medium or high hours, to fit your family.</p>
-                    </li>
-                    <li class="car">
-                        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-5-4-9-4-13-3v18c4-1 8-1 13 3 5-4 9-4 13-3V6c-4-1-8-1-13 3Zm0 0v18"/></svg>
-                        <h3>Everything included</h3>
-                        <p>Books, AI help and regular assessment reports.</p>
-                    </li>
+            <section class="parents-audience" aria-labelledby="parents-audience-title">
+                <h2 id="parents-audience-title">A different way for <em>today’s families.</em></h2>
+                <ul class="parents-grid parents-audience-list" role="list">
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28 5 17a7 7 0 0 1 11-9 7 7 0 0 1 11 9Z"/></svg><span>Families who want more than marks.</span></li>
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 4l13 11M6 13v15h20V13m-13 15v-8h6v8"/></svg><span>Homeschooling families.</span></li>
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12"/><path d="M4 16h24M7 10h18M7 22h18"/></svg><span>Families living abroad.</span></li>
                 </ul>
             </section>
             <section class="parents-ivory" aria-labelledby="parents-week">
-                <h2 id="parents-week">A week <em>in the life</em></h2>
-                <!-- Add approved activity descriptions when available. The photographs are illustrative. -->
-                <div class="philosophy-cards parents-week">
+                <h2 id="parents-week">A week in <em>their life.</em></h2>
+                <div class="parents-grid parents-week">
                     <figure>
-                        <img src="assets/parents/monday.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
-                        <figcaption>Monday<span>[ What the child does ]</span></figcaption>
+                        <img src="assets/parents/monday.webp" width="900" height="600" alt="A child reading a book outdoors." loading="lazy" decoding="async">
+                        <figcaption>Monday<span>Read, discuss and build understanding.</span></figcaption>
                     </figure>
                     <figure>
-                        <img src="assets/parents/wednesday.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
-                        <figcaption>Wednesday<span>[ What the child does ]</span></figcaption>
+                        <img src="assets/parents/wednesday.webp" width="900" height="600" alt="A child building with wooden blocks." loading="lazy" decoding="async">
+                        <figcaption>Wednesday<span>Explore, create and apply what they are learning.</span></figcaption>
                     </figure>
                     <figure>
-                        <img src="assets/parents/friday.webp" width="900" height="600" alt="" loading="lazy" decoding="async">
-                        <figcaption>Friday<span>[ What the child does ]</span></figcaption>
+                        <img src="assets/parents/friday.webp" width="900" height="600" alt="A child examining a seedling with a magnifying glass." loading="lazy" decoding="async">
+                        <figcaption>Friday<span>Review, reflect and share progress with their mentor.</span></figcaption>
+                    </figure>
+                </div>
+            </section>
+            <section class="parents-hours" aria-labelledby="parents-hours-title">
+                <h2 id="parents-hours-title">Learning that fits <em>your family.</em></h2>
+                <p>Choose the hours that suit your child.</p>
+                <ul class="parents-grid parents-hours-list" role="list">
+                    <li>
+                        <div class="parents-hours-meter" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <h3>Low hours</h3>
+                        <p>A focused learning routine with time for other interests.</p>
+                    </li>
+                    <li>
+                        <div class="parents-hours-meter" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <h3>Medium hours</h3>
+                        <p>A balanced programme with more guided learning.</p>
+                    </li>
+                    <li>
+                        <div class="parents-hours-meter" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <h3>High hours</h3>
+                        <p>A more immersive experience with deeper learning and practice.</p>
+                    </li>
+                </ul>
+            </section>
+            <section class="parents-ivory" aria-labelledby="parents-inclusions-title">
+                <h2 id="parents-inclusions-title">Everything <em>included.</em></h2>
+                <ul class="parents-inclusions" role="list">
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="18" height="16" rx="3"/><path d="m21 13 8-4v14l-8-4"/></svg>Live with a<br>human mentor</li>
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="4"/><path d="M9 27v-3a7 7 0 0 1 14 0v3ZM6 7a3 3 0 1 1 0 6m20-6a3 3 0 1 0 0 6M3 23v-2a5 5 0 0 1 5-5m21 7v-2a5 5 0 0 0-5-5"/></svg>Small groups<br>(about ten children)</li>
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-5-4-9-4-13-3v18c4-1 8-1 13 3 5-4 9-4 13-3V6c-4-1-8-1-13 3Zm0 0v18"/></svg>Learning<br>books</li>
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 3c0 6-3 9-8 10 5 1 8 4 8 10 1-6 4-9 9-10-5-1-8-4-9-10Zm11 13c0 3-2 5-5 6 3 1 5 3 5 6 1-3 3-5 6-6-3-1-5-3-6-6Z"/></svg>AI learning<br>help</li>
+                    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7H6v21h20V7h-5M11 4h10v6H11zM11 17l2 2 4-4m1 4h3m-10 5h10"/></svg>Assessment<br>reports</li>
+                </ul>
+            </section>
+            <section aria-labelledby="parents-format-title">
+                <h2 id="parents-format-title">What it is <em>and is not.</em></h2>
+                <div class="parents-format">
+                    <div>
+                        <h3><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m10 16 4 4 8-8"/></svg>What it is</h3>
+                        <ul>
+                            <li>An online school with a human mentor</li>
+                            <li>Learning in small, interactive groups</li>
+                            <li>A structured learning programme</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m12 12 8 8m0-8-8 8"/></svg>What it is not</h3>
+                        <ul>
+                            <li>A video-only or self-paced course</li>
+                            <li>A coaching centre for extra marks</li>
+                            <li>A programme limited to exam preparation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <section class="parents-voice" aria-labelledby="parents-voice">
+                <h2 id="parents-voice">What parents <em>say.</em></h2>
+                <p class="parents-voice-status">Sample testimonials and illustrative portraits</p>
+                <div class="parents-testimonials">
+                    <figure class="parents-testimonial">
+                        <img src="assets/parent-story-1.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                        <figcaption>
+                            <span class="parents-testimonial-mark" aria-hidden="true">“</span>
+                            <blockquote>“My child is more curious, more confident and now enjoys learning.”</blockquote>
+                            <span class="parents-testimonial-credit"><strong>Priya M.</strong> · Sample parent</span>
+                        </figcaption>
+                    </figure>
+                    <figure class="parents-testimonial">
+                        <img src="assets/parent-story-2.webp" alt="" width="300" height="300" loading="lazy" decoding="async">
+                        <figcaption>
+                            <span class="parents-testimonial-mark" aria-hidden="true">“</span>
+                            <blockquote>“It gives us the structure of a school and the flexibility of homeschooling.”</blockquote>
+                            <span class="parents-testimonial-credit"><strong>Arjun R.</strong> · Sample parent</span>
+                        </figcaption>
                     </figure>
                 </div>
             </section>
             <section aria-labelledby="parents-faq">
                 <div class="parents-faq-content">
-                    <h2 id="parents-faq">Parents <em>often ask</em></h2>
+                    <h2 id="parents-faq">Frequently asked <em>questions.</em></h2>
                     <div class="parents-faq">
                         <details>
                             <summary>Is this a replacement for school?</summary>
@@ -3895,12 +4333,6 @@
                             <p>Answer pending.</p>
                         </details>
                     </div>
-                </div>
-            </section>
-            <!-- Populate this section with approved, consented parent feedback before displaying it. -->
-            <section class="parents-voice" aria-labelledby="parents-voice" hidden>
-                <div class="parents-narrow">
-                    <h2 id="parents-voice">Parent <em>voice</em></h2>
                 </div>
             </section>
             <section class="parents-ivory parents-split" aria-labelledby="parents-join">
@@ -3964,7 +4396,7 @@
                     </defs>
                 </svg>
             </div>
-            <div class="trust" style="border-top:1px solid #E6DECF">
+            <div class="trust">
                 <div><b>250,000</b><span>children learning with XSEED</span></div>
                 <div><b>500</b><span>schools across India</span></div>
                 <div><b>61,000+</b><span>children tested in 2022</span></div>
@@ -3977,6 +4409,7 @@
                         <img src="assets/products/superteacher-learning-set-landscape.webp" width="1536" height="1024"
                             alt="The XSEED bookpack and science book beside the SuperTeacher teacher and parent apps."
                             loading="lazy" decoding="async">
+                        <p class="eb">FOR GROWING SCHOOLS</p>
                         <h3>SuperTeacher</h3>
                         <p>Better teaching in every classroom, for growing schools.</p>
                         <a class="schools-link" href="https://web.xseedsuperteacher.com/">Explore SuperTeacher <span aria-hidden="true">→</span></a>
@@ -3985,14 +4418,16 @@
                         <img src="assets/products/masteredge-science-kit-landscape.webp" width="1536" height="1024"
                             alt="The MasterEdge Grade 4 Science mastery book and bookpack beside a lesson on a laptop."
                             loading="lazy" decoding="async">
+                        <p class="eb">FOR PREMIUM SCHOOLS</p>
                         <h3>MasterEdge</h3>
-                        <p>A mastery-based programme for premium schools.</p>
+                        <p>A mastery-based programme for leading schools.</p>
                         <a class="schools-link" href="https://master-edge.com/what-masteredge.html">Explore MasterEdge <span aria-hidden="true">→</span></a>
                     </article>
                     <article>
                         <img src="assets/products/confiidence-books-landscape.webp" width="1535" height="1024"
                             alt="Confiidence course books and open workbooks on a library table."
                             loading="lazy" decoding="async">
+                        <p class="eb">FOR SCHOOL INTEGRATION</p>
                         <h3>Confiidence School</h3>
                         <p>Bring Confiidence into your school. It combines flexible online learning with a human mentor.</p>
                         <a class="schools-link" href="#parents">Explore Confiidence <span aria-hidden="true">→</span></a>
@@ -4032,6 +4467,28 @@
                     </li>
                 </ol>
             </section>
+            <section class="schools-ivory" id="schools-testimonial-preview" aria-labelledby="schools-testimonial-title" hidden>
+                <h2 id="schools-testimonial-title">What parents <em>notice.</em></h2>
+                <p class="schools-preview-note">Design preview · Sample quotes and illustrative portraits</p>
+                <div class="schools-testimonial-grid">
+                    <figure>
+                        <img src="assets/parent-story-1.webp" alt="" loading="lazy" decoding="async" width="300" height="300">
+                        <figcaption>
+                            <span class="schools-quote-mark" aria-hidden="true">“</span>
+                            <blockquote>“My child is more curious, more confident and now enjoys learning.”</blockquote>
+                            <span><strong>Priya M.</strong> · Sample parent</span>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <img src="assets/parent-story-2.webp" alt="" loading="lazy" decoding="async" width="300" height="300">
+                        <figcaption>
+                            <span class="schools-quote-mark" aria-hidden="true">“</span>
+                            <blockquote>“It gives us the structure of a school and the flexibility of homeschooling.”</blockquote>
+                            <span><strong>Arjun R.</strong> · Sample parent</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
             <section class="stories-ivory" id="schools-featured-story" aria-labelledby="schools-featured-title" hidden>
                 <div class="stories-feature-grid">
                     <div class="stories-feature-media" data-story-media></div>
@@ -4048,7 +4505,7 @@
             <section class="schools-enquiry schools-ivory" aria-labelledby="schools-enquiry-title">
                 <div>
                     <h2 id="schools-enquiry-title">Talk to <em>us</em></h2>
-                    <p>Tell us about your school and what you want to achieve. Address your enquiry to the Delhi school business team.</p>
+                    <p>We reply within [ X hours ].</p>
                 </div>
                 <form class="schools-form xseed-form" id="schools-form" aria-describedby="schools-form-note">
                     <label class="xseed-field">
@@ -4056,8 +4513,12 @@
                         <input name="school" autocomplete="organization" maxlength="120" required placeholder=" ">
                     </label>
                     <label class="xseed-field">
-                        <span>Your name and role</span>
-                        <input name="nameAndRole" maxlength="120" required placeholder=" ">
+                        <span>Your name</span>
+                        <input name="name" autocomplete="name" maxlength="120" required placeholder=" ">
+                    </label>
+                    <label class="xseed-field">
+                        <span>Your role</span>
+                        <input name="role" autocomplete="organization-title" maxlength="120" required placeholder=" ">
                     </label>
                     <label class="xseed-field">
                         <span>City</span>
@@ -4094,7 +4555,8 @@
                     'For the attention of the Delhi school business team',
                     '',
                     'School name: ' + details.get('school'),
-                    'Name and role: ' + details.get('nameAndRole'),
+                    'Name: ' + details.get('name'),
+                    'Role: ' + details.get('role'),
                     'City: ' + details.get('city'),
                     'Phone or email: ' + details.get('contact'),
                     'Number of students: ' + details.get('students'),
@@ -4107,6 +4569,13 @@
         })();
     </script>
     <div class="v" id="v-talent">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+            <defs>
+                <clipPath id="talent-hero-curve" clipPathUnits="objectBoundingBox">
+                    <path d="M.043 .55C.035 .408.117 .29.206 .192.3 .088.374 .024.484 .035.583 .045.621 .134.704 .16.781 .184.847 .16.913 .229.978 .297.995 .422.97 .534.951 .624.907 .667.883 .754.859 .844.817 .917.733 .949.643 .984.574 .91.487 .886.399 .862.339 .939.246 .931.159 .923.088 .872.056 .787.027 .711.051 .65.043 .55Z"/>
+                </clipPath>
+            </defs>
+        </svg>
         <div class="sub">
             <div class="hero">
                 <div>
@@ -4120,73 +4589,45 @@
                         loading="lazy" decoding="async">
                 </figure>
             </div>
-            <section class="talent-values" aria-label="Purpose, standards and growth">
+            <section class="talent-people talent-band" aria-labelledby="talent-people-title">
+                <h2 id="talent-people-title">The people <em>behind XSEED.</em></h2>
+                <div class="talent-founders">
+                    <article class="talent-founder">
+                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt="" loading="lazy" decoding="async">
+                        <h3>Ashish Rajpal</h3>
+                        <p class="talent-founder-role">Founder, XSEED Education</p>
+                        <p>Developed the XSEED Method and led the creation of its K–8 programme.</p>
+                    </article>
+                    <article class="talent-founder">
+                        <div class="talent-portrait-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="6"/><path d="M5 28a11 11 0 0 1 22 0"/></svg>
+                        </div>
+                        <h3>Need to update</h3>
+                    </article>
+                    <article class="talent-founder">
+                        <div class="talent-portrait-placeholder" aria-hidden="true">
+                            <svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="6"/><path d="M5 28a11 11 0 0 1 22 0"/></svg>
+                        </div>
+                        <h3>Need to update</h3>
+                    </article>
+                </div>
+            </section>
+            <section class="talent-values" aria-labelledby="talent-values-title">
+                <h2 id="talent-values-title">What it’s like <em>to work here.</em></h2>
                 <div class="c3">
-                    <div><small>01</small><b>Purpose</b>
+                    <div><small>01</small><h3>Purpose</h3>
                         <p>Work that shapes children’s futures.</p>
                     </div>
-                    <div><small>02</small><b>Standards</b>
+                    <div><small>02</small><h3>Standards</h3>
                         <p>A high bar, with real support.</p>
                     </div>
-                    <div><small>03</small><b>Growth</b>
+                    <div><small>03</small><h3>Growth</h3>
                         <p>Room to learn and lead.</p>
                     </div>
                 </div>
             </section>
-            <section class="talent-people talent-band" aria-labelledby="talent-people-title">
-                <h2 id="talent-people-title">The <em>people</em></h2>
-                <div class="talent-founders">
-                    <article class="talent-founder">
-                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt=""
-                            loading="lazy" decoding="async">
-                        <h3>Ashish Rajpal</h3>
-                        <p>Founder, XSEED Education</p>
-                        <p>Building a school of the future for every child.</p>
-                    </article>
-                    <article class="talent-founder">
-                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt=""
-                            loading="lazy" decoding="async">
-                        <h3>Ashish Rajpal</h3>
-                        <p>Founder, XSEED Education</p>
-                        <p>Building a school of the future for every child.</p>
-                    </article>
-                    <article class="talent-founder">
-                        <img src="assets/talent-ashish-rajpal.webp" width="800" height="800" alt=""
-                            loading="lazy" decoding="async">
-                        <h3>Ashish Rajpal</h3>
-                        <p>Founder, XSEED Education</p>
-                        <p>Building a school of the future for every child.</p>
-                    </article>
-                </div>
-            </section>
-
-            <!-- <section class="talent-culture" aria-labelledby="talent-culture-title">
-                <h2 id="talent-culture-title">Working <em>here</em></h2>
-                <p>A thoughtful, people-first place for those who care about learning.</p>
-                <ul class="talent-culture-list">
-                    <li>
-                        <span class="talent-culture-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M6 20v-2a6 6 0 0 1 12 0v2ZM5.5 5a2.5 2.5 0 0 0 0 5M18.5 5a2.5 2.5 0 0 1 0 5M4.5 12A4 4 0 0 0 1 16v1h3m15.5-5a4 4 0 0 1 3.5 4v1h-3"/></svg>
-                        </span>
-                        <div><h3>A shared mission</h3><p>Better learning for more children.</p></div>
-                    </li>
-                    <li>
-                        <span class="talent-culture-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M12 21v-9M12 15C6 15 3 11 3 6c5 0 9 3 9 9Zm0-3c0-5 4-8 9-8 0 5-4 8-9 8Z"/></svg>
-                        </span>
-                        <div><h3>Meaningful work</h3><p>Real impact in classrooms and homes.</p></div>
-                    </li>
-                    <li>
-                        <span class="talent-culture-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zM10 9h4v12h-4zM17 3h4v18h-4z"/></svg>
-                        </span>
-                        <div><h3>A place to grow</h3><p>Learn, take ownership and lead.</p></div>
-                    </li>
-                </ul>
-            </section> -->
-
-            <section id="talent-roles" aria-labelledby="talent-roles-title">
-                <h2 id="talent-roles-title">Open <em>roles</em></h2>
+            <section class="talent-band" id="talent-roles" aria-labelledby="talent-roles-title">
+                <h2 id="talent-roles-title">Open <em>roles.</em></h2>
                 <!-- Careers listings for direct-file previews and offline use. -->
                 <ul class="talent-role-list">
                     <li>
@@ -4252,7 +4693,7 @@
                     </li>
                 </ul>
             </section>
-            <section class="talent-profile-band" aria-labelledby="talent-profile-title">
+            <section class="talent-profile-band talent-band" aria-labelledby="talent-profile-title">
                 <div class="talent-profile-intro">
                     <h2 id="talent-profile-title">Send your <em>profile.</em></h2>
                     <p>Tell us who you are and what you want to build.</p>
@@ -4291,7 +4732,7 @@
                     <div class="talent-consent">
                         <input id="talent-consent" name="consent" type="checkbox" required>
                         <label for="talent-consent">I agree to the
-                            <a href="https://xseededucation.com/privacy-policy/">privacy policy</a> and consent to
+                            <a href="#" data-privacy-placeholder aria-disabled="true" tabindex="-1">privacy policy</a> and consent to
                             XSEED contacting me about relevant opportunities. *</label>
                     </div>
                     <button type="submit" class="hello" disabled>Send your profile</button>
@@ -4496,11 +4937,10 @@
                             <blockquote data-story-quote></blockquote>
                             <figcaption data-story-person></figcaption>
                         </figure>
-                        <a class="stories-link" data-story-link>Read story <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
             </section>
-            <section class="stories-library" aria-label="Browse stories">
+            <section class="stories-ivory stories-library" aria-label="Browse stories">
                 <div class="chips stories-filters" id="stories-filters" role="group" aria-label="Filter stories">
                     <button type="button" data-story-filter="all" aria-pressed="true">All</button>
                     <button type="button" data-story-filter="parent" aria-pressed="false">Parents</button>
@@ -4513,13 +4953,38 @@
                 <div class="stories-grid" id="stories-grid" hidden></div>
             </section>
             <section class="stories-ivory" id="stories-news" aria-labelledby="stories-news-title" hidden>
-                <h2 id="stories-news-title">Latest <em>news</em></h2>
+                <h2 id="stories-news-title">Latest <em>news.</em></h2>
                 <ul class="stories-news-list"></ul>
             </section>
-            <section class="quote brand-callout stories-share" aria-labelledby="stories-share-title">
+            <section class="quote brand-callout stories-ivory stories-share" aria-labelledby="stories-share-title">
                 <h2 id="stories-share-title">Share <em>your story.</em></h2>
                 <p>Tell us about your experience with XSEED.</p>
                 <p><a class="hello" href="mailto:contact@xseededucation.com?subject=Share%20your%20XSEED%20story">Share your story</a></p>
+            </section>
+        </main>
+    </div>
+    <div class="v" id="v-news-article">
+        <template id="news-calendar-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="16" rx="2"/>
+                <path d="M7.5 3v4m9-4v4M4 10h16m-12 4h1m4 0h1m-6 3h1"/>
+            </svg>
+        </template>
+        <main class="news-page" aria-labelledby="news-article-title">
+            <a class="news-back" href="#latest-news"><span aria-hidden="true">←</span> Back to Latest news</a>
+            <article>
+                <header>
+                    <span class="news-preview-label" hidden>Design preview · Illustrative news content and photography</span>
+                    <div class="news-meta"></div>
+                    <h1 id="news-article-title" tabindex="-1">News article</h1>
+                    <p class="news-summary" hidden></p>
+                </header>
+                <figure class="news-hero-media" hidden></figure>
+                <div class="news-body" hidden></div>
+            </article>
+            <section class="news-related" aria-labelledby="news-related-title" hidden>
+                <h2 id="news-related-title">Related <em>news</em></h2>
+                <div class="news-related-grid"></div>
             </section>
         </main>
     </div>
@@ -4528,21 +4993,28 @@
             <div class="hero">
                 <div class="eb">SAY HELLO</div>
                 <h1 id="contact-title">Tell us <em>who you are.</em></h1>
-                <p class="lede">We will point you to the right person.<span id="contact-response-time" hidden></span></p>
+                <p class="lede">We will point you to the right person.</p>
+                <p id="contact-response-time" class="contact-reply-time" data-contact-reply-time>We reply within [X hours].</p>
             </div>
             <section class="two contact-layout" aria-label="Contact options">
                 <div class="contact-options">
                     <div class="box">
                         <h2>WhatsApp first</h2>
                         <div class="contact-actions">
-                            <button class="contact-whatsapp" type="button" data-whatsapp="india" aria-label="WhatsApp India" disabled>
-                                <svg class="contact-whatsapp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.496.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.488 1.694.624.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.253c.002-5.45 4.437-9.884 9.889-9.884a9.82 9.82 0 0 1 6.986 2.898 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.884 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg>
+                            <a class="contact-whatsapp" href="https://wa.me/919560300571" data-whatsapp="india">
+                                <img class="contact-whatsapp-icon" src="assets/whatsapp-logo-green.svg" width="24" height="24" alt="">
                                 <span>India<span class="contact-whatsapp-number">+91 95603 00571</span></span>
-                            </button>
-                            <button class="contact-whatsapp" type="button" data-whatsapp="singapore" aria-label="WhatsApp Singapore" disabled>
-                                <svg class="contact-whatsapp-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.447-.52.149-.174.198-.298.297-.496.1-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.488 1.694.624.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.253c.002-5.45 4.437-9.884 9.889-9.884a9.82 9.82 0 0 1 6.986 2.898 9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.884 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.684 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg>
-                                <span>Singapore<span class="contact-whatsapp-number">xxxx xxx</span></span>
-                            </button>
+                                <svg class="contact-whatsapp-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                                </svg>
+                            </a>
+                            <a class="contact-whatsapp" href="https://wa.me/6567320164" data-whatsapp="singapore">
+                                <img class="contact-whatsapp-icon" src="assets/whatsapp-logo-green.svg" width="24" height="24" alt="">
+                                <span>Singapore<span class="contact-whatsapp-number">+65 6732 0164</span></span>
+                                <svg class="contact-whatsapp-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                                </svg>
+                            </a>
                         </div>
                         <p id="contact-whatsapp-status" class="contact-status" role="status"></p>
                     </div>
@@ -4582,255 +5054,14 @@
                         <span>Country</span>
                         <select id="contact-country" name="country" autocomplete="country-name" required>
                             <option value="">Select your country</option>
-                            <option>Afghanistan</option>
-                            <option>Åland Islands</option>
-                            <option>Albania</option>
-                            <option>Algeria</option>
-                            <option>American Samoa</option>
-                            <option>Andorra</option>
-                            <option>Angola</option>
-                            <option>Anguilla</option>
-                            <option>Antarctica</option>
-                            <option>Antigua &amp; Barbuda</option>
-                            <option>Argentina</option>
-                            <option>Armenia</option>
-                            <option>Aruba</option>
-                            <option>Australia</option>
-                            <option>Austria</option>
-                            <option>Azerbaijan</option>
-                            <option>Bahamas</option>
-                            <option>Bahrain</option>
-                            <option>Bangladesh</option>
-                            <option>Barbados</option>
-                            <option>Belarus</option>
-                            <option>Belgium</option>
-                            <option>Belize</option>
-                            <option>Benin</option>
-                            <option>Bermuda</option>
-                            <option>Bhutan</option>
-                            <option>Bolivia</option>
-                            <option>Bosnia &amp; Herzegovina</option>
-                            <option>Botswana</option>
-                            <option>Bouvet Island</option>
-                            <option>Brazil</option>
-                            <option>British Indian Ocean Territory</option>
-                            <option>British Virgin Islands</option>
-                            <option>Brunei</option>
-                            <option>Bulgaria</option>
-                            <option>Burkina Faso</option>
-                            <option>Burundi</option>
-                            <option>Cambodia</option>
-                            <option>Cameroon</option>
-                            <option>Canada</option>
-                            <option>Cape Verde</option>
-                            <option>Caribbean Netherlands</option>
-                            <option>Cayman Islands</option>
-                            <option>Central African Republic</option>
-                            <option>Chad</option>
-                            <option>Chile</option>
-                            <option>China</option>
-                            <option>Christmas Island</option>
-                            <option>Cocos (Keeling) Islands</option>
-                            <option>Colombia</option>
-                            <option>Comoros</option>
-                            <option>Congo - Brazzaville</option>
-                            <option>Congo - Kinshasa</option>
-                            <option>Cook Islands</option>
-                            <option>Costa Rica</option>
-                            <option>Côte d’Ivoire</option>
-                            <option>Croatia</option>
-                            <option>Cuba</option>
-                            <option>Curaçao</option>
-                            <option>Cyprus</option>
-                            <option>Czechia</option>
-                            <option>Denmark</option>
-                            <option>Djibouti</option>
-                            <option>Dominica</option>
-                            <option>Dominican Republic</option>
-                            <option>Ecuador</option>
-                            <option>Egypt</option>
-                            <option>El Salvador</option>
-                            <option>Equatorial Guinea</option>
-                            <option>Eritrea</option>
-                            <option>Estonia</option>
-                            <option>Eswatini</option>
-                            <option>Ethiopia</option>
-                            <option>Falkland Islands</option>
-                            <option>Faroe Islands</option>
-                            <option>Fiji</option>
-                            <option>Finland</option>
-                            <option>France</option>
-                            <option>French Guiana</option>
-                            <option>French Polynesia</option>
-                            <option>French Southern Territories</option>
-                            <option>Gabon</option>
-                            <option>Gambia</option>
-                            <option>Georgia</option>
-                            <option>Germany</option>
-                            <option>Ghana</option>
-                            <option>Gibraltar</option>
-                            <option>Greece</option>
-                            <option>Greenland</option>
-                            <option>Grenada</option>
-                            <option>Guadeloupe</option>
-                            <option>Guam</option>
-                            <option>Guatemala</option>
-                            <option>Guernsey</option>
-                            <option>Guinea</option>
-                            <option>Guinea-Bissau</option>
-                            <option>Guyana</option>
-                            <option>Haiti</option>
-                            <option>Heard &amp; McDonald Islands</option>
-                            <option>Honduras</option>
-                            <option>Hong Kong SAR China</option>
-                            <option>Hungary</option>
-                            <option>Iceland</option>
-                            <option>India</option>
-                            <option>Indonesia</option>
-                            <option>Iran</option>
-                            <option>Iraq</option>
-                            <option>Ireland</option>
-                            <option>Isle of Man</option>
-                            <option>Israel</option>
-                            <option>Italy</option>
-                            <option>Jamaica</option>
-                            <option>Japan</option>
-                            <option>Jersey</option>
-                            <option>Jordan</option>
-                            <option>Kazakhstan</option>
-                            <option>Kenya</option>
-                            <option>Kiribati</option>
-                            <option>Kuwait</option>
-                            <option>Kyrgyzstan</option>
-                            <option>Laos</option>
-                            <option>Latvia</option>
-                            <option>Lebanon</option>
-                            <option>Lesotho</option>
-                            <option>Liberia</option>
-                            <option>Libya</option>
-                            <option>Liechtenstein</option>
-                            <option>Lithuania</option>
-                            <option>Luxembourg</option>
-                            <option>Macao SAR China</option>
-                            <option>Madagascar</option>
-                            <option>Malawi</option>
-                            <option>Malaysia</option>
-                            <option>Maldives</option>
-                            <option>Mali</option>
-                            <option>Malta</option>
-                            <option>Marshall Islands</option>
-                            <option>Martinique</option>
-                            <option>Mauritania</option>
-                            <option>Mauritius</option>
-                            <option>Mayotte</option>
-                            <option>Mexico</option>
-                            <option>Micronesia</option>
-                            <option>Moldova</option>
-                            <option>Monaco</option>
-                            <option>Mongolia</option>
-                            <option>Montenegro</option>
-                            <option>Montserrat</option>
-                            <option>Morocco</option>
-                            <option>Mozambique</option>
-                            <option>Myanmar (Burma)</option>
-                            <option>Namibia</option>
-                            <option>Nauru</option>
-                            <option>Nepal</option>
-                            <option>Netherlands</option>
-                            <option>New Caledonia</option>
-                            <option>New Zealand</option>
-                            <option>Nicaragua</option>
-                            <option>Niger</option>
-                            <option>Nigeria</option>
-                            <option>Niue</option>
-                            <option>Norfolk Island</option>
-                            <option>North Korea</option>
-                            <option>North Macedonia</option>
-                            <option>Northern Mariana Islands</option>
-                            <option>Norway</option>
-                            <option>Oman</option>
-                            <option>Pakistan</option>
-                            <option>Palau</option>
-                            <option>Palestinian Territories</option>
-                            <option>Panama</option>
-                            <option>Papua New Guinea</option>
-                            <option>Paraguay</option>
-                            <option>Peru</option>
-                            <option>Philippines</option>
-                            <option>Pitcairn Islands</option>
-                            <option>Poland</option>
-                            <option>Portugal</option>
-                            <option>Puerto Rico</option>
-                            <option>Qatar</option>
-                            <option>Réunion</option>
-                            <option>Romania</option>
-                            <option>Russia</option>
-                            <option>Rwanda</option>
-                            <option>Samoa</option>
-                            <option>San Marino</option>
-                            <option>São Tomé &amp; Príncipe</option>
                             <option>Saudi Arabia</option>
-                            <option>Senegal</option>
-                            <option>Serbia</option>
-                            <option>Seychelles</option>
-                            <option>Sierra Leone</option>
-                            <option>Singapore</option>
-                            <option>Sint Maarten</option>
-                            <option>Slovakia</option>
-                            <option>Slovenia</option>
-                            <option>Solomon Islands</option>
-                            <option>Somalia</option>
-                            <option>South Africa</option>
-                            <option>South Georgia &amp; South Sandwich Islands</option>
-                            <option>South Korea</option>
-                            <option>South Sudan</option>
-                            <option>Spain</option>
-                            <option>Sri Lanka</option>
-                            <option>St. Barthélemy</option>
-                            <option>St. Helena</option>
-                            <option>St. Kitts &amp; Nevis</option>
-                            <option>St. Lucia</option>
-                            <option>St. Martin</option>
-                            <option>St. Pierre &amp; Miquelon</option>
-                            <option>St. Vincent &amp; Grenadines</option>
-                            <option>Sudan</option>
-                            <option>Suriname</option>
-                            <option>Svalbard &amp; Jan Mayen</option>
-                            <option>Sweden</option>
-                            <option>Switzerland</option>
-                            <option>Syria</option>
-                            <option>Taiwan</option>
-                            <option>Tajikistan</option>
-                            <option>Tanzania</option>
-                            <option>Thailand</option>
-                            <option>Timor-Leste</option>
-                            <option>Togo</option>
-                            <option>Tokelau</option>
-                            <option>Tonga</option>
-                            <option>Trinidad &amp; Tobago</option>
-                            <option>Tunisia</option>
-                            <option>Türkiye</option>
-                            <option>Turkmenistan</option>
-                            <option>Turks &amp; Caicos Islands</option>
-                            <option>Tuvalu</option>
-                            <option>U.S. Outlying Islands</option>
-                            <option>U.S. Virgin Islands</option>
-                            <option>Uganda</option>
-                            <option>Ukraine</option>
+                            <option>Qatar</option>
                             <option>United Arab Emirates</option>
-                            <option>United Kingdom</option>
-                            <option>United States</option>
-                            <option>Uruguay</option>
+                            <option>Oman</option>
                             <option>Uzbekistan</option>
-                            <option>Vanuatu</option>
-                            <option>Vatican City</option>
-                            <option>Venezuela</option>
-                            <option>Vietnam</option>
-                            <option>Wallis &amp; Futuna</option>
-                            <option>Western Sahara</option>
-                            <option>Yemen</option>
-                            <option>Zambia</option>
-                            <option>Zimbabwe</option>
+                            <option>India</option>
+                            <option>Nepal</option>
+                            <option>Singapore</option>
                         </select>
                     </label>
                     <label class="xseed-field">
@@ -4848,7 +5079,7 @@
                         <input type="checkbox" id="contact-consent" name="consent" value="yes" required>
                         <div>
                             <label for="contact-consent">I agree to be contacted about my enquiry.</label>
-                            <a href="https://xseededucation.com/privacy-policy/">Privacy Policy</a>
+                            <a href="#" data-privacy-placeholder aria-disabled="true" tabindex="-1">Privacy Policy</a>
                         </div>
                     </div>
                     <button class="hello contact-send" type="submit">
@@ -4865,7 +5096,8 @@
             <div class="hero">
                 <div class="eb">SAY HELLO</div>
                 <h1 id="contact-confirmation-title" tabindex="-1">Thank you for <em>getting in touch.</em></h1>
-                <p class="lede">We’ve sent your message to the XSEED team that can help.</p>
+                <p class="lede">We’ve received your message and sent it to the right XSEED team.</p>
+                <p class="contact-reply-time" data-contact-reply-time>We reply within [X hours].</p>
                 <a class="hello" href="#home">Back to home</a>
             </div>
         </main>
@@ -4984,8 +5216,7 @@
             <img src="assets/logo-foundation-for-life.png" alt="XSEED Foundation for Life" width="1024" height="390"
                 loading="lazy">
             <span>Singapore</span>
-        </span><span><a href="#philosophy">Our philosophy</a> · <a
-                href="#method">The Method</a> · <a href="#products">Products</a> · <a href="#parents">Parents</a> · <a
+        </span><span><a href="#philosophy">The Method</a> · <a href="#brands">Brands</a> · <a href="#parents">Parents</a> · <a
                 href="#schools">Schools</a> · <a href="#talent">Talent</a> · <a href="#partners">Partners</a> · <a
                 href="#stories">Stories</a> · <a href="#contact">Contact</a></span><span>© XSEED Education</span>
     </footer>
@@ -4995,11 +5226,11 @@
             const header = document.querySelector('.site-header');
             const navLinks = document.querySelectorAll('nav a[data-r]');
             const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-            const method = document.getElementById('method');
+            const homeLesson = document.getElementById('home-lesson');
             const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
             const navigationType = performance.getEntriesByType('navigation')[0]?.type;
             let activeView;
-            let lastHomeRoute = 'home';
+            let activeRoute;
             let scrollIntentY;
             let userScrolled = false;
             let restoreStickyHeader = history.state?.xseedStickyHeader === true;
@@ -5038,22 +5269,25 @@
                 scrollIntentY = undefined;
                 if (activeView) restoreStickyHeader = false;
                 const route = location.hash.slice(1) || 'home';
-                const isMethod = route === 'method';
-                const view = views.get(isMethod ? 'home' : route) || views.get('home');
+                const isHomeLesson = route === 'home-lesson';
+                const isLatestNews = route === 'latest-news';
+                const isNewsArticle = route.startsWith('news/');
+                const viewRoutes = { method: 'philosophy', brands: 'products', 'home-lesson': 'home', 'latest-news': 'stories' };
+                const viewRoute = isNewsArticle ? 'news-article' : (viewRoutes[route] ?? route);
+                const view = views.get(viewRoute) || views.get('home');
                 const previousView = activeView;
-                const moveFocus = previousView && previousView !== view &&
+                const moveFocus = previousView && (previousView !== view || isNewsArticle || isLatestNews) &&
                     previousView.contains(document.activeElement);
 
                 if (route === 'contact') {
                     const form = document.getElementById('contact-form');
                     if (previousView && previousView !== view && previousView.id !== 'v-contact-confirmation') {
-                        const previousRoute = previousView.id.slice(2);
-                        form.elements.source.value = location.pathname + '#' + (previousRoute === 'home' ? lastHomeRoute : previousRoute);
+                        form.elements.source.value = location.pathname + '#' + activeRoute;
                     } else if (!previousView) {
                         form.elements.source.value = location.pathname + '#contact';
                     }
                 }
-                if (view.id === 'v-home') lastHomeRoute = isMethod ? 'method' : 'home';
+                activeRoute = view.id === 'v-home' ? 'home' : route;
 
                 if (view !== previousView) {
                     previousView?.classList.remove('on');
@@ -5067,7 +5301,7 @@
                 }
 
                 for (const link of navLinks) {
-                    const current = link.dataset.r === route;
+                    const current = link.dataset.r === (isNewsArticle ? 'stories' : viewRoute);
                     link.classList.toggle('on', current);
                     if (current) link.setAttribute('aria-current', 'location');
                     else link.removeAttribute('aria-current');
@@ -5077,20 +5311,26 @@
                 // Let the browser restore the saved position on reload and history traversal.
                 if (!previousView && (navigationType === 'reload' || navigationType === 'back_forward')) return;
 
-                if (isMethod && method) {
+                const scrollSection = isHomeLesson ? homeLesson : isLatestNews ? document.getElementById('stories-news') : null;
+                const visibleSection = scrollSection && !scrollSection.hidden ? scrollSection : null;
+                if (visibleSection) {
                     const behavior = view === previousView && !reduceMotion.matches ? 'smooth' : 'instant';
-                    method.scrollIntoView({ behavior });
+                    visibleSection.scrollIntoView({ behavior });
                 } else {
                     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
                 }
 
                 if (moveFocus) {
-                    const heading = isMethod ? method?.querySelector('h2') : view.querySelector('h1');
+                    const heading = visibleSection?.querySelector('h2') ?? view.querySelector('h1');
                     if (heading) {
                         heading.tabIndex = -1;
                         heading.focus({ preventScroll: true });
                     }
                 }
+            }
+
+            for (const link of document.querySelectorAll('[data-privacy-placeholder]')) {
+                link.addEventListener('click', event => event.preventDefault());
             }
 
             window.addEventListener('hashchange', showRoute);
