@@ -9,6 +9,7 @@
     const copyEntering = 'text-copy-enter';
     const copyBlocks = 'p, h3, h4, h5, h6, figcaption, blockquote, .trust > div';
     const interactive = 'a, button, form, dialog, details, input, label, select, textarea';
+    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
     let activeView;
     let observer;
     let copyObserver;
@@ -128,5 +129,10 @@
     motion.addEventListener('change', () => {
         if (motion.matches) stopObservers();
     });
-    refreshView();
+    if (navigationType === 'reload' || navigationType === 'back_forward') {
+        // Keep restored headings visible and stationary on the first paint.
+        activeView = document.querySelector('.v.on');
+    } else {
+        refreshView();
+    }
 })();
