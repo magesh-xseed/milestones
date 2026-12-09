@@ -1,5 +1,5 @@
 #v-contact .hero {
-    padding-block: clamp(28px, 4.2vw, 60px) 32px;
+    padding-block-end: 32px;
 }
 
 :is(#v-contact, #v-contact-confirmation) .hero h1 {

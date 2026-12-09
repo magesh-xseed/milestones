@@ -74,15 +74,19 @@
         }
     }
 
-    function createObserver(waitingClass, enteringClass, options) {
+    function createObserver(waitingClass, enteringClass, options, heroCompanion) {
         return new IntersectionObserver((entries, currentObserver) => {
             if (currentObserver !== observer && currentObserver !== copyObserver) return;
 
             for (const { target, isIntersecting, boundingClientRect } of entries) {
                 if (!isIntersecting && boundingClientRect.bottom >= 0) continue;
 
-                target.classList.remove(waitingClass);
-                if (isIntersecting) target.classList.add(enteringClass);
+                const revealTargets = heroCompanion && target.classList.contains('hero')
+                    ? [target, heroCompanion] : [target];
+                for (const revealTarget of revealTargets) {
+                    revealTarget.classList.remove(waitingClass);
+                    if (isIntersecting) revealTarget.classList.add(enteringClass);
+                }
                 currentObserver.unobserve(target);
             }
         }, options);
@@ -106,9 +110,12 @@
         activeView = view;
         if (!view || motion.matches) return;
 
+        const hero = view.querySelector('.hero');
+        const heroCompanion = hero?.getBoundingClientRect().bottom > 0
+            ? view.querySelector('[data-reveal-with-hero]') : null;
         observer = createObserver(pending, entering, {
             rootMargin: `0px 0px -${Math.round(innerHeight * .22)}px 0px`
-        });
+        }, heroCompanion);
         copyObserver = createObserver(copyPending, copyEntering);
 
         for (const heading of view.querySelectorAll('h1, h2')) {
@@ -118,7 +125,7 @@
             prepareHeading(heading);
             const target = heading.closest('.hero') || heading;
             target.classList.add(pending);
-            observer.observe(target);
+            if (heading !== heroCompanion) observer.observe(target);
         }
 
         observeCopy(view);
