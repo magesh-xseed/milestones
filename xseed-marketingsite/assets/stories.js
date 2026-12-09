@@ -197,7 +197,8 @@
         newsSection.hidden = false;
     }
 
-    if (examples) document.querySelector('#stories-preview-note').hidden = false;
+    const previewNote = document.querySelector('#stories-preview-note');
+    if (examples && previewNote) previewNote.hidden = false;
 
     filters.addEventListener('click', event => {
         const button = event.target.closest('button[data-story-filter]');
