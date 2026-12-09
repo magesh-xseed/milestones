@@ -2303,7 +2303,7 @@
         }
 
         #v-schools :focus-visible:not(:where(.xseed-field input)),
-        #v-talent :focus-visible {
+        #v-talent :focus-visible:not(:where(.talent-form .xseed-field :is(input, select, textarea))) {
             outline: 2px solid var(--xseed-crimson);
             outline-offset: 4px;
         }
