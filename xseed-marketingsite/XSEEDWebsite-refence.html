@@ -230,22 +230,6 @@
             overflow: hidden
         }
 
-        .brand-cards .car {
-            min-width: 0;
-        }
-
-        .brand-cards .img {
-            height: auto;
-            aspect-ratio: 3 / 4;
-        }
-
-        .brand-cards .img img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
         .car small {
             display: block;
             margin-top: 22px;
@@ -729,7 +713,6 @@
                 <div><b>61,000+</b><span>children tested in the 2022 XSEED results report</span></div>
                 <div><b>+21%</b><span>stronger than non-XSEED peers on the same test</span></div>
             </div>
-
             <section id="method">
                 <div class="two">
                     <h2>The thinking behind every programme.</h2>
@@ -753,7 +736,6 @@
                     </div>
                 </div>
             </section>
-
             <section>
                 <div class="two" style="align-items:flex-end">
                     <h2>One lesson, in four steps.</h2>
@@ -791,61 +773,90 @@
                     </div>
                 </div>
             </section>
-
             <section style="background:#F8F2E8">
                 <div class="two" style="align-items:flex-end">
                     <h2>Four ways<br>into XSEED.</h2>
                     <p class="big" style="max-width:430px">One method, four doors. Each brand has its own character and
                         its own home online.</p>
                 </div>
-                <div class="fam brand-cards" style="gap:22px">
+                <div class="fam" style="gap:22px">
                     <div class="car">
-                        <div class="img">
-                            <span class="ins">THE METHOD</span>
-                            <img src="assets/xseed-method-easel.webp"
-                                alt="The XSEED Method on an easel, showing Aim, Action, Analysis, Application and Assessment."
-                                loading="lazy" decoding="async">
-                        </div>
-                        <small>FOR PARENTS, TEACHERS AND LEADERS</small>
+                        <div class="img" style="background:#F1E3B8"><span class="ins">THE METHOD</span><svg width="100%"
+                                height="100%" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
+                                <circle cx="150" cy="200" r="90" fill="#C9D3B2" opacity=".9" />
+                                <circle cx="240" cy="200" r="90" fill="#E8B9AA" opacity=".9" />
+                                <circle cx="195" cy="130" r="90" fill="#F2D78C" opacity=".9" />
+                                <path d="M195 250V190" stroke="#A8563C" stroke-width="5" stroke-linecap="round" />
+                                <path d="M195 210c0-26-20-34-44-30 0 24 20 34 44 30Z" fill="#7C8F62" />
+                                <path d="M195 200c0-24 20-32 42-28 0 24-20 32-42 28Z" fill="#A8563C" />
+                            </svg></div><small>FOR PARENTS, TEACHERS AND LEADERS</small>
                         <h3 style="font-size:36px">XSEED Method</h3>
                         <p>Courses that teach the Method.</p><span class="go">Learn the Method →</span>
                     </div>
                     <div class="car">
-                        <div class="img">
-                            <span class="ins">POWERED BY XSEED</span>
-                            <img src="assets/superteacher-learning-set.webp"
-                                alt="XSEED Solution 5 kit and science book beside the Super Teacher apps for teachers and parents."
-                                loading="lazy" decoding="async">
-                        </div>
-                        <small>FOR SCHOOLS</small>
+                        <div class="img" style="background:#E6B94F"><span class="ins">POWERED BY XSEED</span><svg
+                                width="100%" height="100%" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
+                                <circle cx="300" cy="90" r="64" fill="#F6D98A" />
+                                <rect x="70" y="262" width="260" height="46" rx="6" fill="#2A2622" />
+                                <rect x="90" y="214" width="230" height="46" rx="6" fill="#A8563C" />
+                                <rect x="60" y="166" width="240" height="46" rx="6" fill="#3E5A80" />
+                                <rect x="80" y="118" width="220" height="46" rx="6" fill="#7C8F62" />
+                                <rect x="100" y="272" width="180" height="5" fill="#E6B94F" />
+                                <rect x="300" y="150" width="18" height="170" rx="4" fill="#FFFDF9"
+                                    transform="rotate(14 300 150)" />
+                            </svg></div><small>FOR SCHOOLS</small>
                         <h3 style="font-size:36px">SuperTeacher</h3>
                         <p>Better teaching in every classroom.</p><span class="go">Visit SuperTeacher →</span>
                     </div>
                     <div class="car">
-                        <div class="img">
-                            <span class="ins">POWERED BY XSEED</span>
-                            <img src="assets/masteredge-science-kit.webp"
-                                alt="MasterEdge Grade 4 Science mastery book and the Light and Shadows lesson on a laptop."
-                                loading="lazy" decoding="async">
-                        </div>
-                        <small>FOR PREMIUM SCHOOLS</small>
+                        <div class="img" style="background:#2E3F6E"><span class="ins">POWERED BY XSEED</span><svg
+                                width="100%" height="100%" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
+                                <path d="M400 40L220 380H400Z" fill="#40548C" />
+                                <rect x="60" y="290" width="90" height="60" fill="#C9A24B" />
+                                <rect x="150" y="230" width="90" height="120" fill="#B88F3A" />
+                                <rect x="240" y="170" width="90" height="180" fill="#9E7A2E" />
+                                <polygon
+                                    points="285,90 297,126 335,126 304,148 316,184 285,162 254,184 266,148 235,126 273,126"
+                                    fill="#F6D98A" />
+                            </svg></div><small>FOR PREMIUM SCHOOLS</small>
                         <h3 style="font-size:36px">MasterEdge</h3>
                         <p>A mastery-based programme for leading schools.</p><span class="go">Visit MasterEdge →</span>
                     </div>
                     <div class="car">
-                        <div class="img">
-                            <span class="ins">POWERED BY XSEED</span>
-                            <img src="assets/confiidence-books.webp"
-                                alt="Confiidence course books and open workbooks displayed on a table."
-                                loading="lazy" decoding="async">
-                        </div>
-                        <small>FOR PARENTS</small>
+                        <div class="img" style="background:#E8C9C0"><span class="ins">POWERED BY XSEED</span><svg
+                                width="100%" height="100%" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
+                                <circle cx="300" cy="80" r="56" fill="#F7E3DC" />
+                                <rect y="300" width="400" height="80" fill="#D9A99C" />
+                                <g transform="translate(150 300) scale(2.1)">
+                                    <rect x="-28" y="-40" width="56" height="70" rx="22" fill="#7C8F62" />
+                                    <rect x="-6" y="-48" width="12" height="14" fill="#C99A72" />
+                                    <circle cy="-64" r="23" fill="#C99A72" />
+                                    <path
+                                        d="M-26 -60C-34 -100 34 -100 26 -60L26 -34 20 -34C22 -80 -22 -80 -20 -34L-26 -34Z"
+                                        fill="#2A2622" />
+                                    <circle cx="-8" cy="-62" r="2.4" fill="#2A2622" />
+                                    <circle cx="8" cy="-62" r="2.4" fill="#2A2622" />
+                                    <path d="M-6 -52Q0 -47 6 -52" stroke="#2A2622" stroke-width="2" fill="none"
+                                        stroke-linecap="round" />
+                                </g>
+                                <g transform="translate(262 314) scale(1.6)">
+                                    <rect x="-28" y="-40" width="56" height="70" rx="22" fill="#E6B94F" />
+                                    <rect x="-6" y="-48" width="12" height="14" fill="#E1B48C" />
+                                    <circle cy="-64" r="23" fill="#E1B48C" />
+                                    <path d="M-24 -70C-22 -98 22 -98 24 -70C14 -82 -14 -82 -24 -70Z" fill="#4A3426" />
+                                    <circle cx="-8" cy="-62" r="2.4" fill="#2A2622" />
+                                    <circle cx="8" cy="-62" r="2.4" fill="#2A2622" />
+                                    <path d="M-6 -52Q0 -47 6 -52" stroke="#2A2622" stroke-width="2" fill="none"
+                                        stroke-linecap="round" />
+                                </g>
+                                <rect x="150" y="262" width="110" height="58" rx="4" fill="#FFFDF9" />
+                                <line x1="205" y1="262" x2="205" y2="320" stroke="#CFC6B8" stroke-width="3" />
+                            </svg></div><small>FOR PARENTS</small>
                         <h3 style="font-size:36px">Confiidence School</h3>
                         <p>An online school with a human mentor.</p><span class="go">Visit Confiidence School →</span>
                     </div>
                 </div>
             </section>
-            
             <section style="background:#F8F2E8">
                 <h2>What parents notice at home.</h2>
                 <div class="c3">
@@ -863,7 +874,6 @@
                     </div>
                 </div>
             </section>
-
             <div class="trust"
                 style="justify-content:center;gap:90px;padding:46px 96px;border-top:0;align-items:center"><span
                     class="eb" style="color:#8A8176">STUDIED AT</span><b style="font-size:30px">Harvard Business
