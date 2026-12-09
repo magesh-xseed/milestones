@@ -151,7 +151,19 @@
         .filter(story => story && hasQuote(story) && hasPhoto(story) && linkFor(story));
     populateFeature(document.querySelector('#stories-featured'), examples?.featured ||
         featured.find(story => story.type === 'parent') || featured[0]);
-    populateFeature(document.querySelector('#home-featured-story'), featured[0]);
+    const homeFeature = document.querySelector('#home-featured-story');
+    const homeParentStory = featured.find(story => story.type === 'parent');
+    const previewParentStory = examples?.featured;
+    const homeStory = homeParentStory || previewParentStory;
+    if (homeStory) {
+        populateFeature(homeFeature, {
+            ...homeStory,
+            quote: homeStory.quote.replace(/^“|”$/g, ''),
+        });
+        if (!homeParentStory) {
+            homeFeature.querySelector('[data-story-person]').append(' · Illustrative quote');
+        }
+    }
     populateFeature(document.querySelector('#schools-featured-story'),
         featured.find(story => story.type === 'school'));
 
