@@ -1,0 +1,206 @@
+#v-contact .hero {
+    padding-block: clamp(28px, 4.2vw, 60px) 32px;
+}
+
+:is(#v-contact, #v-contact-confirmation) .hero h1 {
+    font-size: clamp(42px, 6.65vw, 96px);
+    text-wrap: balance;
+}
+
+:is(#v-contact, #v-contact-confirmation) .hero :is(.eb, h1 em) {
+    color: var(--xseed-crimson);
+}
+
+:is(#v-contact, #v-contact-confirmation) .hero .eb {
+    font-weight: 800;
+}
+
+:is(#v-contact, #v-contact-confirmation) .hero .lede {
+    font-size: clamp(17px, 1.6vw, 23px);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 7vw, 110px);
+    padding-top: 16px;
+    padding-bottom: clamp(32px, calc(6vw - 20px), 76px);
+}
+
+.contact-options {
+    display: grid;
+    gap: 16px;
+}
+
+.contact-options .box {
+    padding: clamp(18px, 2.1vw, 30px);
+    background: #fff;
+}
+
+.contact-options h2 {
+    margin: 0 0 12px;
+    color: #2a2622;
+    font-size: 28px;
+    letter-spacing: 0;
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+}
+
+.contact-whatsapp,
+.contact-detail:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(5px, 1vw, 10px);
+    min-height: 44px;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.contact-whatsapp {
+    align-items: flex-start;
+    min-width: 0;
+    padding: 0 clamp(7px, 1.5vw, 18px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #2a2622;
+    font-weight: 600;
+}
+
+.contact-whatsapp:first-child {
+    padding-inline-start: 0;
+}
+
+.contact-whatsapp + .contact-whatsapp {
+    border-inline-start: 1px solid #d9cfbe;
+}
+
+.contact-whatsapp:disabled {
+    cursor: default;
+}
+
+.contact-whatsapp-number:not([hidden]) {
+    display: block;
+    margin-top: 3px;
+    color: var(--xseed-crimson);
+    font-size: 14px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.contact-detail:not([hidden]) {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--xseed-crimson);
+    overflow-wrap: anywhere;
+}
+
+.contact-detail svg,
+.contact-whatsapp .contact-whatsapp-icon {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    color: var(--xseed-crimson);
+}
+
+.contact-detail svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.contact-whatsapp .contact-whatsapp-icon {
+    margin-top: 3px;
+    fill: currentColor;
+}
+
+.contact-whatsapp:not(:disabled):hover .contact-whatsapp-number,
+.contact-detail:hover,
+.contact-consent a {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.contact-consent a {
+    color: var(--xseed-crimson);
+    overflow-wrap: anywhere;
+}
+
+.contact-layout .hello,
+#v-contact-confirmation .hello {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    justify-self: start;
+    min-height: 48px;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.contact-layout .hello:disabled {
+    background: #e9dfd3;
+    color: #52453a;
+    cursor: default;
+}
+
+.contact-send {
+    width: 140px;
+    height: 48px;
+}
+
+.contact-send svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#v-contact :focus-visible:not(:where(.xseed-field :is(input, select, textarea))),
+#v-contact-confirmation a:focus-visible {
+    outline: 2px solid var(--xseed-crimson);
+    outline-offset: 3px;
+}
+
+.contact-status {
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+.contact-status:empty {
+    margin: 0;
+}
+
+#contact-form-status {
+    color: var(--xseed-crimson);
+}
+
+#v-contact-confirmation .hero {
+    padding-bottom: clamp(70px, 10vw, 140px);
+}
+
+#v-contact-confirmation .hello {
+    margin-top: 24px;
+}
+
+@media (max-width: 767px) {
+    .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(#v-contact, #v-contact-confirmation) .hero h1 {
+        font-size: clamp(42px, 10vw, 64px);
+    }
+}
