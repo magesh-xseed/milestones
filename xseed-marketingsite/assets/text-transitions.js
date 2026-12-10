@@ -108,7 +108,7 @@
 
         stopObservers();
         activeView = view;
-        if (!view || motion.matches) return;
+        if (!view || view.hasAttribute('data-static-text') || motion.matches) return;
 
         const hero = view.querySelector('.hero');
         const heroCompanion = hero?.getBoundingClientRect().bottom > 0
