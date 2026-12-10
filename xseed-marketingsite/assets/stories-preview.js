@@ -71,7 +71,7 @@ window.xseedStoriesPreview = {
             type: 'news',
             title: 'Celebrating our students’ achievements',
             date: '2025-02-10',
-            thumbnail: 'assets/lesson-child-explains.webp',
+            thumbnail: 'assets/lesson-child-explains.webp?v=2',
             article: {
                 category: 'Student achievements',
                 summary: 'An example of recognising the work children do to build understanding.',
