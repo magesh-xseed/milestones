@@ -6718,7 +6718,7 @@ void main() {
 				}
 				else { const oi = ORDER.indexOf(st.page), t = ORDER[oi + dir]; if (oi < 0 || t === undefined) return null; if (dir > 0) { front = st.page; under = t } else { front = t; under = st.page; full = true } target = t }
 				const S = book.querySelector('.slot.' + side); if (!S || !front) return null;
-				busy = true; book.classList.add('turning'); S.innerHTML = '';
+				busy = true; book.classList.add('turning'); S.innerHTML = ''; book.querySelectorAll('.slot').forEach(x => x.style.zIndex = ''); S.style.zIndex = 3;
 				const w = pw, h = ph, cy = corner === 't' ? 0 : h, C = [w, cy], FULL = [-w, cy];
 				S.append(node(under));
 				const sh = el('div', 'cclip'), shs = el('div', 'cstrip cu'); sh.append(shs); S.append(sh);
