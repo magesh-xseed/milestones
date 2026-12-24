@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XSEED Education · Foundation for Life</title>
+  <meta name="description" content="One method that helps children think, speak up and learn with confidence.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="XSEED Education · Foundation for Life">
+  <meta property="og:description" content="One method that helps children think, speak up and learn with confidence.">
+  <meta property="og:site_name" content="XSEED Education">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="XSEED Education · Foundation for Life">
+  <meta name="twitter:description" content="One method that helps children think, speak up and learn with confidence.">
+  <!-- Share image: needs a full public URL, so add it once the domain is known:
+     <meta property="og:image" content="https://DOMAIN/xseed-method-logo.png">
+     <meta property="og:image:alt" content="XSEED Method of Learning, Foundation for Life">
+     <meta name="twitter:image" content="https://DOMAIN/xseed-method-logo.png">
+     <meta name="twitter:image:alt" content="XSEED Method of Learning, Foundation for Life"> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+  <style>
+    /* fonts: Lato and Newsreader come from Google Fonts (link above); these size-matched stand-ins show while they load */
+    @font-face {
+      font-family: Lato Fallback;
+      src: local(Arial);
+      ascent-override: 101.03%;
+      descent-override: 21.8%;
+      line-gap-override: 0.0%;
+      size-adjust: 97.69%
+    }
+
+    @font-face {
+      font-family: Newsreader Fallback;
+      src: local(Times New Roman);
+      ascent-override: 69.68%;
+      descent-override: 25.12%;
+      line-gap-override: 0.0%;
+      size-adjust: 105.48%
+    }
+
+    :root {
+      --sans: "Lato", "Lato Fallback";
+      --serif: "Newsreader", "Newsreader Fallback";
+    }
+
+    /* Direction: quiet and editorial (Anthropic / Y Combinator).
+   One content width, one left edge, one heading size. Colour lives only in the logos. */
+    :root {
+      /* XSEED's own warm paper tones, with XSEED red (from the logo) as the one accent */
+      --bg: #fcf9f3;
+      --soft: #f4eee4;
+      /* unused since 15 Dec: one background colour for every section */
+      --card: #f8f3eb;
+      --ink: #1b1918;
+      --ink-2: #403c38;
+      --ink-3: #6f675f;
+      /* small labels: darkened to pass the 4.5:1 contrast guideline on cream */
+      --line: #e4dccd;
+      --accent: #c0122c;
+      --accent-dark: #a00f25;
+      --gutter: clamp(20px, 5vw, 64px);
+      /* width and spacing grow with the screen: wider content on big monitors, less empty space between sections */
+      --max: clamp(1180px, 72vw, 1440px);
+      --section: clamp(72px, 7.5vw, 120px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans), system-ui, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    ::selection {
+      background: #e8e2d2;
+    }
+
+    /* one container for everything */
+    .wrap {
+      width: 100%;
+      max-width: calc(var(--max) + 2 * var(--gutter));
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .center .body {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .narrow {
+      max-width: calc(620px + 2 * var(--gutter));
+    }
+
+    /* type scale */
+    /* serif voice for headings, step names, programme lines and numbers (as in Ashish's prototype); Lato for reading */
+    h1,
+    h2,
+    h3,
+    .numbers b,
+    .card-line,
+    .sent-title {
+      font-family: var(--serif), Georgia, serif;
+      font-weight: 400;
+    }
+
+    .card-word {
+      font-family: var(--sans), system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    h2 {
+      font-size: clamp(36px, calc(2.6vw + 22px), 70px);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .lede,
+    .body {
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-size: clamp(24px, calc(.9vw + 12px), 30px);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .body {
+      font-size: clamp(17px, calc(.6vw + 10px), 21px);
+      color: var(--ink-2);
+      max-width: 30em;
+      margin-top: 20px;
+    }
+
+    .section {
+      padding: var(--section) 0;
+    }
+
+    /* the first screen already leaves space below the headline, so the next section needs less on top */
+    .first+.section {
+      padding-top: clamp(24px, 4vw, 64px);
+    }
+
+    /* nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      /* at the top of the page the bar is invisible and blends into the cream */
+      background: transparent;
+      transition: background .3s, box-shadow .3s, -webkit-backdrop-filter .3s, backdrop-filter .3s;
+    }
+
+    /* once scrolled: the same cream as the page (no tint, no shadow), just enough blur that text passing
+   underneath doesn't clash with the logo. Only the logo shrinking shows the change. */
+    html[data-scrolled] .nav {
+      background: rgba(252, 249, 243, .9);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      --logo: 168px;
+    }
+
+    .nav .logo {
+      width: var(--logo);
+      height: auto;
+      transition: width .3s ease;
+    }
+
+    /* on scroll: the logo shrinks (the frosted glass alone separates the bar from the page) */
+    html[data-scrolled] .nav {
+      --logo: 88px;
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .nav-left {
+      display: flex;
+      gap: 28px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .nav-left a {
+      transition: color .2s;
+    }
+
+    .nav-left a:hover {
+      color: var(--accent);
+    }
+
+    .brand {
+      display: flex;
+    }
+
+    .logo {
+      display: block;
+    }
+
+    /* logo file has a transparent background, so it sits cleanly on the glass bar */
+    /* "Say hello" lines up with the middle of the speech bubble (the word XSEED), not the middle of the
+   whole logo image, which includes the tagline below it; so it no longer looks like it floats low */
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      transform: translateY(calc(var(--logo) * -0.112));
+      transition: transform .3s ease;
+    }
+
+    /* "Say hello": quiet black pill; red stays for small accents */
+    .pill {
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: 99px;
+      padding: 8px 19px;
+      font-size: 14px;
+      transition: background .2s, color .2s;
+    }
+
+    .pill:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* hero: the headline on plain cream. With a photo (banner.src) it becomes an edge-to-edge image
+   with the headline floating on it */
+    /* first screen: fills the window under the bar; the page then scrolls normally (no pinning, no sheet) */
+    .first {
+      min-height: calc(100svh - 144px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-wrap {
+      padding: 0;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 var(--gutter) clamp(40px, 8vh, 96px);
+      /* a little lift: optical centre sits slightly above the middle */
+    }
+
+    .hero.has-photo {
+      min-height: clamp(520px, calc(100vh - 170px), 820px);
+      padding: 96px var(--gutter);
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: max(var(--gutter), calc((100% - var(--max)) / 2));
+      bottom: 22px;
+      z-index: 1;
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--ink-3);
+      border: 1px solid #d6d1c3;
+      border-radius: 99px;
+      padding: 5px 12px;
+      background: var(--bg);
+    }
+
+    /* with a real photo: a soft tint, white text */
+    .hero-photo {
+      object-fit: cover;
+    }
+
+    .hero.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 55% at center, rgba(20, 20, 19, .6), rgba(20, 20, 19, .3)), linear-gradient(rgba(20, 20, 19, .1), rgba(20, 20, 19, .35));
+    }
+
+    .hero.has-photo h1,
+    .hero.has-photo h1 em,
+    .hero.has-photo .lede {
+      color: #fff;
+    }
+
+    .hero.has-photo .lede {
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .hero.has-photo .hero-text {
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .45);
+    }
+
+    .hero.has-photo .hero-tag {
+      color: #fff;
+      background: rgba(20, 20, 19, .55);
+      border-color: transparent;
+    }
+
+    /* hero headline: the one serif on the site, book-like; "life." in XSEED red italic */
+    h1 {
+      font-family: var(--serif), Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(56px, 8.6vw, 124px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .lede {
+      margin: 28px auto 0;
+      max-width: 560px;
+      font-family: var(--sans), sans-serif;
+      font-weight: 400;
+      font-size: clamp(18px, 1.5vw, 21px);
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    /* two quiet text links under the lede */
+    .hero-links {
+      margin-top: 30px;
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 15px;
+    }
+
+    .hero-links a {
+      color: var(--ink);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--ink);
+      transition: color .2s, border-color .2s;
+    }
+
+    .hero-links a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* numbers */
+    /* proof sits between the programmes and the testimonials; their section padding supplies the space */
+    .proof {
+      --sbg: var(--bg);
+    }
+
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 32px;
+      margin-top: 12px;
+    }
+
+    .numbers b {
+      display: block;
+      white-space: nowrap;
+      font-size: clamp(36px, 3.6vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .numbers sup {
+      font-family: var(--sans), sans-serif;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-left: 3px;
+      letter-spacing: 0;
+    }
+
+    .numbers span {
+      display: block;
+      margin-top: 10px;
+      font-size: clamp(15px, calc(.4vw + 9.5px), 17.5px);
+      color: var(--ink-2);
+      max-width: 15em;
+    }
+
+    .numbers .num-plus {
+      font-family: var(--sans), system-ui, sans-serif;
+      font-style: normal;
+      font-weight: 300;
+      line-height: 0;
+    }
+
+    /* line-height 0: the Lato "+" must not make its line taller than 250,000 */
+    .numbers .num-src {
+      display: block;
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: .02em;
+      color: var(--ink-3);
+    }
+
+    .notes {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--ink-3);
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    /* heading + paragraph pair (programmes) */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: end;
+    }
+
+    .split .body {
+      margin-top: 0;
+      justify-self: end;
+    }
+
+    /* belief + method: label, heading and method line left-aligned; the founder line centred (15 Dec) */
+    /* belief + method, one section: his belief line as the heading, his method line as the intro */
+    .belief {
+      max-width: 15em;
+    }
+
+    .intro {
+      max-width: 36em;
+      margin-top: 24px;
+    }
+
+    /* founder credential (Ashish's doc, "Must show"): one quiet line under the method text, same left edge.
+   Small-caps label, then the two schools in the headline serif, separated by a thin rule. No box. */
+    .credential {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      column-gap: 20px;
+      row-gap: 6px;
+    }
+
+    .credential-by {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .credential-places {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      font-family: var(--serif), Georgia, serif;
+      font-size: clamp(19px, calc(.6vw + 10px), 22px);
+      color: var(--ink);
+    }
+
+    .credential-places span+span::before {
+      content: "";
+      display: inline-block;
+      width: 1px;
+      height: .85em;
+      background: var(--line);
+      margin: 0 16px;
+      vertical-align: -0.08em;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 96px);
+      align-items: center;
+      margin-top: 48px;
+      text-align: left;
+    }
+
+    .circle {
+      width: min(560px, 100%);
+      justify-self: center;
+    }
+
+    /* the video has a white background: multiply lets it sit on the cream section */
+    .circle-video {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .steps {
+      list-style: none;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      padding: 13px 0;
+      border-top: 1px solid #d6d1c2;
+    }
+
+    .steps li:last-child {
+      border-bottom: 1px solid #d6d1c2;
+    }
+
+    .steps .n {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: .08em;
+      padding-top: 6px;
+    }
+
+    .steps h3 {
+      font-size: clamp(23px, calc(.6vw + 15px), 28px);
+    }
+
+    .steps p {
+      margin-top: 4px;
+      font-size: clamp(15.5px, calc(.35vw + 12px), 18px);
+      line-height: 1.5;
+      color: var(--ink-2);
+      max-width: 32em;
+    }
+
+    /* while the circle plays, the number of the matching step gets a soft red circle; the text stays as is */
+    .steps .n {
+      width: 28px;
+      height: 28px;
+      margin-top: -1px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 0;
+      letter-spacing: .02em;
+      transition: background-color .5s ease;
+    }
+
+    .is-playing .steps li.on .n {
+      background: rgba(192, 18, 44, .045);
+    }
+
+    /* hover on a step: a red bar on the left and a gentle zoom (colours stay the same) */
+    .steps li {
+      position: relative;
+      transform-origin: left center;
+      transition: transform .35s ease;
+    }
+
+    .steps li::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 14px;
+      bottom: 14px;
+      width: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform .35s ease;
+    }
+
+    @media (hover: hover) {
+      .steps li:hover {
+        transform: scale(1.02);
+      }
+
+      .steps li:hover::before {
+        transform: scaleY(1);
+      }
+    }
+
+    /* programmes: three equal cards */
+    /* programmes: an editorial list, one row per programme (logo · who it is for · what it is), no cards */
+    .cards {
+      display: grid;
+      margin-top: clamp(40px, 4vw, 64px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 24px;
+      /* logo column = widest logo, so the text starts closer */
+      align-items: center;
+      /* logo centred against the text beside it */
+      column-gap: clamp(32px, 4vw, 72px);
+      padding: clamp(24px, 2.4vw, 36px) 0;
+      border-top: 1px solid var(--line);
+      color: inherit;
+    }
+
+    .card-mark {
+      height: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    .card-mark img {
+      width: 100%;
+      max-width: 190px;
+      height: 48px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .card-word {
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .card-text {
+      max-width: 40em;
+      overflow: hidden;
+    }
+
+    /* clips the leading dot of each facts line (see .card-facts) */
+    .card-for {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+
+    .card-line {
+      margin-top: 8px;
+      font-size: clamp(20px, calc(.7vw + 12px), 26px);
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .card-about {
+      margin-top: 10px;
+      font-size: clamp(15px, calc(.3vw + 11px), 17px);
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    /* three quick facts, set as a quiet dotted line */
+    /* every item starts with a dot; the list is pulled left by one dot's width and clipped, so a dot never begins a line */
+    .card-facts {
+      list-style: none;
+      margin-top: 14px;
+      margin-left: -24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+
+    .card-facts li::before {
+      content: "·";
+      display: inline-block;
+      width: 24px;
+      text-align: center;
+      color: var(--ink-3);
+    }
+
+    .card-go {
+      justify-self: end;
+      font-size: 22px;
+      color: var(--ink-3);
+      transition: transform .25s ease, color .25s;
+    }
+
+    a.card:hover .card-go {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    /* section label inside a small speech bubble (echoes the bubble in the XSEED logo).
+   No fill: the tail is a small rotated square painted in the section's own background colour,
+   which hides the bubble's outline where the two meet. */
+    .section {
+      --sbg: var(--bg);
+    }
+
+    .eyebrow {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+      font-family: var(--sans), system-ui, sans-serif;
+      font-weight: 400;
+      font-size: clamp(11px, calc(.15vw + 8.5px), 12.5px);
+      line-height: 1;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 5px 11px 4px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: transparent;
+    }
+
+    .eyebrow::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      bottom: -4px;
+      width: 7px;
+      height: 7px;
+      background: var(--sbg);
+      border-right: 1px solid var(--accent);
+      border-bottom: 1px solid var(--accent);
+      transform: rotate(45deg);
+    }
+
+    /* say hello: heading left, form card right */
+    .hello-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: clamp(40px, 6vw, 112px);
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: clamp(28px, 3vw, 44px);
+    }
+
+    /* form */
+    .form {
+      display: grid;
+      gap: 24px;
+      text-align: left;
+    }
+
+    .roles {
+      border: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .roles legend {
+      float: left;
+      font-size: 14px;
+      color: var(--ink-3);
+      margin-right: 8px;
+    }
+
+    .chip {
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid #cdc7b7;
+      background: transparent;
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 7px 18px;
+      transition: background .2s, color .2s;
+    }
+
+    .chip:hover {
+      border-color: var(--ink);
+    }
+
+    .chip.on {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .grid2 .full {
+      grid-column: 1 / -1;
+    }
+
+    /* school name: its own row above the shared fields */
+    .form label {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .form input,
+    .form textarea {
+      font: inherit;
+      font-size: 17px;
+      color: var(--ink);
+      border: 0;
+      border-bottom: 1px solid #c9c3b3;
+      border-radius: 0;
+      padding: 8px 0;
+      background: transparent;
+      resize: vertical;
+    }
+
+    .form input:focus,
+    .form textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    .chip:focus-visible,
+    .send:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .opt {
+      color: var(--ink-3);
+    }
+
+    .form .consent {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: var(--ink-2);
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .consent input {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      margin: 1px 0 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .hp {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .send {
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      justify-self: start;
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 99px;
+      padding: 12px 32px;
+      transition: background .2s;
+    }
+
+    .send:hover:not(:disabled) {
+      background: #3a3633;
+    }
+
+    .send:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    .err {
+      color: #9b2c2c;
+      font-size: 14px;
+    }
+
+    .sent {
+      padding: 8px 0;
+    }
+
+    .sent-title {
+      font-size: 40px;
+      margin-bottom: 6px;
+    }
+
+    /* footer */
+    .foot {
+      margin-top: clamp(24px, 3vw, 48px);
+    }
+
+    .foot-top {
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px;
+      padding: clamp(40px, 4vw, 64px) 0;
+    }
+
+    .foot-brand {
+      display: block;
+      line-height: 0;
+    }
+
+    .foot-cols {
+      display: flex;
+      gap: clamp(56px, 7vw, 120px);
+    }
+
+    .foot-head {
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 14px;
+    }
+
+    .foot-cols ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .foot-cols a {
+      font-size: 15px;
+      color: var(--ink-2);
+      transition: color .2s;
+    }
+
+    .foot-cols a:hover {
+      color: var(--accent);
+    }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 760px) {
+      .foot-top {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .foot-cols {
+        gap: 56px;
+      }
+    }
+
+    /* responsive */
+    @media (max-width: 1000px) {
+      .numbers {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 40px;
+      }
+
+      .hello-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+      }
+    }
+
+    /* testimonials: three quote cards, same card colour as the programmes */
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+
+    .quote {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      margin: 0;
+    }
+
+    .quote blockquote {
+      margin: 0;
+      font-size: clamp(16px, calc(.35vw + 11px), 18.5px);
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+
+    .quote figcaption b {
+      display: block;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .quote figcaption span {
+      display: block;
+      margin-top: 2px;
+      font-size: 13.5px;
+      color: var(--ink-3);
+    }
+
+    .quotes-note {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: .04em;
+      color: var(--ink-3);
+    }
+
+    @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 90px;
+      }
+
+      .nav-inner {
+        grid-template-columns: auto 1fr;
+      }
+
+      .nav-left {
+        display: none;
+      }
+
+      .nav {
+        --logo: 124px;
+      }
+
+      .hero.has-photo {
+        min-height: 560px;
+      }
+
+      .hero-tag {
+        right: var(--gutter);
+        text-align: center;
+      }
+
+      html[data-scrolled] .nav {
+        --logo: 72px;
+      }
+
+      .numbers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 40px;
+      }
+
+      .numbers>div:first-child {
+        grid-column: 1 / -1;
+      }
+
+      /* 250,000 leads on its own row, then a tidy 2×2: no lone number at the end */
+      .split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .split {
+        gap: 20px;
+      }
+
+      .split .body {
+        justify-self: start;
+      }
+
+      .method-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .card {
+        grid-template-columns: minmax(0, 1fr) 24px;
+        row-gap: 14px;
+      }
+
+      .card-mark,
+      .card-text {
+        grid-column: 1;
+      }
+
+      .card-facts {
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .card-facts {
+        margin-left: 0;
+      }
+
+      .card-facts li::before {
+        content: none;
+      }
+
+      .card-go {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .quotes {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .quote {
+        padding: 24px 22px;
+        gap: 20px;
+      }
+
+      .card-mark {
+        height: 44px;
+      }
+
+      .card-mark img {
+        height: 38px;
+        max-width: 160px;
+      }
+
+      .method-grid {
+        gap: 24px;
+      }
+
+      .circle {
+        width: min(360px, 100%);
+      }
+
+      .first {
+        min-height: 68svh;
+      }
+
+      /* phones: shorter first screen so "Our belief" peeks in and the page does not look finished */
+      .credential {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .credential-places {
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+
+      .credential-places span+span::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .grid2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ── brand colour on the programme tiles (15 Dec) ── testimonials stay plain cream.
+   To remove: delete this block and the data-brand attributes. */
+    :root {
+      /* programme tiles: soft tints of each brand's own site colour */
+      --tint-superteacher: #f5d9d5;
+      /* red #ca2128 */
+      --tint-masteredge: #ebdde6;
+      /* crimson-berry #a51034, leaned to mauve so it does not match SuperTeacher */
+      --tint-confiidence: #fdecb9;
+      /* yellow #ffc60c */
+    }
+
+    .card {
+      grid-template-columns: 220px minmax(0, 1fr) 24px;
+    }
+
+    .card-mark {
+      height: 120px;
+      border-radius: 10px;
+      justify-content: center;
+      padding: 0 24px;
+      transition: transform .35s ease;
+    }
+
+    .card-mark img {
+      object-position: center;
+      max-width: 160px;
+    }
+
+    .card-mark[data-brand="superteacher"] {
+      background: var(--tint-superteacher);
+    }
+
+    .card-mark[data-brand="masteredge"] {
+      background: var(--tint-masteredge);
+    }
+
+    .card-mark[data-brand="confiidence"] {
+      background: var(--tint-confiidence);
+    }
+
+    @media (hover: hover) {
+      .card:hover .card-mark {
+        transform: scale(1.02);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .card {
+        grid-template-columns: minmax(0, 1fr) 24px;
+      }
+
+      .card-mark {
+        height: 96px;
+        justify-content: flex-start;
+        padding: 0 20px;
+      }
+
+      .card-mark img {
+        object-position: left center;
+      }
+    }
+  </style>
+  <link rel="icon" href="assets/prototype/icon.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="assets/prototype/apple-icon.png" sizes="180x180" type="image/png">
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner"><span class="nav-left" aria-hidden="true"></span><a href="#top" class="brand"
+        aria-label="XSEED home">
+        <img alt="XSEED Method of Learning, Foundation for Life" width="168" height="124" decoding="async" class="logo"
+          src="assets/prototype/xseed-method-logo-clear.png"></a>
+      <div class="nav-right"><a href="#hello" class="pill">Say hello</a></div>
+    </div>
+  </header>
+  <main id="top">
+    <div class="first">
+      <section class="hero-wrap">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Foundation<br>for <em>life.</em></h1>
+            <p class="lede">One method that helps children think, speak up and learn with confidence.</p>
+            <p class="hero-links"><a href="#method">See how it works</a><a href="#family">Meet our programmes</a></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section id="method" class="section">
+      <div class="wrap">
+        <p class="eyebrow">Our belief</p>
+        <h2 class="belief">What we want for your child: confidence, not just marks.</h2>
+        <p class="body intro">The XSEED Method: experience, reflection, dialogue, the scientific process, rigorous
+          practice, skills-based assessment. It gets excellent teaching from ordinary teachers.</p>
+        <div class="credential">
+          <p class="credential-by">Ashish Rajpal, founder · Studied at</p>
+          <p class="credential-places"><span>Harvard Business School</span><span>MIT Legatum Center</span></p>
+        </div>
+        <div class="method-grid">
+          <div class="circle">
+            <video class="circle-video" width="500" height="500" muted loop playsinline preload="metadata"
+              poster="assets/prototype/five-step-end.png"
+              aria-label="The XSEED five-step cycle: Aim, Action, Analysis, Application, Assessment">
+              <source src="assets/prototype/five-step.webm" type="video/webm">
+              <source src="assets/prototype/five-step.mp4" type="video/mp4">
+            </video>
+          </div>
+          <ol class="steps">
+            <li><span class="n">01</span>
+              <div>
+                <h3>Aim</h3>
+                <p>Every lesson begins with a clear learning intention. The child knows exactly what they are going to
+                  understand by the end, creating purpose before the first word is spoken.</p>
+              </div>
+            </li>
+            <li><span class="n">02</span>
+              <div>
+                <h3>Action</h3>
+                <p>Children engage with the concept through structured activity, not passive listening. They explore,
+                  experiment, and interact with the idea directly.</p>
+              </div>
+            </li>
+            <li><span class="n">03</span>
+              <div>
+                <h3>Analysis</h3>
+                <p>Children examine what they did, identify patterns, and begin building their own understanding. The
+                  teacher guides, but the thinking is the child&#x27;s.</p>
+              </div>
+            </li>
+            <li><span class="n">04</span>
+              <div>
+                <h3>Application</h3>
+                <p>Understanding is tested by applying it to new, unseen situations. This is mastery in action, not
+                  retrieval, but transfer.</p>
+              </div>
+            </li>
+            <li><span class="n">05</span>
+              <div>
+                <h3>Assessment</h3>
+                <p>Mastery is confirmed before the child moves on. No gaps. No assumptions. No child left behind a
+                  concept they did not truly understand.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section id="family" class="section">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Our programmes</p>
+            <h2>One method, inside everything we do.</h2>
+          </div>
+          <p class="body">Three programmes carry the XSEED Method into schools and homes.</p>
+        </div>
+        <div class="cards"><a class="card" href="https://web.xseedsuperteacher.com" target="_blank" rel="noopener"
+            data-track="brand-superteacher"
+            aria-label="SuperTeacher Next: Better teaching in every classroom. (opens web.xseedsuperteacher.com)">
+            <div class="card-mark" data-brand="superteacher">
+              <img alt="SuperTeacher Next" loading="lazy" width="200" height="60" decoding="async"
+                src="assets/prototype/superteacher-next.png">
+            </div>
+            <div class="card-text">
+              <p class="card-for">For schools</p>
+              <p class="card-line">Better teaching in every classroom.</p>
+              <p class="card-about">XSEED Method lesson plans, assessment, professional development resources and
+                multimedia content. Teachers can teach from a mobile phone or a computer. From home or the school
+                campus.</p>
+              <ul class="card-facts">
+                <li>Nursery to Grade 8</li>
+                <li>NEP Aligned</li>
+                <li>Lesson Plans</li>
+                <li>Learnometer Assessment</li>
+                <li>Teacher Training</li>
+              </ul>
+            </div><span class="card-go" aria-hidden="true">→</span>
+          </a><a class="card" href="https://master-edge.com" target="_blank" rel="noopener"
+            data-track="brand-masteredge"
+            aria-label="MasterEdge: A mastery-based programme for leading schools. (opens master-edge.com)">
+            <div class="card-mark" data-brand="masteredge">
+              <img alt="MasterEdge" loading="lazy" width="200" height="60" decoding="async"
+                src="assets/prototype/masteredge.png">
+            </div>
+            <div class="card-text">
+              <p class="card-for">For premium schools</p>
+              <p class="card-line">A mastery-based programme for leading schools.</p>
+              <p class="card-about">A premium, curriculum-aligned workbook that takes each concept to mastery, not
+                through repetition, but through structured progression that builds genuine comprehension.</p>
+              <ul class="card-facts">
+                <li>Nursery to Grade 8</li>
+                <li>NEP Aligned</li>
+                <li>Mastery Portfolio</li>
+                <li>Learnometer Assessment</li>
+                <li>Teacher Training</li>
+                <li>Daily Practice</li>
+                <li>Parent Lessons</li>
+              </ul>
+            </div><span class="card-go" aria-hidden="true">→</span>
+          </a><a class="card" href="https://confiidence.com" target="_blank" rel="noopener"
+            data-track="brand-confiidence"
+            aria-label="Confiidence School: An online school with a human mentor. (opens confiidence.com)">
+            <div class="card-mark" data-brand="confiidence">
+              <img alt="Confiidence School" loading="lazy" width="200" height="60" decoding="async"
+                src="assets/prototype/confiidence.webp">
+            </div>
+            <div class="card-text">
+              <p class="card-for">For parents</p>
+              <p class="card-line">An online school with a human mentor.</p>
+              <p class="card-about">It requires just 25 minutes a day. Screen-free. At home. We provide all the
+                resources and guidance.</p>
+              <ul class="card-facts">
+                <li>Primary 1 to 6</li>
+                <li>25 minutes a day, screen-free</li>
+                <li>Mentor Session</li>
+              </ul>
+            </div><span class="card-go" aria-hidden="true">→</span>
+          </a></div>
+      </div>
+    </section>
+    <section class="proof wrap" aria-label="XSEED in numbers">
+      <p class="eyebrow">In numbers</p>
+      <div class="numbers">
+        <div><b>250,000</b><span>children learning with XSEED</span></div>
+        <div><b>500<i class="num-plus">+</i></b><span>schools across India</span></div>
+        <div><b>4<i class="num-plus">+</i></b><span>countries with XSEED schools</span></div>
+        <div><b>61,000<i class="num-plus">+</i></b><span>children tested in the XSEED results report</span><small
+            class="num-src">XSEED results report · 2022</small></div>
+        <div><b><i class="num-plus">+</i>21%</b><span>stronger than non-XSEED peers on the same test</span><small
+            class="num-src">XSEED results report · 2022</small></div>
+      </div>
+    </section>
+    <!-- Testimonials: placeholder quotes, so the section is hidden (as in the normal site build).
+     Once every quote is real, approved and consented: replace them, delete the note below them, and remove "hidden". -->
+    <section id="testimonials" class="section" hidden>
+      <div class="wrap">
+        <p class="eyebrow">In their words</p>
+        <h2>What schools and parents say.</h2>
+        <div class="quotes">
+          <figure class="quote">
+            <blockquote>“Testimonial quote goes here. One or two sentences from a school leader about the change they
+              have seen.”</blockquote>
+            <figcaption><b>Name Surname</b><span>Principal, School name, City</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>“Testimonial quote goes here. One or two sentences from a teacher about teaching with the XSEED
+              Method.”</blockquote>
+            <figcaption><b>Name Surname</b><span>Teacher, School name, City</span></figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>“Testimonial quote goes here. One or two sentences from a parent about their child&#x27;s
+              confidence.”</blockquote>
+            <figcaption><b>Name Surname</b><span>Parent, Grade 4</span></figcaption>
+          </figure>
+        </div>
+        <p class="quotes-note">Placeholder testimonials · to be replaced with real, consented quotes</p>
+      </div>
+    </section>
+    <section id="hello" class="section">
+      <div class="wrap hello-grid">
+        <div>
+          <p class="eyebrow">Say hello</p>
+          <h2>Tell us who you are.</h2>
+          <p class="body">We will point you to the right person.</p>
+        </div>
+        <div class="form-card">
+          <form class="form">
+            <fieldset class="roles" role="radiogroup" aria-label="I am a">
+              <legend>I am a</legend>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-value="parent">Parent</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-value="school">School</button>
+            </fieldset>
+            <div class="grid2">
+              <label>Your name<input required maxlength="120" autocomplete="name" name="name"></label>
+              <label>Phone or email<input required maxlength="120" autocomplete="email" name="contact"></label>
+              <label>Country<input required maxlength="80" autocomplete="country-name" name="country"></label>
+              <label>State or region<input required maxlength="100" autocomplete="address-level1" name="state"></label>
+              <label class="hp" aria-hidden="true">Website<input tabindex="-1" autocomplete="off"
+                  name="website"></label>
+            </div>
+            <label><span>Message <span class="opt">(optional)</span></span><textarea name="message" rows="3"
+                maxlength="2000"></textarea></label>
+            <label class="consent"><input type="checkbox" required name="consent"><span>I agree to be contacted by XSEED
+                Education about my enquiry.</span></label>
+            <button class="send" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top"><a href="#top" class="foot-brand" aria-label="XSEED Education, back to top">
+          <img alt="XSEED Method of Learning, Foundation for Life" loading="lazy" width="120" height="89"
+            decoding="async" class="logo" src="assets/prototype/xseed-method-logo-clear.png"></a>
+        <nav class="foot-cols" aria-label="Footer">
+          <div>
+            <p class="foot-head">Programmes</p>
+            <ul>
+              <li><a href="https://web.xseedsuperteacher.com" target="_blank" rel="noopener">SuperTeacher Next</a></li>
+              <li><a href="https://master-edge.com" target="_blank" rel="noopener">MasterEdge</a></li>
+              <li><a href="https://confiidence.com" target="_blank" rel="noopener">Confiidence School</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="foot-head">Explore</p>
+            <ul>
+              <li><a href="#method">Our belief</a></li>
+              <li><a href="#family">Our programmes</a></li>
+              <li><a href="#hello">Say hello</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="foot-bottom"><span>© 2026 XSEED Education</span></div>
+    </div>
+  </footer>
+
+  <!-- shown only when "School" is chosen -->
+  <template id="school-field"><label class="full">School name<input name="school" required maxlength="200"
+        autocomplete="organization"></label></template>
+  <!-- replaces the form after a successful send -->
+  <template id="sent">
+    <div class="sent">
+      <p class="sent-title">Thank you.</p>
+      <p>We have your note and will reply soon.</p>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Where the "Say hello" form is sent. A single HTML file cannot contain the server part, so point
+      // this at a live endpoint that accepts the JSON below and answers {"ok": true} or {"ok": false, "error": "..."}.
+      // (In the Next.js project this is app/api/lead/route.ts. If the endpoint is on another domain, it must allow CORS.)
+      var LEAD_ENDPOINT = "/api/lead";
+
+      /* ---------- Header: shrink the logo once scrolled ---------- */
+      // Two thresholds stop the header flickering when the shrink shifts the page.
+      var root = document.documentElement;
+      function updateScroll() {
+        var y = window.scrollY;
+        if (y > 80) root.dataset.scrolled = "";
+        else if (y < 20) delete root.dataset.scrolled;
+      }
+      updateScroll();
+      window.addEventListener("scroll", updateScroll, { passive: true });
+
+      /* ---------- Method circle: video, with the matching step highlighted ---------- */
+      // [time in seconds, step index]: when the arrow starts moving to each step in the 8.1 s loop,
+      // including the last arc that curves from Assessment back to Aim.
+      var ARROW_AT = [[0, 0], [1.76, 1], [3.48, 2], [4.96, 3], [6.56, 4], [7.36, 0]];
+      var SPEED = 0.75; // a little slower than the original GIF
+
+      var video = document.querySelector(".circle-video");
+      var grid = document.querySelector(".method-grid");
+      var steps = Array.prototype.slice.call(document.querySelectorAll(".steps li"));
+
+      // With reduced motion turned on, the finished circle (the poster) shows and all steps stay plain.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var active = null;
+        var track = function () {
+          var t = video.currentTime;
+          var now = 0;
+          ARROW_AT.forEach(function (a) { if (t >= a[0]) now = a[1]; });
+          if (now !== active) {
+            active = now;
+            grid.classList.add("is-playing");
+            steps.forEach(function (li, i) {
+              li.classList.toggle("on", i === now);
+              if (i === now) li.setAttribute("aria-current", "step");
+              else li.removeAttribute("aria-current");
+            });
+          }
+          requestAnimationFrame(track);
+        };
+        var io = new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) return;
+          video.currentTime = 0;
+          video.defaultPlaybackRate = SPEED;
+          video.playbackRate = SPEED;
+          video.play().catch(function () { });
+          requestAnimationFrame(track);
+          io.disconnect();
+        }, { threshold: 0.4 });
+        io.observe(video);
+      }
+
+      /* ---------- "Say hello" form ---------- */
+      var form = document.querySelector(".form");
+      var fields = form.querySelector(".grid2");
+      var send = form.querySelector(".send");
+      var chips = Array.prototype.slice.call(form.querySelectorAll(".chip"));
+      var schoolField = document.getElementById("school-field").content.firstElementChild;
+      var type = "";
+      var errorBox = null;
+
+      function showError(text) {
+        if (errorBox) { errorBox.remove(); errorBox = null; }
+        if (!text) return;
+        errorBox = document.createElement("p");
+        errorBox.className = "err";
+        errorBox.setAttribute("role", "alert");
+        errorBox.textContent = text;
+        form.insertBefore(errorBox, send);
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          type = chip.dataset.value;
+          chips.forEach(function (c) {
+            c.classList.toggle("on", c === chip);
+            c.setAttribute("aria-checked", String(c === chip));
+          });
+          // the same fields for everyone; a school also gives its name
+          if (type !== "school") schoolField.remove();
+          else if (!schoolField.isConnected) {
+            schoolField.querySelector("input").value = "";
+            fields.insertBefore(schoolField, fields.firstChild);
+          }
+        });
+      });
+
+      // Same rules as the server: an email, or a phone number with at least 7 digits.
+      function validContact(c) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c) ||
+          (/^\+?[\d\s\-().]{7,20}$/.test(c) && c.replace(/\D/g, "").length >= 7);
+      }
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!type) return showError("Please choose who you are.");
+        var f = new FormData(form);
+        var required = ["name", "contact", "country", "state"].concat(type === "school" ? ["school"] : []);
+        if (required.some(function (k) { return !f.get(k).trim(); })) return showError("Please fill in the required fields.");
+        if (!validContact(f.get("contact").trim())) return showError("Please enter a valid phone number or email address.");
+
+        // Where the visitor came from, for the enquiry record (no tracking cookies).
+        var q = new URLSearchParams(window.location.search);
+        var utm = {};
+        ["source", "medium", "campaign", "term", "content"].forEach(function (k) {
+          if (q.get("utm_" + k)) utm[k] = q.get("utm_" + k);
+        });
+
+        showError("");
+        send.disabled = true;
+        send.textContent = "Sending…";
+        try {
+          var res = await fetch(LEAD_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              type: type,
+              name: f.get("name"),
+              school: f.get("school"),
+              state: f.get("state"),
+              contact: f.get("contact"),
+              country: f.get("country"),
+              message: f.get("message"),
+              consent: f.get("consent") === "on",
+              website: f.get("website"),
+              source: { page: window.location.pathname, referrer: document.referrer || undefined, utm: utm }
+            })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+          form.replaceWith(document.getElementById("sent").content.cloneNode(true));
+        } catch (err) {
+          // a network failure throws a TypeError ("Failed to fetch"): say it in plain words
+          showError(err instanceof TypeError ? "We could not reach the server. Please check your connection and try again." : err.message);
+          send.disabled = false;
+          send.textContent = "Send";
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
